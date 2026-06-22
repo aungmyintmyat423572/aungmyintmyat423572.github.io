@@ -1,0 +1,221 @@
+/* တစ်ခုလုံးအတွက် Base Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pyidaungsu', Arial, sans-serif;
+}
+
+/* Background ကို အပြာနုရောင် ပြေး (Soft Light Blue Gradient) ပြောင်းလဲခြင်း */
+body {
+    background: linear-gradient(180deg, #a3d2f7 0%, #e6f2ff 100%);
+    min-height: 100vh;
+    /* display: flex; */
+    /* justify-content: center; */
+    align-items: center;
+    padding: 20px;
+}
+
+/* ပင်မ Card ပုံစံ */
+.login-card {
+    background-color: #ffffff;
+    width: 100%;
+    
+    /* 💡 အရွယ်အစား ပိုကြီးလာစေရန် 400px မှ 480px သို့ တိုးလိုက်ပါ */
+    max-width: 480px; 
+    
+    border-radius: 30px;
+    padding: 50px 40px 40px 40px; 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    position: relative;
+    
+    /* 💡 အလယ်တည့်တည့် ရောက်သွားစေရန် margin-top နေရာမှာ ဤလိုင်းဖြင့် အစားထိုးပါ */
+    margin: 100px auto 50px auto; 
+}
+
+/* အပေါ်က ဝိုင်းဝိုင်း Logo (အပြာရောင် Theme ပြောင်းလဲခြင်း) */
+.logo-container {
+    width: 130px;
+    height: 130px;
+    background-color: #ffffff;
+    border: 4px solid #3a9ad9;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Logo အတွင်းက AMT စာလုံး ဒီဇိုင်း */
+.logo-text {
+    font-size: 42px;
+    font-weight: bold;
+    color: #3a9ad9;
+    font-family: Arial, sans-serif;
+    letter-spacing: -1px;
+}
+
+/* စာသားနှင့် ခေါင်းစဉ်များ */
+.brand-name {
+    margin-top: 55px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #2c3e50;
+    font-family: Arial, sans-serif;
+}
+
+.brand-name span {
+    color: #3a9ad9;
+}
+
+.web-url {
+    font-size: 11px;
+    color: #3a9ad9;
+    letter-spacing: 1px;
+    font-weight: bold;
+    margin-top: 5px;
+    display: block;
+}
+
+.welcome-text {
+    font-size: 18px;
+    color: #333;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+/* Input Form အပိုင်း */
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 15px;
+    background-color: #f4f8fb;
+    border: 1px solid #e2edf5;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    color: #333;
+}
+
+/* ဖုန်းနံပါတ်ထည့်သည့် နေရာ */
+.phone-container {
+    display: flex;
+    align-items: center;
+    background-color: #f4f8fb;
+    border: 1px solid #e2edf5;
+    border-radius: 8px;
+}
+
+.country-code {
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
+    padding-right: 10px;
+    border-right: 1px solid #d4e2ed;
+    font-size: 15px;
+    color: #333;
+}
+
+.country-code img {
+    width: 24px;
+    margin-right: 8px;
+    border-radius: 2px;
+}
+
+.phone-container .input-field {
+    border: none;
+    background: transparent;
+}
+
+/* မျက်လုံး Icon အတွက် */
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #3a9ad9;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+/* လင့်ခ်များနှင့် စာသားများ ပြင်ဆင်မှု */
+.forgot-password {
+    display: block;
+    text-align: left;
+    color: #3a9ad9;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: -5px;
+    margin-bottom: 25px;
+}
+
+/* ခလုတ်များ ဒီဇိုင်း (အပြာရောင်ပြောင်းထားသည်) */
+.btn-login {
+    width: 100%;
+    background-color: #3a9ad9;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #2a83bd;
+}
+
+.register-box {
+    border: 1px solid #3a9ad9;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+.register-box a {
+    color: #3a9ad9;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Social Login ခလုတ်များ */
+.social-login {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.social-btn {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background 0.2s;
+}
+
+.social-btn:hover {
+    background-color: #f4f8fb;
+}
+.social-btn.google { color: #ea4335; }
+.social-btn.facebook { color: #1877f2; }
+.social-btn.apple { color: #000000; }

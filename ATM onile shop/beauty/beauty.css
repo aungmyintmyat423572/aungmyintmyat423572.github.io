@@ -1,0 +1,197 @@
+/* ကနဦးအခြေခံသတ်မှတ်ချက်များ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pyidaungsu', Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f6fb; /* အပြာနုရောင် အေးအေးလေး */
+    color: #2c3e50;
+    padding: 20px 10px;
+}
+
+/* ပင်မ Container */
+.shop-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header အလှပြင်ဆင်ခြင်း */
+.shop-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 10px;
+}
+
+.shop-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a2a3a;
+}
+
+.shop-title span {
+    color: #3a9ad9; /* အပြာနုရောင် Main Theme */
+}
+
+.shop-subtitle {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+/* ဒိုင်နမစ် Grid စနစ် (Laptop, Tablet, Phone အကုန်အော်တိုချိန်ပေးသည်) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Default Laptop မှာ ၄ ကတ်စီပြမယ် */
+    gap: 20px;
+}
+
+/* Product Card ဒီဇိုင်း */
+.product-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(163, 210, 247, 0.15);
+    border: 1px solid #e1edf7;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* မောက်စ်တင်လျှင် လှုပ်ရှားမည့် Effect (Card ကြွတက်ခြင်း) */
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(58, 154, 217, 0.25);
+    border-color: #b3d7f0;
+}
+
+/* ပုံပြသမည့် နေရာ */
+.image-wrapper {
+    width: 100%;
+    position: relative;
+    padding-top: 100%; /* ပုံတွေကို 1:1 Square ပုံစံ ညီနေစေရန် */
+    background-color: #fdfdfd;
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* မောက်စ်တင်လျှင် ပုံ Zoom-in ဖြစ်ခြင်း */
+.product-card:hover .image-wrapper img {
+    transform: scale(1.08);
+}
+
+/* Badge (Sale / Hot) အလှပြားလေးများ */
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+.badge.sale { background-color: #ff4d4f; }
+.badge.hot { background-color: #ff7a45; }
+
+/* စာသားနှင့် ဈေးနှုန်း အချက်အလက်များ */
+.card-details {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.item-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: #2c3e50;
+    line-height: 1.5;
+    height: 42px; /* စာသား ၂ တန်းထက်ကျော်ရင် ဖျောက်ထားရန် */
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    margin-bottom: 15px;
+    transition: color 0.2s ease;
+}
+
+.product-card:hover .item-name {
+    color: #3a9ad9; /* မောက်စ်တင်ရင် စာလုံးလေး အပြာရောင်ပြောင်းသွားမယ် */
+}
+
+/* ဈေးနှုန်းနှင့် ကြယ်ပွင့်ကို တစ်တန်းတည်းထားခြင်း */
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto; /* အမြဲတမ်းအောက်ခြေမှာ ညီနေစေရန် */
+}
+
+.item-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e74c3c; /* ဈေးနှုန်းကို အနီရောင်ဖျော့ သုံးထားသည် */
+}
+
+.item-rating {
+    font-size: 12px;
+    color: #7f8c8d;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.item-rating i {
+    color: #f1c40f; /* ကြယ်ပွင့် အဝါရောင် */
+}
+
+/* ========================================================
+   Responsive Breakpoints (ဖုန်းနှင့် Tablet များအတွက် ချိန်ညှိချက်)
+   ======================================================== */
+
+/* ကွန်ပျူတာအသေး သို့မဟုတ် Tablet အကြီး (မျက်နှာပြင် 1024px အောက်) */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr); /* တစ်တန်းကို ၃ ကတ် ပြောင်းမယ် */
+        gap: 15px;
+    }
+}
+/* Tablet သို့မဟုတ် ဖုန်းအကြီးကြီးများ (မျက်နှာပြင် 768px အောက်) */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* တစ်တန်းကို ၂ ကတ် ပြောင်းမယ် */
+        gap: 12px;
+    }
+    .shop-title { font-size: 24px; }
+    .item-name { font-size: 13px; height: 38px; }
+    .item-price { font-size: 15px; }
+}
+
+/* ဖုန်းအသေးများ (မျက်နှာပြင် 480px အောက်) */
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* ဖုန်းမှာလည်း သေသပ်အောင် ၂ ကတ်ပဲ ဆက်ထားပါတယ် (၁ ကတ်ချင်းဆို အလွန်ကြီးသွားလို့ပါ) */
+        gap: 10px;
+    }
+    body { padding: 10px 5px; }
+    .card-details { padding: 10px; }
+    .meta-row {
+        flex-direction: column; /* ဖုန်းမျက်နှာပြင်ကျဉ်းရင် ဈေးနှုန်းနဲ့ ကြယ်ပွင့်ကို အထက်အောက် စီပေးမယ် */
+        align-items: flex-start;
+        gap: 5px;
+    }
+}

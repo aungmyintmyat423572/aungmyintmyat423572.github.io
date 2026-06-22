@@ -1,7 +1,5 @@
-*{
-    margin: 0%;
-    padding: 0%;
-}
+
+
 @font-face {
     font-family: oswald;
     src: url(../fonts/oswald/Dancing_Script/DancingScript-VariableFont_wght.ttf);
@@ -12,31 +10,505 @@
     src: url(../fonts/playfair/Dancing_Script/DancingScript-VariableFont_wght.ttf);
 }
 
+/* --- Global Setting များ --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-.aling{
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* --- ၁။ Header Styling --- */
+.header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 5%;
-
+    padding: 15px 8%;
+    background-color: #ffffff;
 }
 
+.logo img {
+    height: 45px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #1e1e1e;
+    font-weight: 500;
+    margin: 0 15px;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #213c96; /* Active ဖြစ်နေတဲ့ အပြာရောင် */
+}
+
+.btn-started {
+    text-decoration: none;
+    background-color: #213c96;
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.btn-started:hover {
+    background-color: #162a6b;
+}
+
+/* --- ၂။ Hero Section Styling --- */
+.hero-section {
+    background-color: #0b2265; /* ပုံထဲက အပြာရင့်ရောင် */
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+}
+
+.hero-container {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 550px;
+    color: #ffffff;
+}
+
+.main-title {
+    font-family: 'Volkhov', serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.sub-title {
+    font-size: 22px;
+    color: #dfa135; /* ပုံထဲက ဝါရွှေရောင် */
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.6;
+    color:#d1d5db;
+    margin-bottom: 35px;
+}
+
+.btn-book {
+    text-decoration: none;
+    background-color: #dfa135;
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* ညာဘက်ခြမ်း Polaroid ပုံများ */
+.hero-images {
+    flex: 1;
+    position: relative;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-card {
+    background: #ffffff;
+    padding: 10px 10px 45px 10px; /* အောက်ခြေကို Polaroid စတိုင် ချန်ထားခြင်း */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    position: absolute;
+    border-radius: 4px;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-small {
+    width: 220px;
+    height: 260px;
+    left: 12%;
+    bottom: 5px;
+    transform: rotate(-10deg); /* ဘယ်ဘက်စောင်း */
+    border: 4px solid #c49a45; /* ရွှေရောင်ဘောင် */
+    z-index: 2;
+}
+
+.card-large {
+    width: 300px;
+    height: 350px;
+    right: 5%;
+    top: 5px;
+    transform: rotate(5deg); /* ညာဘက်စောင်း */
+    z-index: 1;
+}
+
+/* --- ၃။ Services Section Styling --- */
+.services-section {
+    padding: 80px 8%;
+    background-color: #ffffff;
+}
+
+.section-title-area {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-family: 'Volkhov', serif;
+    font-size: 28px;
+    color: #14183e;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.title-underline {
+    width: 60px;
+    height: 3px;
+    background-color: #14183e;
+    margin: 0 auto;
+}
+
+/* Card ၄ ခုကို တန်းစီဖို့ Grid စနစ်သုံးခြင်း */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: #ffffff;
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); /* မှိန်မှိန်လေးကျနေတဲ့ Shadow */
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px); /* Mouse တင်ရင် အပေါ်နည်းနည်းကြွတက်မယ့် Effect */
+}
+
+.service-icon {
+    font-size: 35px;
+    color: #213c96; /* Icon အရောင် */
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    color: #1e1e1e;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: #5e6282;
+    line-height: 1.5;
+}
+
+.section-container {
+    width: 85%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+/* ခေါင်းစဉ်အောက်က မျဉ်းတားဒီဇိုင်း */
+.main-title {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: sans-serif;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+.main-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 45px;
+    height: 3px;
+    background-color: #1a1a1a;
+}
+
+.text-center {
+    text-align: center;
+    display: block;
+}
+
+.text-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* --- ၁။ Destinations Section --- */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dest-card {
+    height: 180px;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.dest-card span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: #fff;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* --- ၂။ Packages Section --- */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.pkg-card {
+    background: #f9f9f9;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.img-link img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+}
+
+.pkg-details {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    font-family: sans-serif;
+}
+
+.pkg-details h3 {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #222;
+    margin-bottom: 15px;
+    height: 36px;
+    overflow: hidden;
+}
+
+.pkg-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.duration {
+    color: #666;
+}
+
+.price {
+    color: #b45309;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ခလုတ်ကို ညာဘက်အောက်ထောင့် ကပ်ပေးခြင်း */
+.btn-wrapper {
+    text-align: right;
+    margin-top: auto;
+}
+
+.book-btn {
+    background-color: #1d4ed8;
+    color: white;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* --- ၃။ How It Works Section --- */
+.how-it-works-bg {
+    background-color: #f4f4f4;
+}
+
+.hiw-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.step {
+    margin-bottom: 20px;
+    font-family: sans-serif;
+}
+
+.step h3 {
+    font-size: 16px;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+}
+
+.step p {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.hiw-img-box img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* --- ၄။ Our Blogs Section --- */
+.blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.blog-card {
+    background: #f9f9f9;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.blog-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.blog-details {
+    padding: 15px;
+    font-family: sans-serif;
+}
+
+.blog-tag {
+    font-size: 13px;
+    font-weight: bold;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.blog-details p {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.read-btn {
+    background-color: #1d4ed8;
+    color: white;
+    padding: 5px 12px;
+    font-size: 11px;
+    text-decoration: none;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* --- ၅။ Footer Section --- */
+.footer-bg {
+    background-color: #000000;
+    color: #aeaeae;
+    font-size: 13px;
+    font-family: sans-serif;
+}
+
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 30px;
+    padding: 50px 0 30px 0;
+}
+
+.footer-logo {
+    color: wheat;
+    font-size: medium;
+}
 .logo{
     width: 100px;
     height: 100px;
 }
 
-.nav-menu a{
-    margin: 0 30px;
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-    
+.footer-about p {
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
-.bun{
-    background-color: rgb(0, 0, 255);
-    font-weight: bold;
-    padding: 10px 20px;
+
+.social-links span {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.footer-links h3, .footer-contact h3 {
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.footer-links a {
+    display: block;
+    color: #aeaeae;
     text-decoration: none;
-    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0;
+    border-top: 1px solid #1a1a1a;
+    font-size: 11px;
+    color: #666;
 }
