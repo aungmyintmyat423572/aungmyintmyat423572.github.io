@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ကိုယ်ရေးရာဇဝင်အကျဉ်း</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-top: #e8f4ff;
+      --bg-mid: #f4f9ff;
+      --bg-bottom: #e2effd;
+      --primary: #2575d6;
+      --primary-dark: #164e96;
+      --primary-soft: #dceeff;
+      --sky-tint: #eef7ff;
+      --text: #1b2a4a;
+      --muted: #5c7091;
+      --border: #cde2f7;
+      --danger: #c62828;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(37, 117, 214, 0.14);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.6;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 300px;
+      height: 300px;
+      background: #b9dcff;
+      top: -80px;
+      left: -80px;
+    }
+
+    .blob-2 {
+      width: 360px;
+      height: 360px;
+      background: #cfe8ff;
+      bottom: -110px;
+      right: -90px;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 210px;
+      height: 210px;
+      background: #d8ecff;
+      top: 40%;
+      left: 65%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(16px, -20px) scale(1.05); }
+      100% { transform: translate(-12px, 14px) scale(0.97); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 14px;
+      background: rgba(242, 249, 255, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 18px rgba(37, 117, 214, 0.06);
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      flex: 1 1 260px;
+    }
+
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #b8d8fa;
+    }
+
+    .toolbar-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      min-width: 9px;
+      border-radius: 50%;
+      background: #6495ed;
+      display: inline-block;
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    .toolbar-status.unlocked {
+      color: var(--success);
+    }
+
+    .toolbar-status.unlocked .status-dot {
+      background: #22c55e;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      width: 100%;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 11px;
+      min-height: 38px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    button:hover {
+      background: var(--sky-tint);
+      border-color: #9ec8f5;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(37, 117, 214, 0.12);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #2d82e5 0%, #1c5fb5 100%);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(37, 117, 214, 0.22);
+    }
+
+    button.primary:hover {
+      background: linear-gradient(135deg, #2373d4 0%, #164e96 100%);
+    }
+
+    button.danger-outline {
+      color: var(--danger);
+      border-color: #f5c2c7;
+      background: #fffafa;
+    }
+
+    button.danger-outline:hover {
+      background: #fff0f1;
+      border-color: #e5989b;
+    }
+
+    button.small-btn {
+      padding: 6px 10px;
+      min-height: 34px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .sheet-wrapper {
+      position: relative;
+      z-index: 1;
+      padding: 16px 10px 44px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .form-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1122px;
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #c7ddf5;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(37, 117, 214, 0.12);
+      padding: 28px 36px 42px;
+      position: relative;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: #111827;
+    }
+
+    .top-photo-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .photo-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .photo-box {
+      width: 108px;
+      height: 128px;
+      border: 1.5px solid #4b5563;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(37, 117, 214, 0.16);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-box.has-photo img {
+      display: block;
+    }
+
+    .photo-box.has-photo .photo-hint {
+      display: none;
+    }
+
+    .photo-hint {
+      font-size: 11px;
+      color: #6b7280;
+      text-align: center;
+      padding: 4px;
+      line-height: 1.35;
+    }
+
+    #photoInput,
+    #jsonFileInput {
+      display: none;
+    }
+
+    .bio-list {
+      margin-top: 4px;
+    }
+
+    .bio-row {
+      display: grid;
+      grid-template-columns: 185px 18px 1fr;
+      align-items: baseline;
+      margin-bottom: 9px;
+      font-size: 14.5px;
+    }
+
+    .bio-label {
+      font-weight: 500;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .bio-dash {
+      text-align: center;
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .bio-lines-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .dotted-line {
+      border-bottom: 1.5px dotted #374151;
+      min-height: 24px;
+      padding: 1px 6px 2px;
+      line-height: 1.55;
+      word-break: break-word;
+      transition: background-color 0.15s ease;
+    }
+
+    .edit-mode [data-editable="true"] {
+      background: #eef6ff;
+      outline: 1.5px dashed var(--primary);
+      border-radius: 4px;
+      cursor: text;
+    }
+
+    .edit-mode [data-editable="true"]:focus {
+      background: #ffffff;
+      outline: 2px solid var(--primary-dark);
+    }
+
+    .footer-row {
+      margin-top: 44px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .live-qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid #d5e7fa;
+      border-radius: 10px;
+      background: #f8fbff;
+    }
+
+    .live-qr-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    #liveQrCode {
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 6px;
+    }
+
+    #liveQrCode img,
+    #liveQrCode canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .date-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 185px;
+    }
+
+    .date-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .date-label {
+      font-size: 13.5px;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .date-line {
+      min-width: 175px;
+      border-bottom: 1.5px dotted #374151;
+      min-height: 22px;
+      font-size: 13.5px;
+      padding: 0 6px;
+    }
+
+    .signature-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding-right: 10px;
+      margin-left: auto;
+    }
+
+    .signature-label {
+      font-size: 14.5px;
+      color: #111827;
+      margin-bottom: 24px;
+    }
+
+    .signature-line {
+      width: 230px;
+      border-bottom: 1.5px dotted #374151;
+      min-height: 22px;
+      text-align: center;
+      font-size: 13.5px;
+      padding: 0 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 46, 84, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 22px 48px rgba(22, 78, 150, 0.24);
+      max-height: 88vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal.modal-wide {
+      max-width: 680px;
+    }
+
+    .modal h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      color: var(--primary-dark);
+    }
+
+    .modal p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .label-with-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .label-with-action label {
+      margin-bottom: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal input,
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #c5dcf5;
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #f9fcff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .modal input,
+    .modal select {
+      min-height: 40px;
+      font-size: 15px;
+    }
+
+    .modal textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .modal input:focus,
+    .modal select:focus,
+    .modal textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 117, 214, 0.14);
+    }
+
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .profile-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #d5e7fa;
+      background: #f8fbff;
+    }
+
+    .profile-item.active {
+      background: #e6f2ff;
+      border-color: var(--primary);
+    }
+
+    .profile-item-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .profile-item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .profile-item-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .profile-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .new-profile-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: #f4f9ff;
+      border: 1px solid #d5e7fa;
+    }
+
+    .new-profile-box h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--primary-dark);
+    }
+
+    .link-share-box {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f4f9ff;
+      border: 1px solid #d5e7fa;
+      text-align: left;
+    }
+
+    .link-copy-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .link-copy-row input {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.5px;
+      background: #ffffff;
+    }
+
+    .dynamic-section {
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 12px;
+      background: #f4f9ff;
+      border: 1px solid #d5e7fa;
+    }
+
+    .dynamic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dynamic-header strong {
+      font-size: 13px;
+      color: var(--primary-dark);
+    }
+
+    .dynamic-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dynamic-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dynamic-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .modal-error {
+      color: var(--danger);
+      font-size: 12.5px;
+      min-height: 18px;
+      margin-bottom: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    #qrcodeInstance {
+      margin: 10px 0 14px;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(27, 42, 74, 0.1);
+    }
+
+    .import-box {
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed #c5dcf5;
+      text-align: left;
+    }
+
+    @media (min-width: 768px) {
+      .toolbar {
+        padding: 12px 20px;
+      }
+
+      .btn-group {
+        width: auto;
+      }
+
+      button {
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+
+      .sheet-wrapper {
+        padding: 24px 16px 52px;
+      }
+
+      .form-sheet {
+        padding: 34px 46px 46px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-sheet {
+        padding: 18px 14px 30px;
+        min-height: auto;
+        border-radius: 10px;
+      }
+
+      .doc-title {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      .photo-box {
+        width: 96px;
+        height: 114px;
+      }
+
+      .bio-row {
+        grid-template-columns: 118px 12px 1fr;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+
+      .bio-label {
+        white-space: normal;
+        line-height: 1.35;
+      }
+
+      .dotted-line {
+        min-height: 22px;
+        padding: 1px 4px;
+        font-size: 13px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .footer-row {
+        margin-top: 34px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .live-qr-box {
+        align-self: flex-start;
+      }
+
+      .date-label,
+      .date-line {
+        font-size: 13px;
+      }
+
+      .signature-block {
+        margin-top: 12px;
+        padding-right: 0;
+      }
+
+      .signature-label {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      .signature-line {
+        width: 175px;
+      }
+
+      .modal-actions button {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob,
+      .status-dot,
+      .form-sheet,
+      .modal,
+      button,
+      .photo-box {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .ambient-bg,
+      .toolbar,
+      .photo-pick-btn,
+      .today-date-btn,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .sheet-wrapper {
+        padding: 0;
+      }
+
+      .form-sheet {
+        max-width: 100%;
+        min-height: auto;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 10px 16px;
+      }
+
+      .edit-mode [data-editable="true"] {
+        background: transparent;
+        outline: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span id="activeProfileBadge" class="profile-badge">Profile: မူလအသုံးပြုသူ</span>
+      <div id="statusText" class="toolbar-status">
+        <span class="status-dot"></span>
+        <span id="statusLabel">ကြည့်ရှုနေသည် (ပြင်ရန် Passcode လိုအပ်ပါသည်)</span>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button id="manageProfilesBtn" type="button">Profile (အသုံးပြုသူ)</button>
+      <button id="toggleEditBtn" class="primary" type="button">ပြင်ဆင်ရန် (Passcode)</button>
+      <button id="openFormBtn" type="button">CV ဖြည့်ရန် (Form)</button>
+      <button id="changePasscodeBtn" type="button">Passcode ပြောင်းမည်</button>
+      <button id="saveBtn" type="button">သိမ်းဆည်းမည်</button>
+      <button id="copyLinkBtn" type="button">လင့်ကို ကော်ပီယူမည်</button>
+      <button id="exportJsonBtn" type="button">JSON Export</button>
+      <button id="importJsonBtn" type="button">JSON Import</button>
+      <input id="jsonFileInput" type="file" accept=".json,application/json" />
+      <button id="qrShareBtn" type="button">QR Code ဖြင့်မျှဝေမည်</button>
+      <button id="printBtn" type="button">Print / PDF</button>
+      <button id="resetBtn" class="danger-outline" type="button">မူလပုံစံပြန်ထားမည်</button>
+    </div>
+  </div>
+
+  <div class="sheet-wrapper">
+    <main id="cvSheet" class="form-sheet" aria-label="ကိုယ်ရေးရာဇဝင်အကျဉ်း">
+      <h1 class="doc-title">ကိုယ်ရေးရာဇဝင်အကျဉ်း</h1>
+
+      <div class="top-photo-row">
+        <div class="photo-area">
+          <div id="photoBox" class="photo-box" title="ပတ်စ်ပို့ပုံ ထည့်ရန် နှိပ်ပါ">
+            <img id="photoPreview" alt="ပတ်စ်ပို့ပုံ" />
+            <div class="photo-hint">ပတ်စ်ပို့ပုံ<br />(နှိပ်ပါ)</div>
+          </div>
+          <input id="photoInput" type="file" accept="image/*" />
+          <button id="photoPickBtn" class="small-btn photo-pick-btn" type="button">ပုံရွေးမည်</button>
+        </div>
+      </div>
+
+      <div class="bio-list">
+        <div class="bio-row">
+          <span class="bio-label">အမည်</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="name"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">အဖအမည်</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="fatherName"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">မှတ်ပုံတင်အမှတ်</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="nrc"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">မွေးသက္ကရာဇ်</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="dob"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">လူမျိုး</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="race"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">ဘာသာ</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="religion"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">အိမ်ထောင် ရှိ/မရှိ</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="marital"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">ကျား/မ</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="gender"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">အရပ်အမြင့်</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="height"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">ကိုယ်အလေးချိန်</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="weight"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">သွေးအုပ်စု</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="bloodGroup"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">ပညာအရည်အချင်း</span>
+          <span class="bio-dash">-</span>
+          <div id="cvLines_education" class="bio-lines-col">
+            <div class="dotted-line" data-editable="true"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">အခြားအရည်အချင်း</span>
+          <span class="bio-dash">-</span>
+          <div id="cvLines_otherSkills" class="bio-lines-col">
+            <div class="dotted-line" data-editable="true"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">တက်ရောက်ဖူးသည့်သင်တန်း</span>
+          <span class="bio-dash">-</span>
+          <div id="cvLines_courses" class="bio-lines-col">
+            <div class="dotted-line" data-editable="true"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">လုပ်ငန်းအတွေ့အကြုံ</span>
+          <span class="bio-dash">-</span>
+          <div id="cvLines_experience" class="bio-lines-col">
+            <div class="dotted-line" data-editable="true"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">လျှောက်ထားလိုသည့်ရာထူး</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="position"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">နေရပ်လိပ်စာ</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="address"></div>
+          </div>
+        </div>
+
+        <div class="bio-row">
+          <span class="bio-label">ဆက်သွယ်ရန်ဖုန်းနံပါတ်</span>
+          <span class="bio-dash">-</span>
+          <div class="bio-lines-col">
+            <div class="dotted-line" data-editable="true" data-field="phone"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-row">
+        <div class="live-qr-box">
+          <div class="live-qr-label">Live QR (အလိုအလျောက်ပြောင်းသည်)</div>
+          <div id="liveQrCode"></div>
+        </div>
+
+        <div class="date-block">
+          <div class="date-header">
+            <span class="date-label">ရက်စွဲ</span>
+            <button id="fillTodaySheetBtn" class="small-btn today-date-btn" type="button">ယနေ့ရက်စွဲထည့်မည်</button>
+          </div>
+          <div class="date-line" data-editable="true" data-field="date"></div>
+        </div>
+
+        <div class="signature-block">
+          <div class="signature-label">လျှောက်ထားသူ၏ ထိုးမြဲလက်မှတ်</div>
+          <div class="signature-line" data-editable="true" data-field="signature"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Profile Management Modal -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal">
+      <h3 id="profileModalTitle">အသုံးပြုသူ Profile များ စီမံရန်</h3>
+      <p>သုံးစွဲသူတစ်ဦးချင်းစီအတွက် ကိုယ်ပိုင် Profile နှင့် Passcode သီးခြားစီ ခွဲသုံးနိုင်ပါသည်။</p>
+
+      <div id="profileListContainer" class="profile-list"></div>
+
+      <div class="new-profile-box">
+        <h4>+ Profile အသစ်ဖန်တီးမည်</h4>
+        <div class="form-group">
+          <label for="newProfileNameInput">Profile အမည် (ဥပမာ - မောင်မောင်)</label>
+          <input id="newProfileNameInput" type="text" placeholder="အသုံးပြုသူ အမည်ထည့်ပါ" />
+        </div>
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label for="newProfilePasscodeInput">ကိုယ်ပိုင် Passcode (အနည်းဆုံး ၄ လုံး)</label>
+          <input id="newProfilePasscodeInput" type="password" inputmode="numeric" placeholder="ကိုယ်ပိုင် Passcode သတ်မှတ်ပါ" autocomplete="off" />
+        </div>
+        <div id="newProfileError" class="modal-error"></div>
+        <button id="createProfileBtn" class="primary small-btn" type="button">Profile အသစ်ဖန်တီးပြီး ပြောင်းမည်</button>
+      </div>
+
+      <div class="modal-actions">
+        <button id="closeProfileModalBtn" type="button">ပိတ်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Passcode Modal -->
+  <div id="passcodeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="passcodeModalTitle">
+    <div class="modal">
+      <h3 id="passcodeModalTitle">Passcode ထည့်သွင်းပါ</h3>
+      <p id="passcodeModalHint">လက်ရှိ Profile အတွက် Passcode ရိုက်ထည့်ပါ (မူလ Profile အတွက်: <code>1234</code>)။</p>
+      <input id="passcodeInput" type="password" inputmode="numeric" placeholder="Passcode ရိုက်ထည့်ပါ" autocomplete="off" />
+      <div id="passcodeError" class="modal-error"></div>
+      <div class="modal-actions">
+        <button id="cancelPasscodeBtn" type="button">မလုပ်တော့ပါ</button>
+        <button id="confirmPasscodeBtn" class="primary" type="button">အတည်ပြုမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Passcode Modal -->
+  <div id="changePasscodeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="changePasscodeTitle">
+    <div class="modal">
+      <h3 id="changePasscodeTitle">လက်ရှိ Profile ၏ Passcode ပြောင်းလဲရန်</h3>
+      <p>လက်ရှိ Passcode နှင့် Passcode အသစ်ကို ထည့်သွင်းပါ။</p>
+      <div class="form-group">
+        <label for="oldPasscodeInput">လက်ရှိ Passcode</label>
+        <input id="oldPasscodeInput" type="password" inputmode="numeric" placeholder="လက်ရှိ Passcode" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="newPasscodeInput">Passcode အသစ် (အနည်းဆုံး ၄ လုံး)</label>
+        <input id="newPasscodeInput" type="password" inputmode="numeric" placeholder="Passcode အသစ်" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="confirmNewPasscodeInput">Passcode အသစ် ထပ်မံအတည်ပြုပါ</label>
+        <input id="confirmNewPasscodeInput" type="password" inputmode="numeric" placeholder="Passcode အသစ် ထပ်ရိုက်ပါ" autocomplete="off" />
+      </div>
+      <div id="changePasscodeError" class="modal-error"></div>
+      <div class="modal-actions">
+        <button id="cancelChangePasscodeBtn" type="button">ပိတ်မည်</button>
+        <button id="saveNewPasscodeBtn" class="primary" type="button">Passcode သိမ်းမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV Form Modal -->
+  <div id="cvFormModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cvFormModalTitle">
+    <div class="modal modal-wide">
+      <h3 id="cvFormModalTitle">ကိုယ်ရေးရာဇဝင်အကျဉ်း ဖြည့်သွင်းရန်</h3>
+      <p>အချက်အလက်များကို ဖြည့်သွင်းပြီး “ဖောင်ထဲသို့ ထည့်သွင်းမည်” ကို နှိပ်ပါ။</p>
+
+      <form id="cvModalForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_name">အမည်</label>
+            <input id="f_name" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_fatherName">အဖအမည်</label>
+            <input id="f_fatherName" type="text" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_nrc">မှတ်ပုံတင်အမှတ်</label>
+            <input id="f_nrc" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_dob">မွေးသက္ကရာဇ်</label>
+            <input id="f_dob" type="text" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_race">လူမျိုး</label>
+            <input id="f_race" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_religion">ဘာသာ</label>
+            <input id="f_religion" type="text" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_marital">အိမ်ထောင် ရှိ/မရှိ</label>
+            <input id="f_marital" type="text" placeholder="ဥပမာ - မရှိ / ရှိ" />
+          </div>
+          <div class="form-group">
+            <label for="f_gender">ကျား/မ</label>
+            <input id="f_gender" type="text" placeholder="ဥပမာ - ကျား / မ" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_height">အရပ်အမြင့်</label>
+            <input id="f_height" type="text" placeholder="ဥပမာ - 5' 6&quot;" />
+          </div>
+          <div class="form-group">
+            <label for="f_weight">ကိုယ်အလေးချိန်</label>
+            <input id="f_weight" type="text" placeholder="ဥပမာ - 135 lb" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_bloodGroup">သွေးအုပ်စု</label>
+            <input id="f_bloodGroup" type="text" placeholder="ဥပမာ - A / B / O / AB" />
+          </div>
+          <div class="form-group">
+            <label for="f_position">လျှောက်ထားလိုသည့်ရာထူး</label>
+            <input id="f_position" type="text" />
+          </div>
+        </div>
+
+        <div class="dynamic-section">
+          <div class="dynamic-header">
+            <strong>ပညာအရည်အချင်း</strong>
+            <button type="button" class="small-btn primary add-line-btn" data-type="education">+ ထပ်ထည့်မည်</button>
+          </div>
+          <div id="modalLines_education" class="dynamic-items"></div>
+        </div>
+
+        <div class="dynamic-section">
+          <div class="dynamic-header">
+            <strong>အခြားအရည်အချင်း</strong>
+            <button type="button" class="small-btn primary add-line-btn" data-type="otherSkills">+ ထပ်ထည့်မည်</button>
+          </div>
+          <div id="modalLines_otherSkills" class="dynamic-items"></div>
+        </div>
+
+        <div class="dynamic-section">
+          <div class="dynamic-header">
+            <strong>တက်ရောက်ဖူးသည့်သင်တန်း</strong>
+            <button type="button" class="small-btn primary add-line-btn" data-type="courses">+ ထပ်ထည့်မည်</button>
+          </div>
+          <div id="modalLines_courses" class="dynamic-items"></div>
+        </div>
+
+        <div class="dynamic-section">
+          <div class="dynamic-header">
+            <strong>လုပ်ငန်းအတွေ့အကြုံ</strong>
+            <button type="button" class="small-btn primary add-line-btn" data-type="experience">+ ထပ်ထည့်မည်</button>
+          </div>
+          <div id="modalLines_experience" class="dynamic-items"></div>
+        </div>
+
+        <div class="form-row" style="margin-top: 12px;">
+          <div class="form-group">
+            <label for="f_address">နေရပ်လိပ်စာ</label>
+            <input id="f_address" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_phone">ဆက်သွယ်ရန်ဖုန်းနံပါတ်</label>
+            <input id="f_phone" type="text" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <div class="label-with-action">
+              <label for="f_date">ရက်စွဲ</label>
+              <button id="fillTodayModalBtn" class="small-btn" type="button">ယနေ့ရက်စွဲထည့်မည်</button>
+            </div>
+            <input id="f_date" type="text" placeholder="ဥပမာ - 04-12-2026" />
+          </div>
+          <div class="form-group">
+            <label for="f_signature">လျှောက်ထားသူ၏ ထိုးမြဲလက်မှတ် (အမည်/လက်မှတ်စာသား)</label>
+            <input id="f_signature" type="text" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelCvFormBtn" type="button">ပိတ်မည်</button>
+          <button type="submit" class="primary">ဖောင်ထဲသို့ ထည့်သွင်းမည်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal">
+      <h3 id="qrModalTitle">CV ဒေတာ QR Code & Share Link</h3>
+      <p>သက်ဆိုင်ရာ Profile ၏ အချက်အလက်ပြောင်းတိုင်း QR Code နှင့် Share Link ပါ သီးခြား ပြောင်းလဲပါသည်။</p>
+      <div class="qr-container">
+        <div id="qrcodeInstance"></div>
+        <button id="downloadQrBtn" class="primary small-btn" type="button">QR ပုံ Download</button>
+
+        <div class="link-share-box">
+          <div class="form-group" style="margin-bottom: 4px;">
+            <label for="modalShareLinkInput">Share Link (ယခု Profile အတွက် သီးသန့်လင့်)</label>
+            <div class="link-copy-row">
+              <input id="modalShareLinkInput" type="text" readonly />
+              <button id="copyModalLinkBtn" class="small-btn" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="import-box">
+          <div class="form-group" style="margin-bottom: 6px;">
+            <label for="qrImportTextarea">QR စကင်န်ဖတ်ထားသော စာသား Paste ထည့်ရန်</label>
+            <textarea id="qrImportTextarea" placeholder='{"name":"...","phone":"..."}'></textarea>
+          </div>
+          <div id="qrImportError" class="modal-error"></div>
+          <button id="importQrBtn" class="small-btn" type="button">Import ဖြင့် ထည့်မည်</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="closeQrBtn" class="primary" type="button">ပိတ်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PROFILES_KEY = "ko_yey_ya_za_win_profiles_v2";
+      const ACTIVE_PROFILE_KEY = "ko_yey_ya_za_win_active_profile_v2";
+      const LEGACY_STORAGE_KEY = "ko_yey_ya_za_win_data_v1";
+      const LEGACY_PASSCODE_KEY = "ko_yey_ya_za_win_passcode_v1";
+      const DEFAULT_PASSCODE = "1234";
+
+      const cvSheet = document.getElementById("cvSheet");
+      const activeProfileBadge = document.getElementById("activeProfileBadge");
+      const statusText = document.getElementById("statusText");
+      const statusLabel = document.getElementById("statusLabel");
+      const manageProfilesBtn = document.getElementById("manageProfilesBtn");
+      const toggleEditBtn = document.getElementById("toggleEditBtn");
+      const openFormBtn = document.getElementById("openFormBtn");
+      const changePasscodeBtn = document.getElementById("changePasscodeBtn");
+      const saveBtn = document.getElementById("saveBtn");
+      const copyLinkBtn = document.getElementById("copyLinkBtn");
+      const exportJsonBtn = document.getElementById("exportJsonBtn");
+      const importJsonBtn = document.getElementById("importJsonBtn");
+      const jsonFileInput = document.getElementById("jsonFileInput");
+      const qrShareBtn = document.getElementById("qrShareBtn");
+      const printBtn = document.getElementById("printBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const fillTodaySheetBtn = document.getElementById("fillTodaySheetBtn");
+      const fillTodayModalBtn = document.getElementById("fillTodayModalBtn");
+
+      const photoBox = document.getElementById("photoBox");
+      const photoInput = document.getElementById("photoInput");
+      const photoPickBtn = document.getElementById("photoPickBtn");
+      const photoPreview = document.getElementById("photoPreview");
+
+      const liveQrCodeEl = document.getElementById("liveQrCode");
+      const qrcodeInstanceEl = document.getElementById("qrcodeInstance");
+      const downloadQrBtn = document.getElementById("downloadQrBtn");
+      const modalShareLinkInput = document.getElementById("modalShareLinkInput");
+      const copyModalLinkBtn = document.getElementById("copyModalLinkBtn");
+      const qrImportTextarea = document.getElementById("qrImportTextarea");
+      const qrImportError = document.getElementById("qrImportError");
+      const importQrBtn = document.getElementById("importQrBtn");
+
+      const profileModal = document.getElementById("profileModal");
+      const profileListContainer = document.getElementById("profileListContainer");
+      const newProfileNameInput = document.getElementById("newProfileNameInput");
+      const newProfilePasscodeInput = document.getElementById("newProfilePasscodeInput");
+      const newProfileError = document.getElementById("newProfileError");
+      const createProfileBtn = document.getElementById("createProfileBtn");
+      const closeProfileModalBtn = document.getElementById("closeProfileModalBtn");
+
+      const passcodeModal = document.getElementById("passcodeModal");
+      const passcodeModalHint = document.getElementById("passcodeModalHint");
+      const passcodeInput = document.getElementById("passcodeInput");
+      const passcodeError = document.getElementById("passcodeError");
+      const cancelPasscodeBtn = document.getElementById("cancelPasscodeBtn");
+      const confirmPasscodeBtn = document.getElementById("confirmPasscodeBtn");
+
+      const changePasscodeModal = document.getElementById("changePasscodeModal");
+      const oldPasscodeInput = document.getElementById("oldPasscodeInput");
+      const newPasscodeInput = document.getElementById("newPasscodeInput");
+      const confirmNewPasscodeInput = document.getElementById("confirmNewPasscodeInput");
+      const changePasscodeError = document.getElementById("changePasscodeError");
+      const cancelChangePasscodeBtn = document.getElementById("cancelChangePasscodeBtn");
+      const saveNewPasscodeBtn = document.getElementById("saveNewPasscodeBtn");
+
+      const cvFormModal = document.getElementById("cvFormModal");
+      const cvModalForm = document.getElementById("cvModalForm");
+      const cancelCvFormBtn = document.getElementById("cancelCvFormBtn");
+
+      const qrModal = document.getElementById("qrModal");
+      const closeQrBtn = document.getElementById("closeQrBtn");
+
+      const singleFields = [
+        "name", "fatherName", "nrc", "dob", "race", "religion",
+        "marital", "gender", "height", "weight", "bloodGroup",
+        "position", "address", "phone", "date", "signature"
+      ];
+
+      const multiTypes = ["education", "otherSkills", "courses", "experience"];
+
+      const cvLineContainers = {
+        education: document.getElementById("cvLines_education"),
+        otherSkills: document.getElementById("cvLines_otherSkills"),
+        courses: document.getElementById("cvLines_courses"),
+        experience: document.getElementById("cvLines_experience")
+      };
+
+      const modalLineContainers = {
+        education: document.getElementById("modalLines_education"),
+        otherSkills: document.getElementById("modalLines_otherSkills"),
+        courses: document.getElementById("modalLines_courses"),
+        experience: document.getElementById("modalLines_experience")
+      };
+
+      let profilesMap = {};
+      let activeProfileId = "default";
+      let isUnlocked = false;
+      let pendingAction = null;
+      let touchStartY = 0;
+
+      function createEmptyCvData() {
+        const fields = {};
+        singleFields.forEach((k) => { fields[k] = ""; });
+        return {
+          fields,
+          multi: {
+            education: [""],
+            otherSkills: [""],
+            courses: [""],
+            experience: [""]
+          },
+          photoData: ""
+        };
+      }
+
+      async function sha256Hex(text) {
+        const msgBuffer = new TextEncoder().encode(String(text));
+        if (window.crypto && window.crypto.subtle) {
+          const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        // Simple fallback hash if crypto.subtle is unavailable on non-HTTPS local context
+        let h = 2166136261;
+        const str = String(text);
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+        }
+        return (h >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function persistProfilesStore() {
+        try {
+          localStorage.setItem(PROFILES_KEY, JSON.stringify(profilesMap));
+          localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      async function initProfilesStore() {
+        let loaded = null;
+        try {
+          const raw = localStorage.getItem(PROFILES_KEY);
+          if (raw) loaded = JSON.parse(raw);
+        } catch (err) {
+          loaded = null;
+        }
+
+        if (loaded && typeof loaded === "object" && Object.keys(loaded).length > 0) {
+          profilesMap = loaded;
+        } else {
+          let legacyPass = DEFAULT_PASSCODE;
+          let legacyData = createEmptyCvData();
+          try {
+            const oldPass = localStorage.getItem(LEGACY_PASSCODE_KEY);
+            if (oldPass) legacyPass = oldPass;
+            const oldDataRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (oldDataRaw) {
+              const parsedOld = JSON.parse(oldDataRaw);
+              if (parsedOld && typeof parsedOld === "object") {
+                legacyData = {
+                  fields: Object.assign(createEmptyCvData().fields, parsedOld.fields || {}),
+                  multi: Object.assign(createEmptyCvData().multi, parsedOld.multi || {}),
+                  photoData: parsedOld.photoData || ""
+                };
+              }
+            }
+          } catch (err) {
+            // Ignore legacy migration error
+          }
+
+          const passHash = await sha256Hex(legacyPass);
+          profilesMap = {
+            default: {
+              id: "default",
+              label: "မူလအသုံးပြုသူ",
+              passHash,
+              data: legacyData
+            }
+          };
+        }
+
+        try {
+          const savedActive = localStorage.getItem(ACTIVE_PROFILE_KEY);
+          if (savedActive && profilesMap[savedActive]) {
+            activeProfileId = savedActive;
+          } else {
+            activeProfileId = Object.keys(profilesMap)[0];
+          }
+        } catch (err) {
+          activeProfileId = Object.keys(profilesMap)[0];
+        }
+
+        persistProfilesStore();
+      }
+
+      function getActiveProfile() {
+        if (!profilesMap[activeProfileId]) {
+          const firstKey = Object.keys(profilesMap)[0];
+          activeProfileId = firstKey;
+        }
+        return profilesMap[activeProfileId];
+      }
+
+      function updateProfileBadge() {
+        const prof = getActiveProfile();
+        if (activeProfileBadge && prof) {
+          activeProfileBadge.textContent = `Profile: ${prof.label}`;
+        }
+      }
+
+      function getTodayFormatted() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const yyyy = String(now.getFullYear());
+        return `${dd}-${mm}-${yyyy}`;
+      }
+
+      function applyTodayDateToSheet() {
+        const dateEl = document.querySelector('[data-field="date"]');
+        if (dateEl) {
+          dateEl.innerText = getTodayFormatted();
+        }
+        saveData(false);
+        syncLiveState();
+      }
+
+      function applyEditableState() {
+        document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+          el.setAttribute("contenteditable", isUnlocked ? "true" : "false");
+        });
+      }
+
+      function setEditMode(enable) {
+        isUnlocked = enable;
+        cvSheet.classList.toggle("edit-mode", enable);
+        applyEditableState();
+
+        if (enable) {
+          statusLabel.textContent = "ပြင်ဆင်ခွင့် ရရှိထားသည် (ပြင်လိုက်တိုင်း QR နှင့် Link လိုက်ပြောင်းသည်)";
+          statusText.classList.add("unlocked");
+          toggleEditBtn.textContent = "ပြင်ဆင်မှု ပိတ်မည်";
+        } else {
+          statusLabel.textContent = "ကြည့်ရှုနေသည် (ပြင်ရန် ဤ Profile ၏ Passcode လိုအပ်ပါသည်)";
+          statusText.classList.remove("unlocked");
+          toggleEditBtn.textContent = "ပြင်ဆင်ရန် (Passcode)";
+        }
+      }
+
+      function renderSheetLines(type, items) {
+        const container = cvLineContainers[type];
+        if (!container) return;
+        container.innerHTML = "";
+        const list = Array.isArray(items) && items.length > 0 ? items : [""];
+        list.forEach((txt) => {
+          const line = document.createElement("div");
+          line.className = "dotted-line";
+          line.setAttribute("data-editable", "true");
+          line.textContent = txt;
+          container.appendChild(line);
+        });
+        applyEditableState();
+      }
+
+      function getSheetLines(type) {
+        const container = cvLineContainers[type];
+        if (!container) return [""];
+        const lines = Array.from(container.querySelectorAll(".dotted-line")).map((d) => d.innerText);
+        return lines.length > 0 ? lines : [""];
+      }
+
+      function createModalLineRow(value) {
+        const row = document.createElement("div");
+        row.className = "dynamic-row";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = value || "";
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "small-btn danger-outline";
+        removeBtn.textContent = "ဖျက်မည်";
+        removeBtn.addEventListener("click", () => {
+          row.remove();
+        });
+
+        row.appendChild(input);
+        row.appendChild(removeBtn);
+        return row;
+      }
+
+      function addModalLine(type, value) {
+        const container = modalLineContainers[type];
+        if (!container) return;
+        const row = createModalLineRow(value);
+        container.appendChild(row);
+        if (!value) {
+          const input = row.querySelector("input");
+          if (input) input.focus();
+        }
+      }
+
+      function populateFormModal() {
+        singleFields.forEach((key) => {
+          const targetEl = document.querySelector(`[data-field="${key}"]`);
+          const inputEl = document.getElementById(`f_${key}`);
+          if (targetEl && inputEl) {
+            inputEl.value = targetEl.innerText.trim();
+          }
+        });
+
+        multiTypes.forEach((type) => {
+          const container = modalLineContainers[type];
+          container.innerHTML = "";
+          const lines = getSheetLines(type);
+          lines.forEach((val) => {
+            container.appendChild(createModalLineRow(val.trim()));
+          });
+        });
+      }
+
+      function applyFormModal(e) {
+        e.preventDefault();
+
+        singleFields.forEach((key) => {
+          const targetEl = document.querySelector(`[data-field="${key}"]`);
+          const inputEl = document.getElementById(`f_${key}`);
+          if (targetEl && inputEl) {
+            targetEl.innerText = inputEl.value;
+          }
+        });
+
+        multiTypes.forEach((type) => {
+          const container = modalLineContainers[type];
+          const values = Array.from(container.querySelectorAll("input"))
+            .map((inp) => inp.value.trim())
+            .filter((v) => v.length > 0);
+          renderSheetLines(type, values.length > 0 ? values : [""]);
+        });
+
+        saveData(false);
+        syncLiveState();
+        closeCvFormModal();
+        alert("ကိုယ်ရေးရာဇဝင်အချက်အလက်များ၊ QR Code နှင့် Share Link ကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။");
+      }
+
+      function openPasscodeModal(afterSuccess) {
+        pendingAction = afterSuccess || null;
+        passcodeInput.value = "";
+        passcodeError.textContent = "";
+        const prof = getActiveProfile();
+        if (passcodeModalHint && prof) {
+          passcodeModalHint.textContent = `“${prof.label}” Profile ကို ပြင်ဆင်ရန် ကိုယ်ပိုင် Passcode ရိုက်ထည့်ပါ (မူလ Profile အတွက်: 1234)။`;
+        }
+        passcodeModal.classList.add("open");
+        setTimeout(() => passcodeInput.focus(), 60);
+      }
+
+      function closePasscodeModal() {
+        passcodeModal.classList.remove("open");
+        pendingAction = null;
+      }
+
+      function requireUnlock(callback) {
+        if (isUnlocked) {
+          callback();
+        } else {
+          openPasscodeModal(callback);
+        }
+      }
+
+      async function verifyPasscode() {
+        const entered = passcodeInput.value.trim();
+        const prof = getActiveProfile();
+        if (!prof) return;
+
+        const enteredHash = await sha256Hex(entered);
+        if (enteredHash === prof.passHash) {
+          const action = pendingAction;
+          closePasscodeModal();
+          setEditMode(true);
+          if (typeof action === "function") {
+            action();
+          }
+        } else {
+          passcodeError.textContent = "Passcode မှားယွင်းနေပါသည်။";
+          passcodeInput.focus();
+        }
+      }
+
+      function openChangePasscodeModal() {
+        oldPasscodeInput.value = "";
+        newPasscodeInput.value = "";
+        confirmNewPasscodeInput.value = "";
+        changePasscodeError.textContent = "";
+        changePasscodeModal.classList.add("open");
+        setTimeout(() => oldPasscodeInput.focus(), 60);
+      }
+
+      function closeChangePasscodeModal() {
+        changePasscodeModal.classList.remove("open");
+      }
+
+      async function handleChangePasscode() {
+        const oldCode = oldPasscodeInput.value.trim();
+        const newCode = newPasscodeInput.value.trim();
+        const confirmCode = confirmNewPasscodeInput.value.trim();
+        const prof = getActiveProfile();
+        if (!prof) return;
+
+        const oldHash = await sha256Hex(oldCode);
+        if (oldHash !== prof.passHash) {
+          changePasscodeError.textContent = "လက်ရှိ Passcode မှားယွင်းနေပါသည်။";
+          oldPasscodeInput.focus();
+          return;
+        }
+
+        if (newCode.length < 4) {
+          changePasscodeError.textContent = "Passcode အသစ်သည် အနည်းဆုံး ၄ လုံး ရှိရပါမည်။";
+          newPasscodeInput.focus();
+          return;
+        }
+
+        if (newCode !== confirmCode) {
+          changePasscodeError.textContent = "Passcode အသစ် နှစ်ခု တူညီမှု မရှိပါ။";
+          confirmNewPasscodeInput.focus();
+          return;
+        }
+
+        prof.passHash = await sha256Hex(newCode);
+        persistProfilesStore();
+        syncLiveState();
+        closeChangePasscodeModal();
+        alert(`“${prof.label}” Profile ၏ Passcode အသစ်ကို သိမ်းဆည်းပြီးပါပြီ။`);
+      }
+
+      function renderProfileList() {
+        profileListContainer.innerHTML = "";
+        Object.values(profilesMap).forEach((prof) => {
+          const isCurrent = prof.id === activeProfileId;
+          const item = document.createElement("div");
+          item.className = `profile-item${isCurrent ? " active" : ""}`;
+
+          const info = document.createElement("div");
+          info.className = "profile-item-info";
+
+          const title = document.createElement("div");
+          title.className = "profile-item-name";
+          title.textContent = prof.label + (isCurrent ? " (လက်ရှိသုံးနေသည်)" : "");
+
+          const meta = document.createElement("div");
+          meta.className = "profile-item-meta";
+          const cvName = (prof.data && prof.data.fields && prof.data.fields.name) ? prof.data.fields.name.trim() : "";
+          meta.textContent = cvName ? `အမည်: ${cvName}` : "အချက်အလက် မဖြည့်ရသေးပါ";
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const actions = document.createElement("div");
+          actions.className = "profile-item-actions";
+
+          if (!isCurrent) {
+            const switchBtn = document.createElement("button");
+            switchBtn.type = "button";
+            switchBtn.className = "small-btn primary";
+            switchBtn.textContent = "ပြောင်းသုံးမည်";
+            switchBtn.addEventListener("click", () => {
+              switchToProfile(prof.id);
+              profileModal.classList.remove("open");
+            });
+            actions.appendChild(switchBtn);
+          }
+
+          if (Object.keys(profilesMap).length > 1) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "small-btn danger-outline";
+            delBtn.textContent = "ဖျက်မည်";
+            delBtn.addEventListener("click", () => {
+              const ok = confirm(`“${prof.label}” Profile ကို အပြီးဖျက်မည်လား?`);
+              if (!ok) return;
+              delete profilesMap[prof.id];
+              if (activeProfileId === prof.id) {
+                activeProfileId = Object.keys(profilesMap)[0];
+              }
+              persistProfilesStore();
+              switchToProfile(activeProfileId);
+              renderProfileList();
+            });
+            actions.appendChild(delBtn);
+          }
+
+          item.appendChild(info);
+          item.appendChild(actions);
+          profileListContainer.appendChild(item);
+        });
+      }
+
+      function switchToProfile(profileId) {
+        if (!profilesMap[profileId]) return;
+        activeProfileId = profileId;
+        persistProfilesStore();
+        setEditMode(false);
+        renderActiveProfileToSheet();
+        syncLiveState();
+      }
+
+      async function handleCreateNewProfile() {
+        newProfileError.textContent = "";
+        const label = newProfileNameInput.value.trim();
+        const passcode = newProfilePasscodeInput.value.trim();
+
+        if (!label) {
+          newProfileError.textContent = "Profile အမည် ထည့်သွင်းပါ။";
+          newProfileNameInput.focus();
+          return;
+        }
+        if (passcode.length < 4) {
+          newProfileError.textContent = "ကိုယ်ပိုင် Passcode သည် အနည်းဆုံး ၄ လုံး ရှိရပါမည်။";
+          newProfilePasscodeInput.focus();
+          return;
+        }
+
+        const newId = `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        const passHash = await sha256Hex(passcode);
+        const initialData = createEmptyCvData();
+        initialData.fields.name = label;
+
+        profilesMap[newId] = {
+          id: newId,
+          label,
+          passHash,
+          data: initialData
+        };
+
+        newProfileNameInput.value = "";
+        newProfilePasscodeInput.value = "";
+        switchToProfile(newId);
+        setEditMode(true);
+        profileModal.classList.remove("open");
+        alert(`“${label}” Profile အသစ် ဖန်တီးပြီး ပြင်ဆင်ခွင့် ဖွင့်ပေးထားပါပြီ။`);
+      }
+
+      function openCvFormModal() {
+        populateFormModal();
+        cvFormModal.classList.add("open");
+        setTimeout(() => {
+          const first = document.getElementById("f_name");
+          if (first) first.focus();
+        }, 60);
+      }
+
+      function closeCvFormModal() {
+        cvFormModal.classList.remove("open");
+      }
+
+      function applyPhoto(dataUrl) {
+        if (dataUrl) {
+          photoPreview.src = dataUrl;
+          photoBox.classList.add("has-photo");
+        } else {
+          photoPreview.removeAttribute("src");
+          photoBox.classList.remove("has-photo");
+        }
+      }
+
+      function collectDataFromSheet() {
+        const fields = {};
+        singleFields.forEach((key) => {
+          const el = document.querySelector(`[data-field="${key}"]`);
+          fields[key] = el ? el.innerText : "";
+        });
+
+        const multi = {};
+        multiTypes.forEach((type) => {
+          multi[type] = getSheetLines(type);
+        });
+
+        const photoData = photoBox.classList.contains("has-photo") ? photoPreview.src : "";
+
+        return { fields, multi, photoData };
+      }
+
+      function renderActiveProfileToSheet() {
+        const prof = getActiveProfile();
+        updateProfileBadge();
+        if (!prof || !prof.data) return;
+
+        const data = prof.data;
+        singleFields.forEach((key) => {
+          const el = document.querySelector(`[data-field="${key}"]`);
+          if (el) {
+            el.innerText = (data.fields && data.fields[key]) ? data.fields[key] : "";
+          }
+        });
+
+        multiTypes.forEach((type) => {
+          const arr = (data.multi && Array.isArray(data.multi[type])) ? data.multi[type] : [""];
+          renderSheetLines(type, arr);
+        });
+
+        applyPhoto(data.photoData || "");
+      }
+
+      function buildCompactShareObject() {
+        const prof = getActiveProfile();
+        const data = collectDataFromSheet();
+        return {
+          pid: prof ? prof.id : "default",
+          plabel: prof ? prof.label : "မူလအသုံးပြုသူ",
+          phash: prof ? prof.passHash : "",
+          name: (data.fields.name || "").trim(),
+          fatherName: (data.fields.fatherName || "").trim(),
+          nrc: (data.fields.nrc || "").trim(),
+          dob: (data.fields.dob || "").trim(),
+          race: (data.fields.race || "").trim(),
+          religion: (data.fields.religion || "").trim(),
+          marital: (data.fields.marital || "").trim(),
+          gender: (data.fields.gender || "").trim(),
+          height: (data.fields.height || "").trim(),
+          weight: (data.fields.weight || "").trim(),
+          bloodGroup: (data.fields.bloodGroup || "").trim(),
+          education: (data.multi.education || []).map((s) => s.trim()).filter(Boolean),
+          otherSkills: (data.multi.otherSkills || []).map((s) => s.trim()).filter(Boolean),
+          courses: (data.multi.courses || []).map((s) => s.trim()).filter(Boolean),
+          experience: (data.multi.experience || []).map((s) => s.trim()).filter(Boolean),
+          position: (data.fields.position || "").trim(),
+          address: (data.fields.address || "").trim(),
+          phone: (data.fields.phone || "").trim(),
+          date: (data.fields.date || "").trim(),
+          signature: (data.fields.signature || "").trim()
+        };
+      }
+
+      function encodeUtf8ToBase64Url(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeBase64UrlToUtf8(b64url) {
+        const b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+        const padLen = (4 - (b64.length % 4)) % 4;
+        const padded = b64 + "=".repeat(padLen);
+        const binary = atob(padded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function buildShareUrl() {
+        const compactJson = JSON.stringify(buildCompactShareObject());
+        const encoded = encodeUtf8ToBase64Url(compactJson);
+        const base = `${window.location.origin && window.location.origin !== "null" ? window.location.origin : ""}${window.location.pathname || ""}`;
+        return `${base}#cv=${encoded}`;
+      }
+
+      function updateUrlHashSilently(shareUrl) {
+        try {
+          const hashPart = shareUrl.split("#")[1];
+          if (hashPart && window.history && typeof window.history.replaceState === "function") {
+            window.history.replaceState(null, "", `#${hashPart}`);
+          }
+        } catch (err) {
+          // Ignore history restriction on file://
+        }
+      }
+
+      function buildQrPayloadText() {
+        const obj = buildCompactShareObject();
+        // Omit phash from raw QR JSON so QR code density stays compact & easy to scan
+        const qrClean = Object.assign({}, obj);
+        delete qrClean.phash;
+        return JSON.stringify(qrClean);
+      }
+
+      function renderQrInto(targetEl, text, size) {
+        if (!targetEl || typeof QRCode === "undefined") return;
+        targetEl.innerHTML = "";
+        const safeText = text && text.trim() ? text : "{}";
+        new QRCode(targetEl, {
+          text: safeText,
+          width: size,
+          height: size,
+          colorDark: "#1b2a4a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      function syncLiveState() {
+        const payloadText = buildQrPayloadText();
+        const shareUrl = buildShareUrl();
+
+        renderQrInto(liveQrCodeEl, payloadText, 104);
+        if (modalShareLinkInput) {
+          modalShareLinkInput.value = shareUrl;
+        }
+        if (qrModal.classList.contains("open")) {
+          renderQrInto(qrcodeInstanceEl, payloadText, 210);
+        }
+        updateUrlHashSilently(shareUrl);
+      }
+
+      function copyTextToClipboard(text, onDone) {
+        if (!text) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(onDone).catch(() => {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {
+          // Ignore copy error
+        }
+        document.body.removeChild(temp);
+        if (typeof onDone === "function") onDone();
+      }
+
+      function downloadQrImage() {
+        const img = qrcodeInstanceEl.querySelector("img");
+        const canvas = qrcodeInstanceEl.querySelector("canvas");
+        let dataUrl = "";
+
+        if (img && img.src && img.src.startsWith("data:image")) {
+          dataUrl = img.src;
+        } else if (canvas) {
+          dataUrl = canvas.toDataURL("image/png");
+        }
+
+        if (!dataUrl) {
+          alert("QR ပုံကို Download ဆွဲရန် အသင့်မဖြစ်သေးပါ။");
+          return;
+        }
+
+        const prof = getActiveProfile();
+        const safeName = prof ? prof.label.replace(/\s+/g, "_") : "cv";
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = `${safeName}-qrcode.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function applyParsedCvData(parsed, successMsg, shouldSave) {
+        if (!parsed || typeof parsed !== "object") {
+          return { ok: false, error: "မှန်ကန်သော CV ဒေတာ မဟုတ်ပါ။" };
+        }
+
+        const sourceFields = parsed.fields && typeof parsed.fields === "object" ? parsed.fields : parsed;
+        singleFields.forEach((key) => {
+          if (Object.prototype.hasOwnProperty.call(sourceFields, key)) {
+            const el = document.querySelector(`[data-field="${key}"]`);
+            if (el) {
+              el.innerText = sourceFields[key] != null ? String(sourceFields[key]) : "";
+            }
+          }
+        });
+
+        const sourceMulti = parsed.multi && typeof parsed.multi === "object" ? parsed.multi : parsed;
+        multiTypes.forEach((type) => {
+          if (Array.isArray(sourceMulti[type])) {
+            renderSheetLines(type, sourceMulti[type]);
+          }
+        });
+
+        if (Object.prototype.hasOwnProperty.call(parsed, "photoData") && typeof parsed.photoData === "string") {
+          applyPhoto(parsed.photoData);
+        }
+
+        if (shouldSave !== false) {
+          saveData(false);
+        }
+        syncLiveState();
+        if (successMsg) {
+          alert(successMsg);
+        }
+        return { ok: true };
+      }
+
+      async function loadFromUrlHashIfPresent() {
+        const hash = window.location.hash || "";
+        const match = hash.match(/cv=([^&]+)/);
+        if (!match || !match[1]) return false;
+
+        try {
+          const decodedJson = decodeBase64UrlToUtf8(match[1]);
+          const parsed = JSON.parse(decodedJson);
+          if (!parsed || typeof parsed !== "object") return false;
+
+          const incomingId = parsed.pid && typeof parsed.pid === "string" ? parsed.pid : `shared_${Date.now().toString(36)}`;
+          const incomingLabel = parsed.plabel && typeof parsed.plabel === "string"
+            ? parsed.plabel
+            : ((parsed.name && parsed.name.trim()) ? parsed.name.trim() : "မျှဝေထားသော Profile");
+          const incomingPassHash = (parsed.phash && typeof parsed.phash === "string")
+            ? parsed.phash
+            : await sha256Hex(DEFAULT_PASSCODE);
+
+          const structuredData = createEmptyCvData();
+          singleFields.forEach((key) => {
+            if (parsed[key] != null) structuredData.fields[key] = String(parsed[key]);
+          });
+          multiTypes.forEach((type) => {
+            if (Array.isArray(parsed[type]) && parsed[type].length > 0) {
+              structuredData.multi[type] = parsed[type].map((v) => String(v));
+            }
+          });
+
+          const existingPhoto = (profilesMap[incomingId] && profilesMap[incomingId].data)
+            ? profilesMap[incomingId].data.photoData
+            : "";
+          structuredData.photoData = existingPhoto;
+
+          profilesMap[incomingId] = {
+            id: incomingId,
+            label: incomingLabel,
+            passHash: incomingPassHash,
+            data: structuredData
+          };
+          activeProfileId = incomingId;
+          persistProfilesStore();
+
+          setEditMode(false);
+          renderActiveProfileToSheet();
+          syncLiveState();
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function applyImportedQrData(rawText) {
+        qrImportError.textContent = "";
+        const trimmed = (rawText || "").trim();
+        if (!trimmed) {
+          qrImportError.textContent = "QR စကင်န်ဖတ်ထားသော စာသားကို Paste ထည့်ပါ။";
+          return;
+        }
+
+        let parsed = null;
+        try {
+          parsed = JSON.parse(trimmed);
+        } catch (err) {
+          qrImportError.textContent = "JSON စာသားပုံစံ မှားယွင်းနေပါသည်။";
+          return;
+        }
+
+        const res = applyParsedCvData(parsed, "QR အချက်အလက်များကို ဖောင်ထဲသို့ ထည့်သွင်းပြီးပါပြီ။", true);
+        if (!res.ok) {
+          qrImportError.textContent = res.error;
+          return;
+        }
+
+        qrImportTextarea.value = "";
+        qrModal.classList.remove("open");
+      }
+
+      function exportJsonFile() {
+        const prof = getActiveProfile();
+        const payload = {
+          profileId: prof ? prof.id : "default",
+          profileLabel: prof ? prof.label : "မူလအသုံးပြုသူ",
+          ...collectDataFromSheet()
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const safeName = prof ? prof.label.replace(/\s+/g, "_") : "cv";
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${safeName}-data.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function handleJsonFileSelected(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          try {
+            const parsed = JSON.parse(String(evt.target.result || ""));
+            const res = applyParsedCvData(parsed, "JSON ဖိုင်မှ အချက်အလက်များကို ထည့်သွင်းပြီးပါပြီ။", true);
+            if (!res.ok) {
+              alert(res.error);
+            }
+          } catch (err) {
+            alert("မှန်ကန်သော JSON ဖိုင် မဟုတ်ပါ။");
+          }
+        };
+        reader.readAsText(file);
+        jsonFileInput.value = "";
+      }
+
+      function saveData(showAlert) {
+        const prof = getActiveProfile();
+        if (!prof) return;
+        prof.data = collectDataFromSheet();
+        persistProfilesStore();
+        if (showAlert) {
+          alert(`“${prof.label}” Profile ၏ အချက်အလက်များကို သိမ်းဆည်းပြီးပါပြီ။`);
+        }
+      }
+
+      document.querySelectorAll(".add-line-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const type = btn.getAttribute("data-type");
+          addModalLine(type, "");
+        });
+      });
+
+      manageProfilesBtn.addEventListener("click", () => {
+        newProfileError.textContent = "";
+        renderProfileList();
+        profileModal.classList.add("open");
+      });
+
+      closeProfileModalBtn.addEventListener("click", () => {
+        profileModal.classList.remove("open");
+      });
+
+      createProfileBtn.addEventListener("click", handleCreateNewProfile);
+
+      fillTodaySheetBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          applyTodayDateToSheet();
+        });
+      });
+
+      fillTodayModalBtn.addEventListener("click", () => {
+        const dateInput = document.getElementById("f_date");
+        if (dateInput) {
+          dateInput.value = getTodayFormatted();
+          dateInput.focus();
+        }
+      });
+
+      copyLinkBtn.addEventListener("click", () => {
+        const prof = getActiveProfile();
+        const link = buildShareUrl();
+        copyTextToClipboard(link, () => {
+          alert(`“${prof ? prof.label : ""}” Profile အတွက် သီးသန့် Share Link ကို ကော်ပီယူပြီးပါပြီ။`);
+        });
+      });
+
+      copyModalLinkBtn.addEventListener("click", () => {
+        const link = modalShareLinkInput.value || buildShareUrl();
+        copyTextToClipboard(link, () => {
+          alert("Share Link ကို ကော်ပီယူပြီးပါပြီ။");
+        });
+      });
+
+      toggleEditBtn.addEventListener("click", () => {
+        if (isUnlocked) {
+          saveData(false);
+          syncLiveState();
+          setEditMode(false);
+        } else {
+          openPasscodeModal(null);
+        }
+      });
+
+      openFormBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          openCvFormModal();
+        });
+      });
+
+      changePasscodeBtn.addEventListener("click", () => {
+        openChangePasscodeModal();
+      });
+
+      exportJsonBtn.addEventListener("click", exportJsonFile);
+
+      importJsonBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          jsonFileInput.click();
+        });
+      });
+
+      jsonFileInput.addEventListener("change", handleJsonFileSelected);
+
+      qrShareBtn.addEventListener("click", () => {
+        qrImportError.textContent = "";
+        const shareUrl = buildShareUrl();
+        modalShareLinkInput.value = shareUrl;
+        renderQrInto(qrcodeInstanceEl, buildQrPayloadText(), 210);
+        qrModal.classList.add("open");
+      });
+
+      downloadQrBtn.addEventListener("click", downloadQrImage);
+
+      importQrBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          applyImportedQrData(qrImportTextarea.value);
+        });
+      });
+
+      closeQrBtn.addEventListener("click", () => {
+        qrModal.classList.remove("open");
+      });
+
+      confirmPasscodeBtn.addEventListener("click", verifyPasscode);
+      cancelPasscodeBtn.addEventListener("click", closePasscodeModal);
+
+      passcodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          verifyPasscode();
+        } else if (e.key === "Escape") {
+          closePasscodeModal();
+        }
+      });
+
+      cancelChangePasscodeBtn.addEventListener("click", closeChangePasscodeModal);
+      saveNewPasscodeBtn.addEventListener("click", handleChangePasscode);
+
+      cancelCvFormBtn.addEventListener("click", closeCvFormModal);
+      cvModalForm.addEventListener("submit", applyFormModal);
+
+      function triggerPhotoPick() {
+        requireUnlock(() => {
+          photoInput.click();
+        });
+      }
+
+      photoBox.addEventListener("click", triggerPhotoPick);
+      photoPickBtn.addEventListener("click", triggerPhotoPick);
+
+      photoInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          applyPhoto(evt.target.result);
+          saveData(false);
+        };
+        reader.readAsDataURL(file);
+        photoInput.value = "";
+      });
+
+      document.addEventListener("mousedown", (e) => {
+        const targetEditable = e.target.closest('[data-editable="true"]');
+        if (targetEditable && !isUnlocked) {
+          e.preventDefault();
+          openPasscodeModal(() => {
+            targetEditable.focus();
+          });
+        }
+      });
+
+      document.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchend", (e) => {
+        const targetEditable = e.target.closest('[data-editable="true"]');
+        if (!targetEditable || isUnlocked) return;
+        const endY = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientY : touchStartY;
+        if (Math.abs(endY - touchStartY) < 10) {
+          e.preventDefault();
+          openPasscodeModal(() => {
+            targetEditable.focus();
+          });
+        }
+      }, { passive: false });
+
+      cvSheet.addEventListener("input", () => {
+        if (isUnlocked) {
+          saveData(false);
+          syncLiveState();
+        }
+      });
+
+      saveBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          saveData(true);
+          syncLiveState();
+        });
+      });
+
+      printBtn.addEventListener("click", () => {
+        window.print();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          const prof = getActiveProfile();
+          const ok = confirm(`“${prof ? prof.label : ""}” Profile ၏ အချက်အလက်များကို ဖျက်၍ အလွတ်ပြန်ထားမည်လား?`);
+          if (!ok) return;
+          if (prof) {
+            prof.data = createEmptyCvData();
+            persistProfilesStore();
+          }
+          renderActiveProfileToSheet();
+          syncLiveState();
+        });
+      });
+
+      window.addEventListener("hashchange", () => {
+        loadFromUrlHashIfPresent();
+      });
+
+      (async function bootstrap() {
+        await initProfilesStore();
+        setEditMode(false);
+        const loadedFromHash = await loadFromUrlHashIfPresent();
+        if (!loadedFromHash) {
+          renderActiveProfileToSheet();
+          syncLiveState();
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
