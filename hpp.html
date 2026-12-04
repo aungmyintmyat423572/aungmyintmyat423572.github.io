@@ -116,27 +116,6 @@
       box-shadow: 0 4px 18px rgba(37, 117, 214, 0.06);
     }
 
-    .toolbar-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 10px;
-      flex: 1 1 260px;
-    }
-
-    .profile-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid #b8d8fa;
-    }
-
     .toolbar-status {
       display: inline-flex;
       align-items: center;
@@ -144,6 +123,7 @@
       font-size: 12.5px;
       color: var(--muted);
       font-weight: 600;
+      flex: 1 1 220px;
     }
 
     .status-dot {
@@ -481,7 +461,7 @@
 
     .modal {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -570,66 +550,6 @@
       border-color: var(--primary);
       background: #ffffff;
       box-shadow: 0 0 0 3px rgba(37, 117, 214, 0.14);
-    }
-
-    .profile-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .profile-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid #d5e7fa;
-      background: #f8fbff;
-    }
-
-    .profile-item.active {
-      background: #e6f2ff;
-      border-color: var(--primary);
-    }
-
-    .profile-item-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .profile-item-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .profile-item-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .profile-item-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .new-profile-box {
-      padding: 12px;
-      border-radius: 12px;
-      background: #f4f9ff;
-      border: 1px solid #d5e7fa;
-    }
-
-    .new-profile-box h4 {
-      margin: 0 0 8px;
-      font-size: 14px;
-      color: var(--primary-dark);
     }
 
     .link-share-box {
@@ -887,15 +807,11 @@
   </div>
 
   <div class="toolbar">
-    <div class="toolbar-left">
-      <span id="activeProfileBadge" class="profile-badge">Profile: မူလအသုံးပြုသူ</span>
-      <div id="statusText" class="toolbar-status">
-        <span class="status-dot"></span>
-        <span id="statusLabel">ကြည့်ရှုနေသည် (ပြင်ရန် Passcode လိုအပ်ပါသည်)</span>
-      </div>
+    <div id="statusText" class="toolbar-status">
+      <span class="status-dot"></span>
+      <span id="statusLabel">ကြည့်ရှုနေသည် (ပြင်ရန် Passcode လိုအပ်ပါသည်)</span>
     </div>
     <div class="btn-group">
-      <button id="manageProfilesBtn" type="button">Profile (အသုံးပြုသူ)</button>
       <button id="toggleEditBtn" class="primary" type="button">ပြင်ဆင်ရန် (Passcode)</button>
       <button id="openFormBtn" type="button">CV ဖြည့်ရန် (Form)</button>
       <button id="changePasscodeBtn" type="button">Passcode ပြောင်းမည်</button>
@@ -1093,39 +1009,11 @@
     </main>
   </div>
 
-  <!-- Profile Management Modal -->
-  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
-    <div class="modal">
-      <h3 id="profileModalTitle">အသုံးပြုသူ Profile များ စီမံရန်</h3>
-      <p>သုံးစွဲသူတစ်ဦးချင်းစီအတွက် ကိုယ်ပိုင် Profile နှင့် Passcode သီးခြားစီ ခွဲသုံးနိုင်ပါသည်။</p>
-
-      <div id="profileListContainer" class="profile-list"></div>
-
-      <div class="new-profile-box">
-        <h4>+ Profile အသစ်ဖန်တီးမည်</h4>
-        <div class="form-group">
-          <label for="newProfileNameInput">Profile အမည် (ဥပမာ - မောင်မောင်)</label>
-          <input id="newProfileNameInput" type="text" placeholder="အသုံးပြုသူ အမည်ထည့်ပါ" />
-        </div>
-        <div class="form-group" style="margin-bottom: 8px;">
-          <label for="newProfilePasscodeInput">ကိုယ်ပိုင် Passcode (အနည်းဆုံး ၄ လုံး)</label>
-          <input id="newProfilePasscodeInput" type="password" inputmode="numeric" placeholder="ကိုယ်ပိုင် Passcode သတ်မှတ်ပါ" autocomplete="off" />
-        </div>
-        <div id="newProfileError" class="modal-error"></div>
-        <button id="createProfileBtn" class="primary small-btn" type="button">Profile အသစ်ဖန်တီးပြီး ပြောင်းမည်</button>
-      </div>
-
-      <div class="modal-actions">
-        <button id="closeProfileModalBtn" type="button">ပိတ်မည်</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Passcode Modal -->
   <div id="passcodeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="passcodeModalTitle">
     <div class="modal">
       <h3 id="passcodeModalTitle">Passcode ထည့်သွင်းပါ</h3>
-      <p id="passcodeModalHint">လက်ရှိ Profile အတွက် Passcode ရိုက်ထည့်ပါ (မူလ Profile အတွက်: <code>1234</code>)။</p>
+      <p>ပြင်ဆင်ရန် Passcode (မူလ: <code>1234</code>) ရိုက်ထည့်ပါ။</p>
       <input id="passcodeInput" type="password" inputmode="numeric" placeholder="Passcode ရိုက်ထည့်ပါ" autocomplete="off" />
       <div id="passcodeError" class="modal-error"></div>
       <div class="modal-actions">
@@ -1138,7 +1026,7 @@
   <!-- Change Passcode Modal -->
   <div id="changePasscodeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="changePasscodeTitle">
     <div class="modal">
-      <h3 id="changePasscodeTitle">လက်ရှိ Profile ၏ Passcode ပြောင်းလဲရန်</h3>
+      <h3 id="changePasscodeTitle">Passcode ပြောင်းလဲရန်</h3>
       <p>လက်ရှိ Passcode နှင့် Passcode အသစ်ကို ထည့်သွင်းပါ။</p>
       <div class="form-group">
         <label for="oldPasscodeInput">လက်ရှိ Passcode</label>
@@ -1302,14 +1190,14 @@
   <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal">
       <h3 id="qrModalTitle">CV ဒေတာ QR Code & Share Link</h3>
-      <p>သက်ဆိုင်ရာ Profile ၏ အချက်အလက်ပြောင်းတိုင်း QR Code နှင့် Share Link ပါ သီးခြား ပြောင်းလဲပါသည်။</p>
+      <p>အချက်အလက်ပြောင်းတိုင်း QR Code နှင့် Share Link ပါ အလိုအလျောက် ပြောင်းလဲပါသည်။</p>
       <div class="qr-container">
         <div id="qrcodeInstance"></div>
         <button id="downloadQrBtn" class="primary small-btn" type="button">QR ပုံ Download</button>
 
         <div class="link-share-box">
           <div class="form-group" style="margin-bottom: 4px;">
-            <label for="modalShareLinkInput">Share Link (ယခု Profile အတွက် သီးသန့်လင့်)</label>
+            <label for="modalShareLinkInput">Share Link (အချက်အလက်ပြောင်းတိုင်း ပြောင်းသည်)</label>
             <div class="link-copy-row">
               <input id="modalShareLinkInput" type="text" readonly />
               <button id="copyModalLinkBtn" class="small-btn" type="button">Copy</button>
@@ -1334,17 +1222,13 @@
 
   <script>
     (function () {
-      const PROFILES_KEY = "ko_yey_ya_za_win_profiles_v2";
-      const ACTIVE_PROFILE_KEY = "ko_yey_ya_za_win_active_profile_v2";
-      const LEGACY_STORAGE_KEY = "ko_yey_ya_za_win_data_v1";
-      const LEGACY_PASSCODE_KEY = "ko_yey_ya_za_win_passcode_v1";
+      const STORAGE_KEY = "ko_yey_ya_za_win_data_v1";
+      const PASSCODE_KEY = "ko_yey_ya_za_win_passcode_v1";
       const DEFAULT_PASSCODE = "1234";
 
       const cvSheet = document.getElementById("cvSheet");
-      const activeProfileBadge = document.getElementById("activeProfileBadge");
       const statusText = document.getElementById("statusText");
       const statusLabel = document.getElementById("statusLabel");
-      const manageProfilesBtn = document.getElementById("manageProfilesBtn");
       const toggleEditBtn = document.getElementById("toggleEditBtn");
       const openFormBtn = document.getElementById("openFormBtn");
       const changePasscodeBtn = document.getElementById("changePasscodeBtn");
@@ -1374,16 +1258,7 @@
       const qrImportError = document.getElementById("qrImportError");
       const importQrBtn = document.getElementById("importQrBtn");
 
-      const profileModal = document.getElementById("profileModal");
-      const profileListContainer = document.getElementById("profileListContainer");
-      const newProfileNameInput = document.getElementById("newProfileNameInput");
-      const newProfilePasscodeInput = document.getElementById("newProfilePasscodeInput");
-      const newProfileError = document.getElementById("newProfileError");
-      const createProfileBtn = document.getElementById("createProfileBtn");
-      const closeProfileModalBtn = document.getElementById("closeProfileModalBtn");
-
       const passcodeModal = document.getElementById("passcodeModal");
-      const passcodeModalHint = document.getElementById("passcodeModalHint");
       const passcodeInput = document.getElementById("passcodeInput");
       const passcodeError = document.getElementById("passcodeError");
       const cancelPasscodeBtn = document.getElementById("cancelPasscodeBtn");
@@ -1426,124 +1301,9 @@
         experience: document.getElementById("modalLines_experience")
       };
 
-      let profilesMap = {};
-      let activeProfileId = "default";
       let isUnlocked = false;
       let pendingAction = null;
       let touchStartY = 0;
-
-      function createEmptyCvData() {
-        const fields = {};
-        singleFields.forEach((k) => { fields[k] = ""; });
-        return {
-          fields,
-          multi: {
-            education: [""],
-            otherSkills: [""],
-            courses: [""],
-            experience: [""]
-          },
-          photoData: ""
-        };
-      }
-
-      async function sha256Hex(text) {
-        const msgBuffer = new TextEncoder().encode(String(text));
-        if (window.crypto && window.crypto.subtle) {
-          const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgBuffer);
-          const hashArray = Array.from(new Uint8Array(hashBuffer));
-          return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-        }
-        // Simple fallback hash if crypto.subtle is unavailable on non-HTTPS local context
-        let h = 2166136261;
-        const str = String(text);
-        for (let i = 0; i < str.length; i++) {
-          h ^= str.charCodeAt(i);
-          h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
-        }
-        return (h >>> 0).toString(16).padStart(8, "0");
-      }
-
-      function persistProfilesStore() {
-        try {
-          localStorage.setItem(PROFILES_KEY, JSON.stringify(profilesMap));
-          localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
-        } catch (err) {
-          // Ignore storage quota errors
-        }
-      }
-
-      async function initProfilesStore() {
-        let loaded = null;
-        try {
-          const raw = localStorage.getItem(PROFILES_KEY);
-          if (raw) loaded = JSON.parse(raw);
-        } catch (err) {
-          loaded = null;
-        }
-
-        if (loaded && typeof loaded === "object" && Object.keys(loaded).length > 0) {
-          profilesMap = loaded;
-        } else {
-          let legacyPass = DEFAULT_PASSCODE;
-          let legacyData = createEmptyCvData();
-          try {
-            const oldPass = localStorage.getItem(LEGACY_PASSCODE_KEY);
-            if (oldPass) legacyPass = oldPass;
-            const oldDataRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
-            if (oldDataRaw) {
-              const parsedOld = JSON.parse(oldDataRaw);
-              if (parsedOld && typeof parsedOld === "object") {
-                legacyData = {
-                  fields: Object.assign(createEmptyCvData().fields, parsedOld.fields || {}),
-                  multi: Object.assign(createEmptyCvData().multi, parsedOld.multi || {}),
-                  photoData: parsedOld.photoData || ""
-                };
-              }
-            }
-          } catch (err) {
-            // Ignore legacy migration error
-          }
-
-          const passHash = await sha256Hex(legacyPass);
-          profilesMap = {
-            default: {
-              id: "default",
-              label: "မူလအသုံးပြုသူ",
-              passHash,
-              data: legacyData
-            }
-          };
-        }
-
-        try {
-          const savedActive = localStorage.getItem(ACTIVE_PROFILE_KEY);
-          if (savedActive && profilesMap[savedActive]) {
-            activeProfileId = savedActive;
-          } else {
-            activeProfileId = Object.keys(profilesMap)[0];
-          }
-        } catch (err) {
-          activeProfileId = Object.keys(profilesMap)[0];
-        }
-
-        persistProfilesStore();
-      }
-
-      function getActiveProfile() {
-        if (!profilesMap[activeProfileId]) {
-          const firstKey = Object.keys(profilesMap)[0];
-          activeProfileId = firstKey;
-        }
-        return profilesMap[activeProfileId];
-      }
-
-      function updateProfileBadge() {
-        const prof = getActiveProfile();
-        if (activeProfileBadge && prof) {
-          activeProfileBadge.textContent = `Profile: ${prof.label}`;
-        }
-      }
 
       function getTodayFormatted() {
         const now = new Date();
@@ -1562,6 +1322,23 @@
         syncLiveState();
       }
 
+      function getActivePasscode() {
+        try {
+          return localStorage.getItem(PASSCODE_KEY) || DEFAULT_PASSCODE;
+        } catch (err) {
+          return DEFAULT_PASSCODE;
+        }
+      }
+
+      function setActivePasscode(newCode) {
+        try {
+          localStorage.setItem(PASSCODE_KEY, newCode);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
       function applyEditableState() {
         document.querySelectorAll('[data-editable="true"]').forEach((el) => {
           el.setAttribute("contenteditable", isUnlocked ? "true" : "false");
@@ -1578,7 +1355,7 @@
           statusText.classList.add("unlocked");
           toggleEditBtn.textContent = "ပြင်ဆင်မှု ပိတ်မည်";
         } else {
-          statusLabel.textContent = "ကြည့်ရှုနေသည် (ပြင်ရန် ဤ Profile ၏ Passcode လိုအပ်ပါသည်)";
+          statusLabel.textContent = "ကြည့်ရှုနေသည် (ပြင်ရန် Passcode လိုအပ်ပါသည်)";
           statusText.classList.remove("unlocked");
           toggleEditBtn.textContent = "ပြင်ဆင်ရန် (Passcode)";
         }
@@ -1686,10 +1463,6 @@
         pendingAction = afterSuccess || null;
         passcodeInput.value = "";
         passcodeError.textContent = "";
-        const prof = getActiveProfile();
-        if (passcodeModalHint && prof) {
-          passcodeModalHint.textContent = `“${prof.label}” Profile ကို ပြင်ဆင်ရန် ကိုယ်ပိုင် Passcode ရိုက်ထည့်ပါ (မူလ Profile အတွက်: 1234)။`;
-        }
         passcodeModal.classList.add("open");
         setTimeout(() => passcodeInput.focus(), 60);
       }
@@ -1707,13 +1480,9 @@
         }
       }
 
-      async function verifyPasscode() {
+      function verifyPasscode() {
         const entered = passcodeInput.value.trim();
-        const prof = getActiveProfile();
-        if (!prof) return;
-
-        const enteredHash = await sha256Hex(entered);
-        if (enteredHash === prof.passHash) {
+        if (entered === getActivePasscode()) {
           const action = pendingAction;
           closePasscodeModal();
           setEditMode(true);
@@ -1739,15 +1508,12 @@
         changePasscodeModal.classList.remove("open");
       }
 
-      async function handleChangePasscode() {
+      function handleChangePasscode() {
         const oldCode = oldPasscodeInput.value.trim();
         const newCode = newPasscodeInput.value.trim();
         const confirmCode = confirmNewPasscodeInput.value.trim();
-        const prof = getActiveProfile();
-        if (!prof) return;
 
-        const oldHash = await sha256Hex(oldCode);
-        if (oldHash !== prof.passHash) {
+        if (oldCode !== getActivePasscode()) {
           changePasscodeError.textContent = "လက်ရှိ Passcode မှားယွင်းနေပါသည်။";
           oldPasscodeInput.focus();
           return;
@@ -1765,118 +1531,12 @@
           return;
         }
 
-        prof.passHash = await sha256Hex(newCode);
-        persistProfilesStore();
-        syncLiveState();
-        closeChangePasscodeModal();
-        alert(`“${prof.label}” Profile ၏ Passcode အသစ်ကို သိမ်းဆည်းပြီးပါပြီ။`);
-      }
-
-      function renderProfileList() {
-        profileListContainer.innerHTML = "";
-        Object.values(profilesMap).forEach((prof) => {
-          const isCurrent = prof.id === activeProfileId;
-          const item = document.createElement("div");
-          item.className = `profile-item${isCurrent ? " active" : ""}`;
-
-          const info = document.createElement("div");
-          info.className = "profile-item-info";
-
-          const title = document.createElement("div");
-          title.className = "profile-item-name";
-          title.textContent = prof.label + (isCurrent ? " (လက်ရှိသုံးနေသည်)" : "");
-
-          const meta = document.createElement("div");
-          meta.className = "profile-item-meta";
-          const cvName = (prof.data && prof.data.fields && prof.data.fields.name) ? prof.data.fields.name.trim() : "";
-          meta.textContent = cvName ? `အမည်: ${cvName}` : "အချက်အလက် မဖြည့်ရသေးပါ";
-
-          info.appendChild(title);
-          info.appendChild(meta);
-
-          const actions = document.createElement("div");
-          actions.className = "profile-item-actions";
-
-          if (!isCurrent) {
-            const switchBtn = document.createElement("button");
-            switchBtn.type = "button";
-            switchBtn.className = "small-btn primary";
-            switchBtn.textContent = "ပြောင်းသုံးမည်";
-            switchBtn.addEventListener("click", () => {
-              switchToProfile(prof.id);
-              profileModal.classList.remove("open");
-            });
-            actions.appendChild(switchBtn);
-          }
-
-          if (Object.keys(profilesMap).length > 1) {
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "small-btn danger-outline";
-            delBtn.textContent = "ဖျက်မည်";
-            delBtn.addEventListener("click", () => {
-              const ok = confirm(`“${prof.label}” Profile ကို အပြီးဖျက်မည်လား?`);
-              if (!ok) return;
-              delete profilesMap[prof.id];
-              if (activeProfileId === prof.id) {
-                activeProfileId = Object.keys(profilesMap)[0];
-              }
-              persistProfilesStore();
-              switchToProfile(activeProfileId);
-              renderProfileList();
-            });
-            actions.appendChild(delBtn);
-          }
-
-          item.appendChild(info);
-          item.appendChild(actions);
-          profileListContainer.appendChild(item);
-        });
-      }
-
-      function switchToProfile(profileId) {
-        if (!profilesMap[profileId]) return;
-        activeProfileId = profileId;
-        persistProfilesStore();
-        setEditMode(false);
-        renderActiveProfileToSheet();
-        syncLiveState();
-      }
-
-      async function handleCreateNewProfile() {
-        newProfileError.textContent = "";
-        const label = newProfileNameInput.value.trim();
-        const passcode = newProfilePasscodeInput.value.trim();
-
-        if (!label) {
-          newProfileError.textContent = "Profile အမည် ထည့်သွင်းပါ။";
-          newProfileNameInput.focus();
-          return;
+        if (setActivePasscode(newCode)) {
+          closeChangePasscodeModal();
+          alert("Passcode အသစ်ကို ပြောင်းလဲသိမ်းဆည်းပြီးပါပြီ။");
+        } else {
+          changePasscodeError.textContent = "သိမ်းဆည်းရာတွင် အခက်အခဲရှိပါသည်။";
         }
-        if (passcode.length < 4) {
-          newProfileError.textContent = "ကိုယ်ပိုင် Passcode သည် အနည်းဆုံး ၄ လုံး ရှိရပါမည်။";
-          newProfilePasscodeInput.focus();
-          return;
-        }
-
-        const newId = `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-        const passHash = await sha256Hex(passcode);
-        const initialData = createEmptyCvData();
-        initialData.fields.name = label;
-
-        profilesMap[newId] = {
-          id: newId,
-          label,
-          passHash,
-          data: initialData
-        };
-
-        newProfileNameInput.value = "";
-        newProfilePasscodeInput.value = "";
-        switchToProfile(newId);
-        setEditMode(true);
-        profileModal.classList.remove("open");
-        alert(`“${label}” Profile အသစ် ဖန်တီးပြီး ပြင်ဆင်ခွင့် ဖွင့်ပေးထားပါပြီ။`);
       }
 
       function openCvFormModal() {
@@ -1902,7 +1562,7 @@
         }
       }
 
-      function collectDataFromSheet() {
+      function collectData() {
         const fields = {};
         singleFields.forEach((key) => {
           const el = document.querySelector(`[data-field="${key}"]`);
@@ -1919,34 +1579,9 @@
         return { fields, multi, photoData };
       }
 
-      function renderActiveProfileToSheet() {
-        const prof = getActiveProfile();
-        updateProfileBadge();
-        if (!prof || !prof.data) return;
-
-        const data = prof.data;
-        singleFields.forEach((key) => {
-          const el = document.querySelector(`[data-field="${key}"]`);
-          if (el) {
-            el.innerText = (data.fields && data.fields[key]) ? data.fields[key] : "";
-          }
-        });
-
-        multiTypes.forEach((type) => {
-          const arr = (data.multi && Array.isArray(data.multi[type])) ? data.multi[type] : [""];
-          renderSheetLines(type, arr);
-        });
-
-        applyPhoto(data.photoData || "");
-      }
-
       function buildCompactShareObject() {
-        const prof = getActiveProfile();
-        const data = collectDataFromSheet();
+        const data = collectData();
         return {
-          pid: prof ? prof.id : "default",
-          plabel: prof ? prof.label : "မူလအသုံးပြုသူ",
-          phash: prof ? prof.passHash : "",
           name: (data.fields.name || "").trim(),
           fatherName: (data.fields.fatherName || "").trim(),
           nrc: (data.fields.nrc || "").trim(),
@@ -2010,11 +1645,7 @@
       }
 
       function buildQrPayloadText() {
-        const obj = buildCompactShareObject();
-        // Omit phash from raw QR JSON so QR code density stays compact & easy to scan
-        const qrClean = Object.assign({}, obj);
-        delete qrClean.phash;
-        return JSON.stringify(qrClean);
+        return JSON.stringify(buildCompactShareObject());
       }
 
       function renderQrInto(targetEl, text, size) {
@@ -2089,11 +1720,9 @@
           return;
         }
 
-        const prof = getActiveProfile();
-        const safeName = prof ? prof.label.replace(/\s+/g, "_") : "cv";
         const link = document.createElement("a");
         link.href = dataUrl;
-        link.download = `${safeName}-qrcode.png`;
+        link.download = "cv-qrcode.png";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -2135,7 +1764,7 @@
         return { ok: true };
       }
 
-      async function loadFromUrlHashIfPresent() {
+      function loadFromUrlHashIfPresent() {
         const hash = window.location.hash || "";
         const match = hash.match(/cv=([^&]+)/);
         if (!match || !match[1]) return false;
@@ -2143,44 +1772,8 @@
         try {
           const decodedJson = decodeBase64UrlToUtf8(match[1]);
           const parsed = JSON.parse(decodedJson);
-          if (!parsed || typeof parsed !== "object") return false;
-
-          const incomingId = parsed.pid && typeof parsed.pid === "string" ? parsed.pid : `shared_${Date.now().toString(36)}`;
-          const incomingLabel = parsed.plabel && typeof parsed.plabel === "string"
-            ? parsed.plabel
-            : ((parsed.name && parsed.name.trim()) ? parsed.name.trim() : "မျှဝေထားသော Profile");
-          const incomingPassHash = (parsed.phash && typeof parsed.phash === "string")
-            ? parsed.phash
-            : await sha256Hex(DEFAULT_PASSCODE);
-
-          const structuredData = createEmptyCvData();
-          singleFields.forEach((key) => {
-            if (parsed[key] != null) structuredData.fields[key] = String(parsed[key]);
-          });
-          multiTypes.forEach((type) => {
-            if (Array.isArray(parsed[type]) && parsed[type].length > 0) {
-              structuredData.multi[type] = parsed[type].map((v) => String(v));
-            }
-          });
-
-          const existingPhoto = (profilesMap[incomingId] && profilesMap[incomingId].data)
-            ? profilesMap[incomingId].data.photoData
-            : "";
-          structuredData.photoData = existingPhoto;
-
-          profilesMap[incomingId] = {
-            id: incomingId,
-            label: incomingLabel,
-            passHash: incomingPassHash,
-            data: structuredData
-          };
-          activeProfileId = incomingId;
-          persistProfilesStore();
-
-          setEditMode(false);
-          renderActiveProfileToSheet();
-          syncLiveState();
-          return true;
+          const res = applyParsedCvData(parsed, null, false);
+          return res.ok;
         } catch (err) {
           return false;
         }
@@ -2213,20 +1806,14 @@
       }
 
       function exportJsonFile() {
-        const prof = getActiveProfile();
-        const payload = {
-          profileId: prof ? prof.id : "default",
-          profileLabel: prof ? prof.label : "မူလအသုံးပြုသူ",
-          ...collectDataFromSheet()
-        };
+        const payload = collectData();
         const jsonStr = JSON.stringify(payload, null, 2);
         const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
 
-        const safeName = prof ? prof.label.replace(/\s+/g, "_") : "cv";
         const link = document.createElement("a");
         link.href = url;
-        link.download = `${safeName}-data.json`;
+        link.download = "cv-data.json";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -2254,12 +1841,45 @@
       }
 
       function saveData(showAlert) {
-        const prof = getActiveProfile();
-        if (!prof) return;
-        prof.data = collectDataFromSheet();
-        persistProfilesStore();
-        if (showAlert) {
-          alert(`“${prof.label}” Profile ၏ အချက်အလက်များကို သိမ်းဆည်းပြီးပါပြီ။`);
+        try {
+          const payload = collectData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          if (showAlert) {
+            alert("အချက်အလက်များကို သိမ်းဆည်းပြီးပါပြီ။");
+          }
+        } catch (err) {
+          if (showAlert) {
+            alert("သိမ်းဆည်းရာတွင် အခက်အခဲရှိပါသည်။ (ပုံအရွယ်အစား ကြီးနေပါက ပုံသေးကို ရွေးပါ)");
+          }
+        }
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+
+          if (data.fields) {
+            Object.keys(data.fields).forEach((key) => {
+              const el = document.querySelector(`[data-field="${key}"]`);
+              if (el) el.innerText = data.fields[key];
+            });
+          }
+
+          if (data.multi) {
+            multiTypes.forEach((type) => {
+              if (Array.isArray(data.multi[type])) {
+                renderSheetLines(type, data.multi[type]);
+              }
+            });
+          }
+
+          if (data.photoData) {
+            applyPhoto(data.photoData);
+          }
+        } catch (err) {
+          // Ignore malformed storage data
         }
       }
 
@@ -2269,18 +1889,6 @@
           addModalLine(type, "");
         });
       });
-
-      manageProfilesBtn.addEventListener("click", () => {
-        newProfileError.textContent = "";
-        renderProfileList();
-        profileModal.classList.add("open");
-      });
-
-      closeProfileModalBtn.addEventListener("click", () => {
-        profileModal.classList.remove("open");
-      });
-
-      createProfileBtn.addEventListener("click", handleCreateNewProfile);
 
       fillTodaySheetBtn.addEventListener("click", () => {
         requireUnlock(() => {
@@ -2297,10 +1905,9 @@
       });
 
       copyLinkBtn.addEventListener("click", () => {
-        const prof = getActiveProfile();
         const link = buildShareUrl();
         copyTextToClipboard(link, () => {
-          alert(`“${prof ? prof.label : ""}” Profile အတွက် သီးသန့် Share Link ကို ကော်ပီယူပြီးပါပြီ။`);
+          alert("လက်ရှိ CV အချက်အလက်ပါ Share Link ကို ကော်ပီယူပြီးပါပြီ။");
         });
       });
 
@@ -2449,15 +2056,15 @@
 
       resetBtn.addEventListener("click", () => {
         requireUnlock(() => {
-          const prof = getActiveProfile();
-          const ok = confirm(`“${prof ? prof.label : ""}” Profile ၏ အချက်အလက်များကို ဖျက်၍ အလွတ်ပြန်ထားမည်လား?`);
+          const ok = confirm("ပြင်ဆင်ထားသော ကိုယ်ရေးရာဇဝင်အချက်အလက်များကို ဖျက်၍ မူလပုံစံသို့ ပြန်ထားမလား?");
           if (!ok) return;
-          if (prof) {
-            prof.data = createEmptyCvData();
-            persistProfilesStore();
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {
+            // Ignore storage error
           }
-          renderActiveProfileToSheet();
-          syncLiveState();
+          window.location.hash = "";
+          window.location.reload();
         });
       });
 
@@ -2465,15 +2072,10 @@
         loadFromUrlHashIfPresent();
       });
 
-      (async function bootstrap() {
-        await initProfilesStore();
-        setEditMode(false);
-        const loadedFromHash = await loadFromUrlHashIfPresent();
-        if (!loadedFromHash) {
-          renderActiveProfileToSheet();
-          syncLiveState();
-        }
-      })();
+      setEditMode(false);
+      loadData();
+      loadFromUrlHashIfPresent();
+      syncLiveState();
     })();
   </script>
 </body>
