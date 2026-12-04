@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ကိုယ်ရေးရာဇဝင်အကျဉ်း (CV)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #eaf3fc;
+      --card-bg: #ffffff;
+      --primary: #1b6cd2;
+      --primary-dark: #124f9c;
+      --soft-blue: #e2effd;
+      --text-main: #182230;
+      --text-muted: #58677a;
+      --border: #cfe0f2;
+      --danger: #d63649;
+      --success: #158450;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(18, 79, 156, 0.06);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .mode-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--soft-blue);
+      color: var(--primary-dark);
+    }
+
+    /* Strictly 4 Buttons */
+    .four-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .four-btn-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-1 { background: var(--primary); color: #fff; }
+    .btn-1:hover { background: var(--primary-dark); }
+
+    .btn-2 { background: var(--soft-blue); color: var(--primary-dark); }
+    .btn-2:hover { background: #cbe2fb; }
+
+    .btn-3 { background: #e8f4ff; color: #0f4c81; border: 1px solid #b9d7f5; }
+    .btn-3:hover { background: #d5e9fc; }
+
+    .btn-4 { background: var(--success); color: #fff; }
+    .btn-4:hover { background: #10693f; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f5f9fe; }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(18, 79, 156, 0.05);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 1px solid #bfd3ea;
+      border-radius: 9px;
+      background: #fcfdff;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 108, 210, 0.14);
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .photo-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-sm {
+      width: 72px;
+      height: 88px;
+      border: 1.5px dashed var(--primary);
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--soft-blue);
+    }
+
+    .share-layout {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .share-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+    }
+
+    .link-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .link-row input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .qr-box-wrap {
+      background: #f7fbff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #qrcodeBox {
+      width: 196px;
+      height: 196px;
+      background: #ffffff;
+      border: 1px solid #dce8f5;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .cv-wrapper {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      padding-top: 4px;
+    }
+
+    .cv-sheet {
+      width: 100%;
+      max-width: 794px;
+      background: #ffffff;
+      color: #111111;
+      padding: 34px 40px;
+      border: 1px solid #d5dde7;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (max-width: 600px) {
+      .cv-sheet { padding: 20px 16px; }
+    }
+
+    .cv-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      gap: 14px;
+    }
+
+    .cv-spacer { width: 105px; }
+
+    .cv-main-title {
+      flex: 1;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      padding-top: 8px;
+    }
+
+    .cv-photo-box {
+      width: 105px;
+      height: 125px;
+      border: 1.5px solid #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+
+    .cv-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cv-photo-placeholder {
+      font-size: 12px;
+      color: #777;
+    }
+
+    .cv-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cv-table tr { border-bottom: 1px dotted #9aa5b4; }
+
+    .cv-table td {
+      padding: 7px 6px;
+      vertical-align: top;
+      font-size: 15px;
+    }
+
+    .cv-label {
+      width: 215px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cv-dash {
+      width: 18px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .cv-val {
+      word-break: break-word;
+      white-space: pre-line;
+      min-height: 22px;
+    }
+
+    @media (max-width: 560px) {
+      .cv-label { width: 132px; font-size: 13px; }
+      .cv-table td { font-size: 13px; padding: 6px 4px; }
+      .cv-header-row { flex-direction: column-reverse; align-items: center; }
+      .cv-spacer { display: none; }
+    }
+
+    .cv-sign-row {
+      margin-top: 36px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cv-sign-box { width: 225px; text-align: center; }
+
+    .cv-sign-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 34px;
+    }
+
+    .cv-sign-line {
+      border-bottom: 1px dotted #333;
+      height: 1px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #182230;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="header-top">
+        <span class="brand-title">ကိုယ်ရေးရာဇဝင် စနစ်</span>
+        <span class="mode-pill" id="modeBadge">View Mode</span>
+      </div>
+
+      <div class="four-btn-grid">
+        <button class="btn-1" id="btnEditToggle" onclick="handleEditButtonClick()">ထည့်/ပြင်ရန်</button>
+        <button class="btn-2" onclick="openAuthModal('changePass')">ပတ်စပေါ့ပြောင်း</button>
+        <button class="btn-3" onclick="toggleSharePanel()">လင့်ခ်/QR</button>
+        <button class="btn-4" onclick="downloadCVImage()">ပုံဒေါင်းရန်</button>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="editorPanel">
+      <div class="panel-header">
+        <span class="panel-title">ကိုယ်ရေးရာဇဝင် အချက်အလက် ဖြည့်သွင်း/ပြင်ဆင်ရန်</span>
+        <button class="btn-outline" style="padding: 6px 12px; font-size: 12.5px;" onclick="lockSession()">Lock ချရန်</button>
+      </div>
+
+      <div class="form-grid" id="dynamicFormGrid">
+        <div class="form-group full-width">
+          <label>ပရိုဖိုင်ပုံ (Profile Photo)</label>
+          <div class="photo-upload-box">
+            <img id="editorPhotoPreview" class="photo-preview-sm" alt="Preview" />
+            <div>
+              <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" />
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+                ဓာတ်ပုံရွေးချယ်ပြီး CV ပုံဒေါင်းလုဒ်ဆွဲသည့်အခါ အတူတကွ ပါဝင်ပါမည်။
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <button class="btn-1" onclick="saveAndUpdateShare()">သိမ်းဆည်းမည် (Link & QR အသစ်ထုတ်မည်)</button>
+        <button class="btn-outline" onclick="clearFormData()">ရှင်းလင်းရန်</button>
+      </div>
+    </div>
+
+    <div class="panel" id="sharePanel">
+      <div class="panel-header">
+        <span class="panel-title">မျှဝေရန် Link နှင့် QR ကုဒ်</span>
+      </div>
+      <div class="share-layout">
+        <div>
+          <div style="font-size: 13.5px; color: var(--text-muted);">
+            လက်ရှိ ပတ်စပေါ့အခြေအနေနှင့် အချက်အလက်ပေါ်မူတည်၍ Link နဲ့ QR အလိုလျောက်ပြောင်းပါသည်။ (တခြားဖုန်းမှ ဖတ်ရန် GitHub Pages ကဲ့သို့ Live Link ဖြင့် ဖွင့်ထားရပါမည်။)
+          </div>
+          <div class="link-row">
+            <input type="text" id="shareLinkInput" readonly />
+            <button class="btn-2" onclick="copyShareLink()">Link ကူးယူ</button>
+          </div>
+        </div>
+
+        <div class="qr-box-wrap">
+          <div id="qrcodeBox"></div>
+          <button class="btn-outline" style="padding: 6px 12px; font-size: 12.5px;" onclick="downloadQRCode()">
+            QR ပုံဒေါင်းရန်
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-wrapper" id="cv-sheet-section">
+      <div class="cv-sheet" id="cvSheet">
+        <div class="cv-header-row">
+          <div class="cv-spacer"></div>
+          <div class="cv-main-title">ကိုယ်ရေးရာဇဝင်အကျဉ်း</div>
+          <div class="cv-photo-box" id="cvPhotoBox">
+            <span class="cv-photo-placeholder">ဓာတ်ပုံ</span>
+          </div>
+        </div>
+
+        <table class="cv-table" id="cvTableBody"></table>
+
+        <div class="cv-sign-row">
+          <div class="cv-sign-box">
+            <div class="cv-sign-title">လျှောက်ထားသူ၏ ထိုးမြဲလက်မှတ်</div>
+            <div class="cv-sign-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">ပတ်စပေါ့ ရိုက်ထည့်ပါ</div>
+      <div class="modal-desc" id="modalDesc">
+        အချက်အလက်ထည့်သွင်းရန် ပတ်စပေါ့ (Default: Myanmar) ကို ရိုက်ထည့်ပါ။
+      </div>
+
+      <div class="form-group">
+        <label for="verifyPassInput">လက်ရှိ ပတ်စပေါ့</label>
+        <input type="password" id="verifyPassInput" placeholder="ပတ်စပေါ့ ရိုက်ထည့်ပါ" onkeydown="if(event.key==='Enter') submitAuthModal()" />
+      </div>
+
+      <div class="form-group hidden" id="newPassGroup" style="margin-top: 12px;">
+        <label for="newPassInput">ပတ်စပေါ့ အသစ်</label>
+        <input type="text" id="newPassInput" placeholder="ပတ်စပေါ့ အသစ် ရိုက်ထည့်ပါ" onkeydown="if(event.key==='Enter') submitAuthModal()" />
+      </div>
+
+      <div class="error-msg" id="authErrorMsg"></div>
+
+      <div style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn-outline" onclick="closeAuthModal()">ပိတ်ရန်</button>
+        <button class="btn-1" onclick="submitAuthModal()">အတည်ပြုမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       Real Standards-Compliant QR Code Generator (Byte Mode, ECC Level L)
+       ===================================================================== */
+    const RealQR = (function () {
+      const EXP = new Uint8Array(256);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function polyMul(p, q) {
+        const res = new Uint8Array(p.length + q.length - 1);
+        for (let i = 0; i < p.length; i++) {
+          for (let j = 0; j < q.length; j++) {
+            res[i + j] ^= gfMul(p[i], q[j]);
+          }
+        }
+        return res;
+      }
+
+      function rsGeneratorPoly(ecLen) {
+        let poly = new Uint8Array([1]);
+        for (let i = 0; i < ecLen; i++) {
+          poly = polyMul(poly, new Uint8Array([1, EXP[i]]));
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGeneratorPoly(ecLen);
+        const buf = new Uint8Array(data.length + ecLen);
+        buf.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const factor = buf[i];
+          if (factor !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              buf[i + j] ^= gfMul(gen[j], factor);
+            }
+          }
+        }
+        return buf.slice(data.length);
+      }
+
+      // Version 1..10 ECC-L tables: [totalCodewords, ecCodewordsPerBlock, numBlocks]
+      const VER_TABLE = [
+        null,
+        [26, 7, 1],     // V1: up to 17 bytes
+        [44, 10, 1],    // V2: up to 32 bytes
+        [70, 15, 1],    // V3: up to 53 bytes
+        [100, 20, 1],   // V4: up to 78 bytes
+        [134, 26, 1],   // V5: up to 106 bytes
+        [172, 18, 2],   // V6: up to 134 bytes
+        [196, 20, 2],   // V7: up to 154 bytes
+        [242, 24, 2],   // V8: up to 192 bytes
+        [292, 30, 2],   // V9: up to 230 bytes
+        [346, 18, 4]    // V10: up to 271 bytes
+      ];
+
+      const ALIGN_CENTERS = {
+        2: [6, 18],
+        3: [6, 22],
+        4: [6, 26],
+        5: [6, 30],
+        6: [6, 34],
+        7: [6, 22, 38],
+        8: [6, 24, 42],
+        9: [6, 26, 46],
+        10: [6, 28, 50]
+      };
+
+      function chooseVersion(byteLen) {
+        for (let v = 1; v <= 10; v++) {
+          const [total, ecPerBlock, blocks] = VER_TABLE[v];
+          const dataCap = total - ecPerBlock * blocks;
+          const countBits = v <= 9 ? 8 : 16;
+          // 4 bits mode (0100) + countBits + byteLen*8
+          const maxBytes = Math.floor((dataCap * 8 - 4 - countBits) / 8);
+          if (byteLen <= maxBytes) return v;
+        }
+        return -1;
+      }
+
+      function buildMatrix(text) {
+        const rawBytes = new TextEncoder().encode(text);
+        const version = chooseVersion(rawBytes.length);
+        if (version === -1) return null;
+
+        const [totalCW, ecPerBlock, numBlocks] = VER_TABLE[version];
+        const dataCW = totalCW - ecPerBlock * numBlocks;
+        const countBits = version <= 9 ? 8 : 16;
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) {
+            bits.push((val >> i) & 1);
+          }
+        };
+
+        pushBits(0b0100, 4);
+        pushBits(rawBytes.length, countBits);
+        for (let i = 0; i < rawBytes.length; i++) {
+          pushBits(rawBytes[i], 8);
+        }
+
+        const maxDataBits = dataCW * 8;
+        const termLen = Math.min(4, maxDataBits - bits.length);
+        if (termLen > 0) pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataBytes = new Uint8Array(dataCW);
+        for (let i = 0; i < bits.length / 8; i++) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+          dataBytes[i] = b;
+        }
+        let padToggle = 0;
+        for (let i = bits.length / 8; i < dataCW; i++) {
+          dataBytes[i] = padToggle === 0 ? 0xec : 0x11;
+          padToggle ^= 1;
+        }
+
+        // Split into blocks and interleave
+        const shortLen = Math.floor(dataCW / numBlocks);
+        const longCount = dataCW % numBlocks;
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (let b = 0; b < numBlocks; b++) {
+          const len = shortLen + (b < longCount ? 1 : 0);
+          const dBlock = dataBytes.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(dBlock);
+          ecBlocks.push(rsEncode(dBlock, ecPerBlock));
+        }
+
+        const finalStream = [];
+        const maxD = Math.max(...dataBlocks.map(x => x.length));
+        for (let i = 0; i < maxD; i++) {
+          for (let b = 0; b < numBlocks; b++) {
+            if (i < dataBlocks[b].length) finalStream.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < numBlocks; b++) {
+            finalStream.push(ecBlocks[b][i]);
+          }
+        }
+
+        const size = version * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Int8Array(size)); // 0 empty, 1 dark, -1 light
+        const reserved = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setMod = (r, c, dark, isFunc = true) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            grid[r][c] = dark ? 1 : -1;
+            if (isFunc) reserved[r][c] = 1;
+          }
+        };
+
+        const drawFinder = (topR, leftC) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = topR + r;
+              const cc = leftC + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              setMod(rr, cc, inBox && (border || center), true);
+            }
+          }
+        };
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        if (version >= 2) {
+          const centers = ALIGN_CENTERS[version];
+          for (let i = 0; i < centers.length; i++) {
+            for (let j = 0; j < centers.length; j++) {
+              const cr = centers[i];
+              const cc = centers[j];
+              if ((cr < 9 && cc < 9) || (cr < 9 && cc > size - 10) || (cr > size - 10 && cc < 9)) continue;
+              for (let r = -2; r <= 2; r++) {
+                for (let c = -2; c <= 2; c++) {
+                  const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+                  setMod(cr + r, cc + c, dark, true);
+                }
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          const dark = i % 2 === 0;
+          if (!reserved[6][i]) setMod(6, i, dark, true);
+          if (!reserved[i][6]) setMod(i, 6, dark, true);
+        }
+
+        // Dark module
+        setMod(size - 8, 8, true, true);
+
+        // Reserve format info cells
+        for (let i = 0; i < 9; i++) {
+          if (i < size) reserved[8][i] = 1;
+          if (i < size) reserved[i][8] = 1;
+        }
+        for (let i = 0; i < 8; i++) {
+          reserved[8][size - 1 - i] = 1;
+          reserved[size - 1 - i][8] = 1;
+        }
+
+        // Place data bits (mask 0: (r + c) % 2 === 0)
+        let bitIdx = 0;
+        const totalBits = finalStream.length * 8;
+        let upward = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? size - 1 - step : step;
+            for (let dc = 0; dc <= 1; dc++) {
+              const c = col - dc;
+              if (reserved[r][c]) continue;
+              let bit = 0;
+              if (bitIdx < totalBits) {
+                bit = (finalStream[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                bitIdx++;
+              }
+              const masked = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
+              grid[r][c] = masked ? 1 : -1;
+            }
+          }
+          upward = !upward;
+        }
+
+        // Format info for ECC Level L (01) and Mask 0 (000) -> 10 bits: 111011111000100
+        const fmtBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+        const hCoords = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5], [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+        ];
+        const vCoords = [
+          [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8], [size - 5, 8], [size - 6, 8], [size - 7, 8],
+          [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        for (let i = 0; i < 15; i++) {
+          const bit = fmtBits[i] === 1;
+          const [hr, hc] = hCoords[i];
+          grid[hr][hc] = bit ? 1 : -1;
+          const [vr, vc] = vCoords[vCoords.length - 1 - i];
+          grid[vr][vc] = bit ? 1 : -1;
+        }
+
+        return { grid, size };
+      }
+
+      function renderCanvas(text, pxSize = 180) {
+        const res = buildMatrix(text);
+        const canvas = document.createElement("canvas");
+        canvas.width = pxSize;
+        canvas.height = pxSize;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, pxSize, pxSize);
+
+        if (!res) {
+          ctx.fillStyle = "#d63649";
+          ctx.font = "12px sans-serif";
+          ctx.fillText("Data too long for QR", 16, pxSize / 2);
+          return canvas;
+        }
+
+        const { grid, size } = res;
+        const quiet = 2;
+        const totalCells = size + quiet * 2;
+        const scale = pxSize / totalCells;
+
+        ctx.fillStyle = "#000000";
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c] === 1) {
+              const x0 = Math.floor((c + quiet) * scale);
+              const y0 = Math.floor((r + quiet) * scale);
+              const x1 = Math.ceil((c + quiet + 1) * scale);
+              const y1 = Math.ceil((r + quiet + 1) * scale);
+              ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+            }
+          }
+        }
+        return canvas;
+      }
+
+      return { renderCanvas };
+    })();
+
+    /* =====================================================================
+       CV Application Logic
+       ===================================================================== */
+    const CV_FIELDS = [
+      { key: "name", label: "အမည်" },
+      { key: "fatherName", label: "အဖအမည်" },
+      { key: "nrc", label: "မှတ်ပုံတင်အမှတ်" },
+      { key: "dob", label: "မွေးသက္ကရာဇ်" },
+      { key: "race", label: "လူမျိုး" },
+      { key: "religion", label: "ဘာသာ" },
+      { key: "maritalStatus", label: "အိမ်ထောင် ရှိ/မရှိ" },
+      { key: "gender", label: "ကျား/မ" },
+      { key: "height", label: "အရပ်အမြင့်" },
+      { key: "weight", label: "ကိုယ်အလေးချိန်" },
+      { key: "bloodType", label: "သွေးအုပ်စု" },
+      { key: "education", label: "ပညာအရည်အချင်း" },
+      { key: "otherQualification", label: "အခြားအရည်အချင်း" },
+      { key: "courses", label: "တက်ရောက်ဖူးသည့်သင်တန်း" },
+      { key: "experience", label: "လုပ်ငန်းအတွေ့အကြုံ" },
+      { key: "position", label: "လျှောက်ထားလိုသည့်ရာထူး" },
+      { key: "address", label: "နေရပ်လိပ်စာ" },
+      { key: "phone", label: "ဆက်သွယ်ရန်ဖုန်းနံပါတ်" }
+    ];
+
+    const DEFAULT_PASSCODE = "Myanmar";
+    const STORAGE_DATA_KEY = "cv_system_data_v3";
+    const STORAGE_PASS_KEY = "cv_system_pass_v3";
+
+    let currentPasscode = localStorage.getItem(STORAGE_PASS_KEY) || DEFAULT_PASSCODE;
+    let isUnlocked = false;
+    let modalAction = "edit";
+    let profilePhotoBase64 = "";
+    let cvTextData = getEmptyTextData();
+
+    function getEmptyTextData() {
+      const obj = { p: "" };
+      CV_FIELDS.forEach(f => { obj[f.key] = ""; });
+      return obj;
+    }
+
+    function computePassTag(pass) {
+      let h = 2166136261;
+      for (let i = 0; i < pass.length; i++) {
+        h ^= pass.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function encodePayload(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(str) {
+      if (!str) return null;
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function scrollToCVForm() {
+      const target = document.getElementById("cv-sheet-section");
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+      }
+    }
+
+    function buildFormAndTable() {
+      const formGrid = document.getElementById("dynamicFormGrid");
+      const tableBody = document.getElementById("cvTableBody");
+
+      formGrid.querySelectorAll(".dynamic-field-group").forEach(el => el.remove());
+      tableBody.innerHTML = "";
+
+      CV_FIELDS.forEach(field => {
+        const isLong = ["education", "otherQualification", "courses", "experience", "address"].includes(field.key);
+        const group = document.createElement("div");
+        group.className = isLong ? "form-group full-width dynamic-field-group" : "form-group dynamic-field-group";
+
+        const lbl = document.createElement("label");
+        lbl.setAttribute("for", "input_" + field.key);
+        lbl.textContent = field.label;
+
+        const inputEl = isLong ? document.createElement("textarea") : document.createElement("input");
+        if (!isLong) inputEl.type = "text";
+        inputEl.id = "input_" + field.key;
+        inputEl.placeholder = field.label + " ထည့်ပါ";
+        inputEl.value = cvTextData[field.key] || "";
+        inputEl.addEventListener("input", () => {
+          cvTextData[field.key] = inputEl.value;
+          renderCVSheet();
+        });
+
+        group.appendChild(lbl);
+        group.appendChild(inputEl);
+        formGrid.appendChild(group);
+
+        const tr = document.createElement("tr");
+        const td1 = document.createElement("td");
+        td1.className = "cv-label";
+        td1.textContent = field.label;
+
+        const td2 = document.createElement("td");
+        td2.className = "cv-dash";
+        td2.textContent = "-";
+
+        const td3 = document.createElement("td");
+        td3.className = "cv-val";
+        td3.id = "cv_val_" + field.key;
+        td3.textContent = cvTextData[field.key] || "";
+
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tr.appendChild(td3);
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function renderCVSheet() {
+      CV_FIELDS.forEach(field => {
+        const cell = document.getElementById("cv_val_" + field.key);
+        if (cell) cell.textContent = cvTextData[field.key] || "";
+        const inp = document.getElementById("input_" + field.key);
+        if (inp && document.activeElement !== inp) inp.value = cvTextData[field.key] || "";
+      });
+
+      const cvPhotoBox = document.getElementById("cvPhotoBox");
+      const preview = document.getElementById("editorPhotoPreview");
+
+      if (profilePhotoBase64) {
+        cvPhotoBox.innerHTML = `<img src="${profilePhotoBase64}" alt="Profile Photo" />`;
+        preview.src = profilePhotoBase64;
+      } else {
+        cvPhotoBox.innerHTML = `<span class="cv-photo-placeholder">ဓာတ်ပုံ</span>`;
+        preview.removeAttribute("src");
+      }
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxW = 300;
+          const maxH = 360;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW || h > maxH) {
+            const ratio = Math.min(maxW / w, maxH / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          profilePhotoBase64 = canvas.toDataURL("image/jpeg", 0.72);
+
+          try {
+            localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify({
+              text: cvTextData,
+              photo: profilePhotoBase64
+            }));
+          } catch (err) {}
+
+          renderCVSheet();
+          showToast("ပရိုဖိုင်ပုံ ပြောင်းလဲပြီးပါပြီ");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function refreshShareLinkAndQR(updateHash = true) {
+      cvTextData.p = computePassTag(currentPasscode);
+      const compactObj = {};
+      Object.keys(cvTextData).forEach(k => {
+        if (cvTextData[k]) compactObj[k] = cvTextData[k];
+      });
+      const encoded = encodePayload(compactObj);
+      const baseUrl = window.location.href.split("#")[0];
+      const shareUrl = `${baseUrl}#cv=${encoded}`;
+
+      if (updateHash) {
+        try { history.replaceState(null, "", `#cv=${encoded}`); } catch (e) {}
+      }
+
+      document.getElementById("shareLinkInput").value = shareUrl;
+
+      const box = document.getElementById("qrcodeBox");
+      box.innerHTML = "";
+      const qrCanvas = RealQR.renderCanvas(shareUrl, 176);
+      box.appendChild(qrCanvas);
+    }
+
+    function saveAndUpdateShare() {
+      CV_FIELDS.forEach(f => {
+        const inp = document.getElementById("input_" + f.key);
+        if (inp) cvTextData[f.key] = inp.value.trim();
+      });
+      cvTextData.p = computePassTag(currentPasscode);
+
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify({
+          text: cvTextData,
+          photo: profilePhotoBase64
+        }));
+      } catch (e) {}
+
+      renderCVSheet();
+      refreshShareLinkAndQR(true);
+      showToast("သိမ်းဆည်းပြီး Link နဲ့ QR အသစ်ထုတ်ပေးထားပါပြီ");
+    }
+
+    function clearFormData() {
+      if (!confirm("အချက်အလက်အားလုံးကို ရှင်းလင်းမှာ သေချာပါသလား?")) return;
+      cvTextData = getEmptyTextData();
+      cvTextData.p = computePassTag(currentPasscode);
+      profilePhotoBase64 = "";
+      localStorage.removeItem(STORAGE_DATA_KEY);
+      buildFormAndTable();
+      renderCVSheet();
+      refreshShareLinkAndQR(true);
+      showToast("ရှင်းလင်းပြီးပါပြီ");
+    }
+
+    function copyShareLink() {
+      refreshShareLinkAndQR(false);
+      const input = document.getElementById("shareLinkInput");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(() => showToast("Link ကူးယူပြီးပါပြီ")).catch(() => {
+          document.execCommand("copy");
+          showToast("Link ကူးယူပြီးပါပြီ");
+        });
+      } else {
+        document.execCommand("copy");
+        showToast("Link ကူးယူပြီးပါပြီ");
+      }
+    }
+
+    function downloadQRCode() {
+      refreshShareLinkAndQR(false);
+      const canvas = document.querySelector("#qrcodeBox canvas");
+      if (!canvas) return;
+      const a = document.createElement("a");
+      a.download = "cv-qrcode.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+      showToast("QR ပုံ ဒေါင်းလုဒ်လုပ်နေပါသည်");
+    }
+
+    function downloadCVImage() {
+      const sheet = document.getElementById("cvSheet");
+      showToast("CV ပုံ ထုတ်ယူနေပါသည်...");
+      html2canvas(sheet, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff"
+      }).then(canvas => {
+        const a = document.createElement("a");
+        const person = (cvTextData.name || "CV").trim().replace(/\s+/g, "_");
+        a.download = `${person}_ကိုယ်ရေးရာဇဝင်.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        showToast("CV ပုံ ဒေါင်းလုဒ်ပြီးပါပြီ");
+      }).catch(() => showToast("ပုံထုတ်ရာတွင် အမှားအယွင်းရှိပါသည်"));
+    }
+
+    function handleEditButtonClick() {
+      if (isUnlocked) {
+        document.getElementById("editorPanel").classList.toggle("hidden");
+      } else {
+        openAuthModal("edit");
+      }
+    }
+
+    function toggleSharePanel() {
+      const sharePanel = document.getElementById("sharePanel");
+      sharePanel.classList.toggle("hidden");
+      if (!sharePanel.classList.contains("hidden")) {
+        refreshShareLinkAndQR(false);
+      }
+    }
+
+    function openAuthModal(action) {
+      modalAction = action;
+      const modal = document.getElementById("authModal");
+      const title = document.getElementById("modalTitle");
+      const desc = document.getElementById("modalDesc");
+      const newPassGroup = document.getElementById("newPassGroup");
+      const vInp = document.getElementById("verifyPassInput");
+      const nInp = document.getElementById("newPassInput");
+      const err = document.getElementById("authErrorMsg");
+
+      vInp.value = "";
+      nInp.value = "";
+      err.textContent = "";
+
+      if (action === "edit") {
+        title.textContent = "ပတ်စပေါ့ ရိုက်ထည့်ပါ";
+        desc.textContent = "အချက်အလက်ထည့်သွင်းရန် ပတ်စပေါ့ (Default: ) ကို ရိုက်ထည့်ပါ။";
+        newPassGroup.classList.add("hidden");
+      } else {
+        title.textContent = "ကိုယ်ပိုင် ပတ်စပေါ့ ပြောင်းလဲရန်";
+        desc.textContent = "လက်ရှိ ပတ်စပေါ့ကို ရိုက်ထည့်ပြီး ပတ်စပေါ့ အသစ်သတ်မှတ်ပါ။";
+        newPassGroup.classList.remove("hidden");
+      }
+
+      modal.classList.add("active");
+      setTimeout(() => vInp.focus(), 60);
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("active");
+    }
+
+    function submitAuthModal() {
+      const vVal = document.getElementById("verifyPassInput").value;
+      const nVal = document.getElementById("newPassInput").value.trim();
+      const err = document.getElementById("authErrorMsg");
+
+      if (vVal !== currentPasscode) {
+        err.textContent = "ပတ်စပေါ့ မှားယွင်းနေပါသည်။";
+        return;
+      }
+
+      if (modalAction === "edit") {
+        isUnlocked = true;
+        updateModeUI();
+        closeAuthModal();
+        showToast("ပတ်စပေါ့ မှန်ကန်ပါသည်။ ဖြည့်သွင်းနိုင်ပါပြီ။");
+      } else {
+        if (!nVal || nVal.length < 3) {
+          err.textContent = "ပတ်စပေါ့ အသစ်ကို အနည်းဆုံး ၃ လုံး ရိုက်ထည့်ပါ။";
+          return;
+        }
+        currentPasscode = nVal;
+        localStorage.setItem(STORAGE_PASS_KEY, currentPasscode);
+        isUnlocked = true;
+        updateModeUI();
+        saveAndUpdateShare();
+        closeAuthModal();
+        showToast("ပတ်စပေါ့ ပြောင်းလဲပြီး Link နဲ့ QR အသစ်ပြောင်းသွားပါပြီ။");
+      }
+    }
+
+    function lockSession() {
+      isUnlocked = false;
+      updateModeUI();
+      showToast("Lock ချလိုက်ပါပြီ။");
+    }
+
+    function updateModeUI() {
+      const editorPanel = document.getElementById("editorPanel");
+      const badge = document.getElementById("modeBadge");
+      const editBtn = document.getElementById("btnEditToggle");
+
+      if (isUnlocked) {
+        editorPanel.classList.remove("hidden");
+        badge.textContent = "Edit Mode";
+        badge.style.background = "#dcfce7";
+        badge.style.color = "#166534";
+        editBtn.textContent = "ဖောင်ပိတ်/ဖွင့်";
+      } else {
+        editorPanel.classList.add("hidden");
+        badge.textContent = "View Mode";
+        badge.style.background = "#e2effd";
+        badge.style.color = "#124f9c";
+        editBtn.textContent = "ထည့်/ပြင်ရန်";
+      }
+    }
+
+    function initApp() {
+      const hash = window.location.hash || "";
+      let openedViaShare = false;
+
+      if (hash.startsWith("#cv=")) {
+        try {
+          const decoded = decodePayload(hash.slice(4));
+          if (decoded && typeof decoded === "object") {
+            cvTextData = Object.assign(getEmptyTextData(), decoded);
+            openedViaShare = true;
+          }
+        } catch (e) {}
+      }
+
+      const savedRaw = localStorage.getItem(STORAGE_DATA_KEY);
+      if (savedRaw) {
+        try {
+          const savedObj = JSON.parse(savedRaw);
+          if (savedObj && savedObj.photo) profilePhotoBase64 = savedObj.photo;
+          if (!openedViaShare && savedObj && savedObj.text) {
+            cvTextData = Object.assign(getEmptyTextData(), savedObj.text);
+          }
+        } catch (e) {}
+      }
+
+      buildFormAndTable();
+      renderCVSheet();
+      updateModeUI();
+      refreshShareLinkAndQR(!openedViaShare);
+
+      if (openedViaShare) {
+        scrollToCVForm();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+    window.addEventListener("hashchange", initApp);
+  </script>
+</body>
+</html>
