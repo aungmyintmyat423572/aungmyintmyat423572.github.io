@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; QR Card</title>
+  <style>
+    :root {
+      --bg-top: #e8f3ff;
+      --bg-bottom: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --surface: #f1f5f9;
+      --line: #e2e8f0;
+      --ok: #0f766e;
+      --err: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+
+    .avatar-ring {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 14px;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e0f2fe;
+      display: block;
+    }
+
+    .title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .link-preview {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      flex: 1;
+      min-height: 42px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-main {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-main:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-sub {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .qr-panel {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .qr-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .qr-frame {
+      width: 176px;
+      height: 176px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-frame canvas {
+      width: 156px;
+      height: 156px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .status {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--ok);
+    }
+
+    .status.is-error {
+      color: var(--err);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar-ring">
+      <!-- GitHub repository ထဲရှိ ဖိုင်နာမည်အတိုင်း အတိအကျ ထည့်ပါ -->
+      <img
+        id="avatarImg"
+        data-src="./profile.jpg"
+        alt="Profile Photo"
+        decoding="async"
+      />
+    </div>
+
+    <h1 class="title" id="displayName">My Profile</h1>
+    <p class="subtitle" id="displayBio">Fast &amp; clean mobile card with scannable QR</p>
+
+    <div class="link-preview" id="linkPreview"></div>
+
+    <div class="btn-row">
+      <a id="openBtn" class="btn btn-main" href="#" target="_blank" rel="noopener noreferrer">
+        ဖွင့်ကြည့်ရန်
+      </a>
+      <button id="copyBtn" type="button" class="btn btn-sub">
+        လင့်ခ်ကူးရန်
+      </button>
+    </div>
+
+    <section class="qr-panel" aria-label="QR Code Section">
+      <div class="qr-label">ဖုန်းကင်မရာဖြင့် QR ကို ဖတ်ပါ</div>
+      <div class="qr-frame">
+        <canvas id="qrCanvas" width="156" height="156"></canvas>
+      </div>
+      <div class="status" id="statusText" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // GitHub Pages လင့်ခ်ကို ဒီမှာ ထည့်ပါ (ဥပမာ: "https://username.github.io/repo/")
+      // ဗလာထားရင် လက်ရှိ ဖွင့်ထားတဲ့ GitHub Pages URL ကို အလိုအလျောက် ယူပါမယ်
+      const CONFIGURED_URL = "";
+
+      const avatarImg = document.getElementById("avatarImg");
+      const openBtn = document.getElementById("openBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const linkPreview = document.getElementById("linkPreview");
+      const statusText = document.getElementById("statusText");
+      const qrCanvas = document.getElementById("qrCanvas");
+
+      function setStatus(msg, isError) {
+        statusText.textContent = msg || "";
+        statusText.classList.toggle("is-error", Boolean(isError));
+      }
+
+      // 1. Default SVG Avatar (CDN မလိုဘဲ ချက်ချင်းပေါ်မယ်)
+      const fallbackAvatar =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">' +
+            '<rect width="200" height="200" fill="#e0f2fe"/>' +
+            '<circle cx="100" cy="76" r="34" fill="#0284c7"/>' +
+            '<path d="M36 172c8-32 34-50 64-50s56 18 64 50" fill="#0284c7"/>' +
+          "</svg>"
+        );
+
+      avatarImg.src = fallbackAvatar;
+      const customSrc = (avatarImg.getAttribute("data-src") || "").trim();
+      if (customSrc) {
+        const probe = new Image();
+        probe.onload = function () {
+          avatarImg.src = customSrc;
+        };
+        probe.onerror = function () {
+          avatarImg.src = fallbackAvatar;
+          setStatus("profile.jpg မတွေ့ပါ၊ GitHub repo ထဲက ဖိုင်နာမည် စစ်ဆေးပါ။", true);
+        };
+        probe.src = customSrc;
+      }
+
+      // 2. Target URL စစ်ဆေးခြင်း
+      function resolveUrl(raw) {
+        const candidate = (raw || "").trim() || window.location.href;
+        try {
+          const parsed = new URL(candidate, window.location.href);
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+          }
+          return "";
+        } catch (_) {
+          return "";
+        }
+      }
+
+      const finalUrl = resolveUrl(CONFIGURED_URL);
+      if (finalUrl) {
+        openBtn.href = finalUrl;
+        openBtn.removeAttribute("aria-disabled");
+        linkPreview.textContent = finalUrl;
+      } else {
+        openBtn.href = "#";
+        openBtn.setAttribute("aria-disabled", "true");
+        linkPreview.textContent = "လင့်ခ် မှားယွင်းနေပါသည် (http:// သို့မဟုတ် https:// ထည့်ပါ)";
+        setStatus("လင့်ခ်လိပ်စာ မမှန်ကန်ပါ။", true);
+      }
+
+      // 3. Copy Button
+      copyBtn.addEventListener("click", async function () {
+        if (!finalUrl) {
+          setStatus("ကူးယူရန် လင့်ခ်မရှိပါ။", true);
+          return;
+        }
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(finalUrl);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = finalUrl;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+          }
+          setStatus("လင့်ခ်ကို ကူးယူပြီးပါပြီ။", false);
+        } catch (_) {
+          setStatus("လင့်ခ်ကို ကိုယ်တိုင် copy လုပ်ပါ။", true);
+        }
+      });
+
+      // 4. Built-in QR Code Generator (Version 1-6, ECC Level M)
+      function buildQrMatrix(text) {
+        const bytes = new TextEncoder().encode(text);
+        const capacities = [0, 14, 26, 42, 62, 84, 106];
+        const totalDataCodewords = [0, 16, 28, 44, 64, 86, 108];
+        const ecCodewordsPerBlock = [0, 10, 16, 26, 18, 24, 16];
+        const blocksCount = [0, 1, 1, 1, 2, 2, 4];
+        const sizes = [0, 21, 25, 29, 33, 37, 41];
+
+        let version = 0;
+        for (let v = 1; v <= 6; v++) {
+          if (bytes.length <= capacities[v]) {
+            version = v;
+            break;
+          }
+        }
+        if (!version) return null;
+
+        const size = sizes[version];
+        const dataCap = totalDataCodewords[version];
+        const bits = [];
+
+        function pushBits(val, len) {
+          for (let i = len - 1; i >= 0; i--) {
+            bits.push((val >> i) & 1);
+          }
+        }
+
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        for (let i = 0; i < bytes.length; i++) {
+          pushBits(bytes[i], 8);
+        }
+
+        const maxDataBits = dataCap * 8;
+        const termLen = Math.min(4, maxDataBits - bits.length);
+        if (termLen > 0) pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataCw.push(b);
+        }
+
+        const padBytes = [0xec, 0x11];
+        let pIdx = 0;
+        while (dataCw.length < dataCap) {
+          dataCw.push(padBytes[pIdx % 2]);
+          pIdx++;
+        }
+
+        const exp = new Array(512);
+        const log = new Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          exp[i] = x;
+          log[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+
+        function gfMul(a, b) {
+          if (a === 0 || b === 0) return 0;
+          return exp[(log[a] + log[b]) % 255];
+        }
+
+        function rsGeneratorPoly(ecLen) {
+          let poly = [1];
+          for (let i = 0; i < ecLen; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            const factor = exp[i];
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], factor);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsRemainder(msg, ecLen) {
+          const gen = rsGeneratorPoly(ecLen);
+          const rem = new Array(ecLen).fill(0);
+          for (let i = 0; i < msg.length; i++) {
+            const factor = msg[i] ^ rem[0];
+            rem.shift();
+            rem.push(0);
+            for (let j = 0; j < ecLen; j++) {
+              rem[j] ^= gfMul(gen[j + 1], factor);
+            }
+          }
+          return rem;
+        }
+
+        const numBlocks = blocksCount[version];
+        const ecPerBlock = ecCodewordsPerBlock[version];
+        const shortLen = Math.floor(dataCap / numBlocks);
+        const longCount = dataCap % numBlocks;
+
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+
+        for (let b = 0; b < numBlocks; b++) {
+          const len = shortLen + (b >= numBlocks - longCount ? 1 : 0);
+          const block = dataCw.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(block);
+          ecBlocks.push(rsRemainder(block, ecPerBlock));
+        }
+
+        const finalStream = [];
+        const maxBlockLen = Math.max(...dataBlocks.map((d) => d.length));
+        for (let i = 0; i < maxBlockLen; i++) {
+          for (let b = 0; b < numBlocks; b++) {
+            if (i < dataBlocks[b].length) finalStream.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < numBlocks; b++) {
+            finalStream.push(ecBlocks[b][i]);
+          }
+        }
+
+        const grid = Array.from({ length: size }, () => Array(size).fill(null));
+        const isFunction = Array.from({ length: size }, () => Array(size).fill(false));
+
+        function placeFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r;
+              const cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              const dark = inBox && (border || center);
+              grid[rr][cc] = dark ? 1 : 0;
+              isFunction[rr][cc] = true;
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        if (version >= 2) {
+          const center = version === 6 ? 34 : 18;
+          for (let r = -2; r <= 2; r++) {
+            for (let c = -2; c <= 2; c++) {
+              const rr = center + r;
+              const cc = center + c;
+              if (isFunction[rr][cc]) continue;
+              const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+              grid[rr][cc] = dark ? 1 : 0;
+              isFunction[rr][cc] = true;
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunction[6][i]) {
+            grid[6][i] = i % 2 === 0 ? 1 : 0;
+            isFunction[6][i] = true;
+          }
+          if (!isFunction[i][6]) {
+            grid[i][6] = i % 2 === 0 ? 1 : 0;
+            isFunction[i][6] = true;
+          }
+        }
+
+        grid[size - 8][8] = 1;
+        isFunction[size - 8][8] = true;
+
+        for (let i = 0; i < 8; i++) {
+          isFunction[8][i] = true;
+          isFunction[8][size - 1 - i] = true;
+          isFunction[i][8] = true;
+          isFunction[size - 1 - i][8] = true;
+        }
+        isFunction[8][8] = true;
+
+        const allBits = [];
+        for (let i = 0; i < finalStream.length; i++) {
+          for (let b = 7; b >= 0; b--) {
+            allBits.push((finalStream[i] >> b) & 1);
+          }
+        }
+
+        let bitIdx = 0;
+        let upward = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          const rows = upward
+            ? Array.from({ length: size }, (_, idx) => size - 1 - idx)
+            : Array.from({ length: size }, (_, idx) => idx);
+
+          for (const r of rows) {
+            for (const c of [col, col - 1]) {
+              if (!isFunction[r][c]) {
+                const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                const masked = (r + c) % 2 === 0 ? bit ^ 1 : bit;
+                grid[r][c] = masked;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        const formatBits = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0];
+        const coords1 = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        for (let i = 0; i < 15; i++) {
+          const [r, c] = coords1[i];
+          grid[r][c] = formatBits[i];
+        }
+        for (let i = 0; i < 8; i++) {
+          grid[size - 1 - i][8] = formatBits[i];
+        }
+        for (let i = 8; i < 15; i++) {
+          grid[8][size - 15 + i] = formatBits[i];
+        }
+
+        return grid;
+      }
+
+      function renderQrToCanvas(url) {
+        const ctx = qrCanvas.getContext("2d");
+        ctx.clearRect(0, 0, qrCanvas.width, qrCanvas.height);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, qrCanvas.width, qrCanvas.height);
+
+        if (!url) {
+          setStatus("QR ထုတ်ရန် မှန်ကန်တဲ့ လင့်ခ်ထည့်ပါ။", true);
+          return;
+        }
+
+        const matrix = buildQrMatrix(url);
+        if (!matrix) {
+          setStatus("လင့်ခ်အရမ်းရှည်နေပါသည် (ပိုတိုတဲ့ လင့်ခ်သုံးပါ)။", true);
+          return;
+        }
+
+        const count = matrix.length;
+        const quietZone = 2;
+        const totalCells = count + quietZone * 2;
+        const cellSize = Math.floor(qrCanvas.width / totalCells);
+        const offset = Math.floor((qrCanvas.width - cellSize * totalCells) / 2) + cellSize * quietZone;
+
+        ctx.fillStyle = "#0f172a";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (matrix[r][c] === 1) {
+              ctx.fillRect(
+                offset + c * cellSize,
+                offset + r * cellSize,
+                cellSize,
+                cellSize
+              );
+            }
+          }
+        }
+      }
+
+      renderQrToCanvas(finalUrl);
+    })();
+  </script>
+</body>
+</html>
