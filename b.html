@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ကိုယ်ရေးရာဇဝင်အကျဉ်း</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:14px 12px 110px;font-family:"Padauk","Noto Sans Myanmar","Myanmar Text",sans-serif;background:linear-gradient(160deg,#e8eefc,#f6f1fb);color:#1f2937;min-height:100vh}
+#cv{width:100%;max-width:420px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(30,60,120,.15);padding:26px 22px 30px;aspect-ratio:9/19;border-top:6px solid #2563eb;position:relative}
+#cv.exp{box-shadow:none;border-radius:0}
+.head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.head .t{flex:1;text-align:center;padding-top:34px}
+h2{margin:0;font-size:20px;line-height:1.6;color:#1e3a8a}
+#photo{width:96px;height:120px;border:2px solid #cbd5e1;border-radius:8px;background:#f1f5f9 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:12px;color:#94a3b8;text-align:center;flex:none}
+body.edit #photo{cursor:pointer;border-style:dashed;border-color:#2563eb;color:#2563eb}
+#rows{margin-top:26px;border-top:1px solid #e5e7eb;padding-top:8px}
+.row{display:flex;align-items:flex-start;gap:6px;padding:7px 0;border-bottom:1px dotted #cbd5e1;font-size:14px;line-height:1.7}
+.lab{width:38%;flex:none;color:#475569}
+.col{flex:none;color:#94a3b8}
+.val{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;font-weight:600;color:#111827;min-height:24px}
+input.lab,textarea.val{font:inherit;border:0;background:#f8fafc;border-radius:6px;padding:2px 6px}
+textarea.val{resize:none;overflow:hidden;width:100%;display:block;background:#eff6ff}
+input.lab{color:#475569;width:38%}
+input.lab:focus,textarea.val:focus{outline:2px solid #93c5fd}
+.x{border:0;background:#fee2e2;color:#b91c1c;border-radius:50%;width:26px;height:26px;font-size:16px;flex:none;line-height:1}
+.sig{margin-top:34px;text-align:right;font-size:13px;color:#475569}
+.sig div{border-top:1px dotted #475569;width:150px;margin:34px 0 0 auto}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -4px 18px rgba(0,0,0,.1);display:none;gap:8px;justify-content:center;flex-wrap:wrap;z-index:5}
+body.home .bar.h,body.edit .bar.e,body.view .bar.v{display:flex}
+button.b{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-size:15px;background:#2563eb;color:#fff;font-weight:600}
+button.b.g{background:#e2e8f0;color:#1f2937}
+button.b.r{background:#dc2626}
+button.b.o{background:#059669}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+.box{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:360px;text-align:center;max-height:92vh;overflow:auto}
+.box input[type=password],.box input.lk{width:100%;padding:11px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0}
+.box input.lk{font-size:12px}
+#err{color:#dc2626;font-size:13px;min-height:18px}
+#qrbox canvas{width:100%;max-width:300px;height:auto;image-rendering:pixelated}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.note{font-size:12px;color:#6b7280;margin-top:10px;line-height:1.6}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+</style>
+</head>
+<body class="home">
+
+<div id="cv">
+  <div class="head">
+    <div class="t"><h2>ကိုယ်ရေးရာဇဝင်အကျဉ်း</h2></div>
+    <div id="photo" onclick="pickPhoto()"></div>
+  </div>
+  <div id="rows"></div>
+  <div class="sig">လျှောက်ထားသူ၏ ဆိုင်းလက်မှတ်<div></div></div>
+</div>
+<input type="file" id="file" accept="image/*" style="display:none" onchange="loadPhoto(this)">
+
+<div class="bar h">
+  <button class="b" onclick="askPass()">✏️ ပြင်ဆင်မည်</button>
+  <button class="b o" onclick="openShare()">🔗 မျှဝေမည်</button>
+  <button class="b g" onclick="dlImage()">🖼 ပုံဒေါင်း</button>
+</div>
+<div class="bar e">
+  <button class="b" onclick="saveEdit()">💾 သိမ်းမည်</button>
+  <button class="b o" onclick="addField()">＋ အကွက်ထည့်</button>
+  <button class="b g" onclick="changePass()">🔑 ပတ်စပေါ့</button>
+  <button class="b r" onclick="cancelEdit()">မသိမ်းဘဲပိတ်</button>
+</div>
+<div class="bar v">
+  <button class="b g" onclick="dlImage()">🖼 ပုံဒေါင်း</button>
+  <button class="b" onclick="goHome()">ကိုယ့် CV ဖန်တီးမည်</button>
+</div>
+
+<div class="ov" id="modal">
+  <div class="box">
+    <h3 style="margin:0">ပတ်စပေါ့ ထည့်ပါ</h3>
+    <input type="password" id="pw" placeholder="Passcode" autocomplete="off">
+    <div id="err"></div>
+    <div class="btns">
+      <button class="b" onclick="checkPass()">ဝင်မည်</button>
+      <button class="b g" onclick="closeModal()">မလုပ်တော့ပါ</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="share">
+  <div class="box">
+    <h3 style="margin:0 0 8px">မျှဝေရန်</h3>
+    <div id="qrbox">ခဏစောင့်ပါ...</div>
+    <input class="lk" id="link" readonly onclick="this.select()">
+    <div class="btns">
+      <button class="b" onclick="copyLink()">လင့်ကူးမည်</button>
+      <button class="b o" onclick="nativeShare()">ပို့မည်</button>
+      <button class="b g" onclick="dlQR()">QR ဒေါင်း</button>
+      <button class="b g" onclick="dlImage()">ပုံဒေါင်း</button>
+      <button class="b r" onclick="closeShare()">ပိတ်မည်</button>
+    </div>
+    <div class="note">လင့်တွင် ပရိုဖိုင်ပုံ ပါဝင်ပါသည်။ QR သည် စာသားအချက်အလက်သာ ပါပြီ (ပုံထည့်ပါက QR သိပ်သည်း၍ ဖတ်မရတော့သဖြင့်) ပုံမပါပါ။ ပုံပါစေချင်ပါက လင့်ကို ပို့ပါ။</div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const DEF=["အမည်","အဖအမည်","မှတ်ပုံတင်အမှတ်","မွေးသက္ကရာဇ်","လူမျိုး","ဘာသာ","ကျား/မ","အရပ်အမြင့်","ကိုယ်အလေးချိန်","မွေးဇာတိ","ပညာအရည်အချင်း","အခြားအရည်အချင်း","တက်ရောက်ဖူးသည့်သင်တန်း","လုပ်ငန်းအတွေ့အကြုံ","မျှော်လင့်သည့်လစာ","နေရပ်လိပ်စာ","ဆက်သွယ်ရန်ဖုန်းနံပါတ်"];
+const DEFAULT_PASS="Myanmar";
+const $=id=>document.getElementById(id);
+const LS=window.localStorage;
+let mode="home",items=[],photo="",lastQR=null;
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
+function getPass(){return LS.getItem("cv_pass")||DEFAULT_PASS;}
+function defItems(){return DEF.map((l,i)=>({d:i,l:l,v:""}));}
+function load(){
+  try{const a=JSON.parse(LS.getItem("cv_items"));items=(Array.isArray(a)&&a.length)?a:defItems();}catch(e){items=defItems();}
+  photo=LS.getItem("cv_photo")||"";
+}
+function persist(){
+  LS.setItem("cv_items",JSON.stringify(items));
+  try{if(photo)LS.setItem("cv_photo",photo);else LS.removeItem("cv_photo");}catch(e){toast("ပုံသိမ်း၍မရပါ");}
+}
+
+function b64(bytes){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);return Uint8Array.from(bin,c=>c.charCodeAt(0));}
+function stdB64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return s;}
+async function compress(str){
+  const bytes=new TextEncoder().encode(str);
+  const r="r"+b64(bytes);
+  if(typeof CompressionStream==="undefined")return r;
+  try{
+    const cs=new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    const buf=new Uint8Array(await new Response(cs).arrayBuffer());
+    const z="z"+b64(buf);
+    return z.length<r.length?z:r;
+  }catch(e){return r;}
+}
+async function decompress(s){
+  const t=s[0],bytes=unb64(s.slice(1));
+  if(t==="r")return new TextDecoder().decode(bytes);
+  const ds=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new TextDecoder().decode(await new Response(ds).arrayBuffer());
+}
+
+function grow(t){t.style.height="auto";t.style.height=t.scrollHeight+"px";}
+function render(){
+  const box=$("rows");box.innerHTML="";
+  const edit=mode==="edit";
+  items.forEach((it,i)=>{
+    if(mode==="view"&&!it.v)return;
+    const r=document.createElement("div");r.className="row";
+    let l;
+    if(edit){
+      l=document.createElement("input");l.className="lab";l.value=it.l;
+      l.oninput=()=>{it.l=l.value;if(it.d!=null&&l.value!==DEF[it.d])it.d=null;};
+    }else{l=document.createElement("div");l.className="lab";l.textContent=it.l;}
+    const c=document.createElement("div");c.className="col";c.textContent="-";
+    let v;
+    if(edit){
+      v=document.createElement("textarea");v.rows=1;v.value=it.v;
+      v.oninput=()=>{it.v=v.value;grow(v);};
+    }else{v=document.createElement("div");v.textContent=it.v;}
+    v.className+=" val";
+    r.appendChild(l);r.appendChild(c);r.appendChild(v);
+    if(edit){
+      const x=document.createElement("button");x.className="x";x.textContent="×";
+      x.onclick=()=>{items.splice(i,1);render();};
+      r.appendChild(x);
+    }
+    box.appendChild(r);
+  });
+  box.querySelectorAll("textarea").forEach(grow);
+  drawPhoto();
+}
+function drawPhoto(){
+  const p=$("photo");
+  p.style.backgroundImage=photo?"url("+photo+")":"none";
+  p.textContent=photo?"":(mode==="edit"?"ပုံထည့်ရန်\nနှိပ်ပါ":"ပုံ");
+  p.style.whiteSpace="pre-line";
+  p.style.display=(mode==="view"&&!photo)?"none":"flex";
+}
+function applyMode(){document.body.className=mode;render();}
+
+function askPass(){
+  $("modal").style.display="flex";$("pw").value="";$("err").textContent="";
+  setTimeout(()=>$("pw").focus(),80);
+}
+function closeModal(){$("modal").style.display="none";}
+function checkPass(){
+  if($("pw").value===getPass()){closeModal();mode="edit";applyMode();window.scrollTo(0,0);}
+  else $("err").textContent="ပတ်စပေါ့မှားနေပါသည်";
+}
+function saveEdit(){
+  items.forEach(it=>{it.v=(it.v||"").trim();});
+  persist();mode="home";applyMode();toast("သိမ်းပြီးပါပြီ");
+}
+function cancelEdit(){load();mode="home";applyMode();}
+function addField(){
+  const n=prompt("အကွက်အမည် ထည့်ပါ");
+  if(n&&n.trim()){
+    items.push({d:null,l:n.trim(),v:""});render();
+    window.scrollTo(0,document.body.scrollHeight);
+  }
+}
+function changePass(){
+  const n=prompt("ပတ်စပေါ့အသစ် ထည့်ပါ");
+  if(n&&n.trim()){LS.setItem("cv_pass",n.trim());toast("ပတ်စပေါ့ပြောင်းပြီး၊ လင့်/QR အသစ်ဖြစ်ပါမည်");}
+}
+function pickPhoto(){if(mode==="edit")$("file").click();}
+function loadPhoto(inp){
+  const f=inp.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement("canvas");c.width=300;c.height=360;
+      const x=c.getContext("2d");
+      const s=Math.max(300/img.width,360/img.height);
+      const w=img.width*s,h=img.height*s;
+      x.drawImage(img,(300-w)/2,(360-h)/2,w,h);
+      photo=c.toDataURL("image/jpeg",0.85);
+      drawPhoto();
+    };
+    img.src=e.target.result;
+  };
+  rd.readAsDataURL(f);
+  inp.value="";
+}
+
+function smallPhoto(){
+  return new Promise(res=>{
+    if(!photo){res("");return;}
+    const im=new Image();
+    im.onload=()=>{
+      const c=document.createElement("canvas");c.width=84;c.height=100;
+      c.getContext("2d").drawImage(im,0,0,84,100);
+      res(c.toDataURL("image/jpeg",0.5).split(",")[1].replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""));
+    };
+    im.onerror=()=>res("");
+    im.src=photo;
+  });
+}
+async function buildLink(withPhoto){
+  const data=items.filter(i=>(i.v||"").trim()).map(i=>i.d!=null?[i.d,i.v.trim()]:[i.l,i.v.trim()]);
+  let h="#d="+await compress(JSON.stringify(data));
+  if(withPhoto){const p=await smallPhoto();if(p)h+="&p="+p;}
+  h+="&k="+hash(getPass());
+  return location.href.split("#")[0]+h;
+}
+function drawQR(text){
+  const box=$("qrbox");box.innerHTML="";lastQR=null;
+  try{
+    const qr=qrcode(0,"L");qr.addData(text);qr.make();
+    const n=qr.getModuleCount(),q=4,cell=Math.max(3,Math.ceil(700/(n+q*2)));
+    const size=(n+q*2)*cell;
+    const c=document.createElement("canvas");c.width=c.height=size;
+    const x=c.getContext("2d");
+    x.fillStyle="#fff";x.fillRect(0,0,size,size);x.fillStyle="#000";
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))x.fillRect((k+q)*cell,(r+q)*cell,cell,cell);
+    box.appendChild(c);lastQR=c;
+  }catch(e){box.textContent="အချက်အလက်များလွန်း၍ QR မဖန်တီးနိုင်ပါ။ စာသားတိုပါ။";}
+}
+async function openShare(){
+  $("share").style.display="flex";$("qrbox").textContent="ခဏစောင့်ပါ...";
+  const full=await buildLink(true),txt=await buildLink(false);
+  $("link").value=full;drawQR(txt);
+}
+function closeShare(){$("share").style.display="none";}
+function copyLink(){
+  const v=$("link").value;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(()=>toast("လင့်ကူးပြီးပါပြီ"),()=>{$("link").select();document.execCommand("copy");toast("လင့်ကူးပြီးပါပြီ");});
+  else{$("link").select();document.execCommand("copy");toast("လင့်ကူးပြီးပါပြီ");}
+}
+function nativeShare(){
+  const v=$("link").value;
+  if(navigator.share)navigator.share({title:"ကိုယ်ရေးရာဇဝင်အကျဉ်း",url:v}).catch(()=>{});
+  else copyLink();
+}
+function dlQR(){
+  if(!lastQR){toast("QR မရှိပါ");return;}
+  const a=document.createElement("a");a.href=lastQR.toDataURL("image/png");a.download="cv-qr.png";a.click();
+}
+function dlImage(){
+  if(typeof html2canvas==="undefined"){toast("အင်တာနက်လိုပါသည်");return;}
+  const cv=$("cv");cv.classList.add("exp");
+  toast("ပုံဖန်တီးနေသည်...");
+  html2canvas(cv,{scale:3,backgroundColor:"#ffffff",useCORS:true}).then(c=>{
+    cv.classList.remove("exp");
+    const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="cv.png";a.click();
+  }).catch(()=>{cv.classList.remove("exp");toast("ပုံဖန်တီး၍မရပါ");});
+}
+function goHome(){location.href=location.href.split("#")[0];}
+
+(async function init(){
+  load();
+  const h=location.hash.slice(1);
+  if(h.indexOf("d=")===0){
+    try{
+      const p={};
+      h.split("&").forEach(s=>{const i=s.indexOf("=");p[s.slice(0,i)]=s.slice(i+1);});
+      const arr=JSON.parse(await decompress(p.d));
+      items=arr.map(a=>{const num=typeof a[0]==="number";return{d:num?a[0]:null,l:num?DEF[a[0]]:a[0],v:a[1]};});
+      photo=p.p?"data:image/jpeg;base64,"+stdB64(p.p):"";
+      mode="view";
+    }catch(e){toast("လင့်မမှန်ပါ");}
+  }
+  applyMode();
+  $("pw").addEventListener("keydown",e=>{if(e.key==="Enter")checkPass();});
+  window.addEventListener("resize",()=>document.querySelectorAll("textarea").forEach(grow));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.querySelectorAll("textarea").forEach(grow));
+})();
+</script>
+</body>
+</html>
