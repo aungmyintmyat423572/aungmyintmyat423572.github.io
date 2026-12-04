@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ကိုယ်ရေးအကျဉ်း (CV Form)</title>
+  <style>
+    :root {
+      --bg-top: #e8f4ff;
+      --bg-mid: #f4f9ff;
+      --bg-bottom: #e2effd;
+      --card: rgba(255, 255, 255, 0.94);
+      --primary: #2575d6;
+      --primary-dark: #164e96;
+      --primary-soft: #dceeff;
+      --sky-tint: #eef7ff;
+      --text: #1b2a4a;
+      --muted: #5c7091;
+      --border: #cde2f7;
+      --danger: #c62828;
+      --success: #15803d;
+      --shadow-soft: 0 14px 36px rgba(37, 117, 214, 0.12);
+      --shadow-hover: 0 20px 44px rgba(37, 117, 214, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient floating soft blue blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.65;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 340px;
+      height: 340px;
+      background: #b9dcff;
+      top: -90px;
+      left: -80px;
+    }
+
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      background: #cfe8ff;
+      bottom: -120px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 240px;
+      height: 240px;
+      background: #d8ecff;
+      top: 42%;
+      left: 62%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatBlob {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(18px, -22px) scale(1.06);
+      }
+      100% {
+        transform: translate(-14px, 16px) scale(0.97);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.35);
+        opacity: 0.65;
+      }
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(242, 249, 255, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 18px rgba(37, 117, 214, 0.06);
+    }
+
+    .toolbar-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #6495ed;
+      display: inline-block;
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    .toolbar-status.unlocked {
+      color: var(--success);
+    }
+
+    .toolbar-status.unlocked .status-dot {
+      background: #22c55e;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    button:hover {
+      background: var(--sky-tint);
+      border-color: #9ec8f5;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 117, 214, 0.12);
+    }
+
+    button:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #2d82e5 0%, #1c5fb5 100%);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 117, 214, 0.24);
+    }
+
+    button.primary:hover {
+      background: linear-gradient(135deg, #2373d4 0%, #164e96 100%);
+      box-shadow: 0 10px 20px rgba(37, 117, 214, 0.32);
+    }
+
+    button.danger-outline {
+      color: var(--danger);
+      border-color: #f5c2c7;
+      background: #fffafa;
+    }
+
+    button.danger-outline:hover {
+      background: #fff0f1;
+      border-color: #e5989b;
+    }
+
+    button.small-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* CV Card */
+    .cv-container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 26px auto 52px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .cv-container:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .cv-header {
+      display: grid;
+      grid-template-columns: 144px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 28px;
+      background: linear-gradient(135deg, #d8ecff 0%, #ecf6ff 55%, #f8fcff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .photo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-frame {
+      width: 132px;
+      height: 156px;
+      border-radius: 14px;
+      border: 2px dashed #6ea8eb;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 117, 214, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-3px) scale(1.02);
+      border-color: var(--primary);
+      box-shadow: 0 12px 24px rgba(37, 117, 214, 0.2);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-frame.has-photo {
+      border-style: solid;
+      border-color: #9ec8f5;
+    }
+
+    .photo-frame.has-photo img {
+      display: block;
+    }
+
+    .photo-frame.has-photo .photo-placeholder {
+      display: none;
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px;
+    }
+
+    #photoInput {
+      display: none;
+    }
+
+    .name-title {
+      font-size: 27px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--primary-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .role-title {
+      display: inline-block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #c3defa;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin: 0 0 14px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px 16px;
+      font-size: 13.5px;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #d7e9fc;
+      border-radius: 9px;
+      padding: 5px 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      background: #ffffff;
+    }
+
+    .contact-item strong {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .cv-body {
+      padding: 24px 28px 32px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fafdff;
+      border: 1px solid #e2effc;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .section:hover {
+      transform: translateY(-2px);
+      border-color: #c5def9;
+      box-shadow: 0 8px 20px rgba(37, 117, 214, 0.07);
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 7px;
+      margin: 0 0 12px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #3b8ef0 0%, #1959ab 100%);
+      display: inline-block;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e6f0fa;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-table th {
+      width: 195px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    ul.editable-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    ul.editable-list li {
+      margin-bottom: 7px;
+      transition: transform 0.15s ease;
+    }
+
+    ul.editable-list li:hover {
+      transform: translateX(3px);
+    }
+
+    ul.editable-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .edit-mode [data-editable="true"] {
+      outline: 1.5px dashed var(--primary);
+      border-radius: 5px;
+      background: #e9f4ff;
+      padding: 2px 5px;
+      cursor: text;
+      transition: background-color 0.15s ease;
+    }
+
+    .edit-mode [data-editable="true"]:focus {
+      outline: 2px solid var(--primary-dark);
+      background: #ffffff;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 46, 84, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 22px 48px rgba(22, 78, 150, 0.24);
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal.modal-wide {
+      max-width: 660px;
+    }
+
+    .modal h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--primary-dark);
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .modal input,
+    .modal textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #c5dcf5;
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #f9fcff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .modal input:focus,
+    .modal textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 117, 214, 0.14);
+    }
+
+    .modal textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    /* Dynamic list blocks inside CV Form Modal */
+    .dynamic-section {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f4f9ff;
+      border: 1px solid #d5e7fa;
+    }
+
+    .dynamic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dynamic-header strong {
+      font-size: 13.5px;
+      color: var(--primary-dark);
+    }
+
+    .dynamic-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dynamic-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dynamic-row input {
+      flex: 1;
+    }
+
+    .modal-error {
+      color: var(--danger);
+      font-size: 13px;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob,
+      .status-dot,
+      .cv-container,
+      .modal,
+      button,
+      .section,
+      .photo-frame {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cv-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .photo-box {
+        margin: 0 auto;
+      }
+
+      .section-title {
+        justify-content: center;
+      }
+
+      .info-table th {
+        width: 125px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .ambient-bg,
+      .toolbar,
+      .photo-upload-btn,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .cv-container {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+        background: #ffffff;
+      }
+
+      .section {
+        border: none;
+        background: #ffffff;
+        box-shadow: none;
+        padding: 6px 0;
+      }
+
+      .edit-mode [data-editable="true"] {
+        outline: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="toolbar">
+    <div id="statusText" class="toolbar-status">
+      <span class="status-dot"></span>
+      <span id="statusLabel">ကြည့်ရှုနေသည် (ပြင်ရန် Passcode လိုအပ်ပါသည်)</span>
+    </div>
+    <div class="btn-group">
+      <button id="toggleEditBtn" class="primary" type="button">ပြင်ဆင်ရန် (Passcode)</button>
+      <button id="openCvFormBtn" type="button">CV ဖြည့်ရန် (Form)</button>
+      <button id="changePasscodeBtn" type="button">Passcode ပြောင်းမည်</button>
+      <button id="saveBtn" type="button">သိမ်းဆည်းမည်</button>
+      <button id="printBtn" type="button">Print / PDF</button>
+      <button id="resetBtn" class="danger-outline" type="button">မူလအတိုင်းပြန်ထားမည်</button>
+    </div>
+  </div>
+
+  <main id="cvRoot" class="cv-container" aria-label="ကိုယ်ရေးအကျဉ်း">
+    <header class="cv-header">
+      <div class="photo-box">
+        <div id="photoFrame" class="photo-frame" title="ပရိုဖိုင်ပုံ ထည့်ရန် နှိပ်ပါ">
+          <img id="photoPreview" alt="ပရိုဖိုင်ပုံ" />
+          <div class="photo-placeholder">ပရိုဖိုင်ပုံ<br />(နှိပ်၍ ရွေးပါ)</div>
+        </div>
+        <input id="photoInput" type="file" accept="image/*" />
+        <button id="photoBtn" class="photo-upload-btn" type="button">ပုံရွေးမည်</button>
+      </div>
+
+      <div>
+        <h1 class="name-title" data-editable="true" data-field="fullName">အမည် အပြည့်အစုံ</h1>
+        <p class="role-title" data-editable="true" data-field="jobTitle">လျှောက်ထားလိုသော ရာထူး / အလုပ်အကိုင်</p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <strong>ဖုန်း:</strong>
+            <span data-editable="true" data-field="phone">09-xxxxxxxxx</span>
+          </div>
+          <div class="contact-item">
+            <strong>အီးမေးလ်:</strong>
+            <span data-editable="true" data-field="email">example@email.com</span>
+          </div>
+          <div class="contact-item">
+            <strong>လိပ်စာ:</strong>
+            <span data-editable="true" data-field="address">မြို့နယ်၊ မြို့</span>
+          </div>
+          <div class="contact-item">
+            <strong>မွေးသက္ကရာဇ်:</strong>
+            <span data-editable="true" data-field="dob">DD / MM / YYYY</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="cv-body">
+      <section class="section">
+        <h2 class="section-title">ကိုယ်ရေးအကျဉ်း (Summary)</h2>
+        <p data-editable="true" data-field="summary">
+          တာဝန်ယူမှု၊ တာဝန်ခံမှုရှိပြီး အဖွဲ့အစည်းနှင့်အတူ ပူးပေါင်းဆောင်ရွက်နိုင်သော အလုပ်ကြိုးစားသူတစ်ဦး ဖြစ်ပါသည်။ သက်ဆိုင်ရာ လုပ်ငန်းနယ်ပယ်တွင် အကောင်းဆုံး စွမ်းဆောင်ရည်ဖြင့် ထမ်းဆောင်လိုပါသည်။
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">ကိုယ်ရေးအချက်အလက် (Personal Details)</h2>
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th>အဖအမည်</th>
+              <td data-editable="true" data-field="fatherName">ဦး........</td>
+            </tr>
+            <tr>
+              <th>လူမျိုး / ဘာသာ</th>
+              <td data-editable="true" data-field="raceReligion">ဗမာ / ဗုဒ္ဓ</td>
+            </tr>
+            <tr>
+              <th>အိမ်ထောင်ရေး</th>
+              <td data-editable="true" data-field="maritalStatus">လူပျို / အပျို / အိမ်ထောင်ရှိ</td>
+            </tr>
+            <tr>
+              <th>နိုင်ငံသားစိစစ်ရေးအမှတ်</th>
+              <td data-editable="true" data-field="nrc">x/xxxxxx(N)xxxxxx</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">ပညာအရည်အချင်း (Education)</h2>
+        <ul id="eduList" class="editable-list">
+          <li data-editable="true">ဘွဲ့ / အတန်း - ကျောင်း / တက္ကသိုလ် (ခုနှစ်)</li>
+          <li data-editable="true">အခြားသင်တန်း / အောင်လက်မှတ်များ</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">လုပ်ငန်းအတွေ့အကြုံ (Work Experience)</h2>
+        <ul id="expList" class="editable-list">
+          <li data-editable="true">ရာထူး - ကုမ္ပဏီ / လုပ်ငန်းအမည် (ကာလ) - လုပ်ဆောင်ခဲ့သော အဓိကတာဝန်များ</li>
+          <li data-editable="true">အခြားလုပ်ငန်းအတွေ့အကြုံ (ရှိပါက ထည့်သွင်းပါ)</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">ကျွမ်းကျင်မှုများ (Skills)</h2>
+        <ul id="skillList" class="editable-list">
+          <li data-editable="true">ကွန်ပျူတာ / ရုံးသုံးဆော့ဖ်ဝဲကျွမ်းကျင်မှု</li>
+          <li data-editable="true">ဘာသာစကား / ဆက်ဆံရေးနှင့် အခြားကျွမ်းကျင်မှုများ</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Passcode Modal -->
+  <div id="passcodeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="passcodeModalTitle">
+    <div class="modal">
+      <h3 id="passcodeModalTitle">Passcode ထည့်သွင်းပါ</h3>
+      <p>CV ပြင်ဆင်ရန် Passcode (မူလ: <code>1234</code>) ရိုက်ထည့်ပါ။</p>
+      <input id="passcodeInput" type="password" placeholder="Passcode ရိုက်ထည့်ပါ" autocomplete="off" />
+      <div id="passcodeError" class="modal-error"></div>
+      <div class="modal-actions">
+        <button id="cancelPasscodeBtn" type="button">မလုပ်တော့ပါ</button>
+        <button id="confirmPasscodeBtn" class="primary" type="button">အတည်ပြုမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Passcode Modal -->
+  <div id="changePasscodeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="changePasscodeTitle">
+    <div class="modal">
+      <h3 id="changePasscodeTitle">Passcode ပြောင်းလဲရန်</h3>
+      <p>လက်ရှိ Passcode နှင့် Passcode အသစ်ကို ထည့်သွင်းပါ။</p>
+      <div class="form-group">
+        <label for="oldPasscodeInput">လက်ရှိ Passcode</label>
+        <input id="oldPasscodeInput" type="password" placeholder="လက်ရှိ Passcode" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="newPasscodeInput">Passcode အသစ် (အနည်းဆုံး ၄ လုံး)</label>
+        <input id="newPasscodeInput" type="password" placeholder="Passcode အသစ်" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="confirmNewPasscodeInput">Passcode အသစ် ထပ်မံအတည်ပြုပါ</label>
+        <input id="confirmNewPasscodeInput" type="password" placeholder="Passcode အသစ် ထပ်ရိုက်ပါ" autocomplete="off" />
+      </div>
+      <div id="changePasscodeError" class="modal-error"></div>
+      <div class="modal-actions">
+        <button id="cancelChangePasscodeBtn" type="button">ပိတ်မည်</button>
+        <button id="saveNewPasscodeBtn" class="primary" type="button">Passcode သိမ်းမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV Form Modal -->
+  <div id="cvFormModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cvFormModalTitle">
+    <div class="modal modal-wide">
+      <h3 id="cvFormModalTitle">ကိုယ်ရေးအကျဉ်း (CV Form) ဖြည့်သွင်းရန်</h3>
+      <p>အချက်အလက်များကို ဖြည့်သွင်းပြီး စာရင်းများကို လိုအပ်သလို ထပ်တိုး/ဖျက်နိုင်ပါသည်။</p>
+
+      <form id="cvModalForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_fullName">အမည် အပြည့်အစုံ</label>
+            <input id="f_fullName" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_jobTitle">လျှောက်ထားလိုသော ရာထူး</label>
+            <input id="f_jobTitle" type="text" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_phone">ဖုန်းနံပါတ်</label>
+            <input id="f_phone" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_email">အီးမေးလ်</label>
+            <input id="f_email" type="text" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_address">လိပ်စာ</label>
+            <input id="f_address" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_dob">မွေးသက္ကရာဇ်</label>
+            <input id="f_dob" type="text" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="f_summary">ကိုယ်ရေးအကျဉ်း (Summary)</label>
+          <textarea id="f_summary"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_fatherName">အဖအမည်</label>
+            <input id="f_fatherName" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_raceReligion">လူမျိုး / ဘာသာ</label>
+            <input id="f_raceReligion" type="text" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f_maritalStatus">အိမ်ထောင်ရေး</label>
+            <input id="f_maritalStatus" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="f_nrc">နိုင်ငံသားစိစစ်ရေးအမှတ်</label>
+            <input id="f_nrc" type="text" />
+          </div>
+        </div>
+
+        <!-- Dynamic Education -->
+        <div class="dynamic-section" data-section="edu">
+          <div class="dynamic-header">
+            <strong>ပညာအရည်အချင်း (Education)</strong>
+            <button type="button" class="small-btn primary add-item-btn" data-target="edu">+ ထပ်ထည့်မည်</button>
+          </div>
+          <div id="modalEduItems" class="dynamic-items"></div>
+        </div>
+
+        <!-- Dynamic Work Experience -->
+        <div class="dynamic-section" data-section="exp">
+          <div class="dynamic-header">
+            <strong>လုပ်ငန်းအတွေ့အကြုံ (Work Experience)</strong>
+            <button type="button" class="small-btn primary add-item-btn" data-target="exp">+ ထပ်ထည့်မည်</button>
+          </div>
+          <div id="modalExpItems" class="dynamic-items"></div>
+        </div>
+
+        <!-- Dynamic Skills -->
+        <div class="dynamic-section" data-section="skill">
+          <div class="dynamic-header">
+            <strong>ကျွမ်းကျင်မှုများ (Skills)</strong>
+            <button type="button" class="small-btn primary add-item-btn" data-target="skill">+ ထပ်ထည့်မည်</button>
+          </div>
+          <div id="modalSkillItems" class="dynamic-items"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelCvFormBtn" type="button">ပိတ်မည်</button>
+          <button type="submit" class="primary">CV ထဲသို့ ထည့်သွင်းမည်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "my_cv_form_data_v2";
+      const PASSCODE_KEY = "my_cv_form_passcode_v1";
+      const DEFAULT_PASSCODE = "1234";
+
+      const cvRoot = document.getElementById("cvRoot");
+      const statusText = document.getElementById("statusText");
+      const statusLabel = document.getElementById("statusLabel");
+      const toggleEditBtn = document.getElementById("toggleEditBtn");
+      const openCvFormBtn = document.getElementById("openCvFormBtn");
+      const changePasscodeBtn = document.getElementById("changePasscodeBtn");
+      const saveBtn = document.getElementById("saveBtn");
+      const printBtn = document.getElementById("printBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const photoFrame = document.getElementById("photoFrame");
+      const photoInput = document.getElementById("photoInput");
+      const photoBtn = document.getElementById("photoBtn");
+      const photoPreview = document.getElementById("photoPreview");
+
+      const eduListEl = document.getElementById("eduList");
+      const expListEl = document.getElementById("expList");
+      const skillListEl = document.getElementById("skillList");
+
+      const modalContainers = {
+        edu: document.getElementById("modalEduItems"),
+        exp: document.getElementById("modalExpItems"),
+        skill: document.getElementById("modalSkillItems")
+      };
+
+      const cvListEls = {
+        edu: eduListEl,
+        exp: expListEl,
+        skill: skillListEl
+      };
+
+      const passcodeModal = document.getElementById("passcodeModal");
+      const passcodeInput = document.getElementById("passcodeInput");
+      const passcodeError = document.getElementById("passcodeError");
+      const cancelPasscodeBtn = document.getElementById("cancelPasscodeBtn");
+      const confirmPasscodeBtn = document.getElementById("confirmPasscodeBtn");
+
+      const changePasscodeModal = document.getElementById("changePasscodeModal");
+      const oldPasscodeInput = document.getElementById("oldPasscodeInput");
+      const newPasscodeInput = document.getElementById("newPasscodeInput");
+      const confirmNewPasscodeInput = document.getElementById("confirmNewPasscodeInput");
+      const changePasscodeError = document.getElementById("changePasscodeError");
+      const cancelChangePasscodeBtn = document.getElementById("cancelChangePasscodeBtn");
+      const saveNewPasscodeBtn = document.getElementById("saveNewPasscodeBtn");
+
+      const cvFormModal = document.getElementById("cvFormModal");
+      const cvModalForm = document.getElementById("cvModalForm");
+      const cancelCvFormBtn = document.getElementById("cancelCvFormBtn");
+
+      const fieldKeys = [
+        "fullName", "jobTitle", "phone", "email", "address", "dob",
+        "summary", "fatherName", "raceReligion", "maritalStatus", "nrc"
+      ];
+
+      let isUnlocked = false;
+      let pendingAction = null;
+
+      function getActivePasscode() {
+        try {
+          return localStorage.getItem(PASSCODE_KEY) || DEFAULT_PASSCODE;
+        } catch (err) {
+          return DEFAULT_PASSCODE;
+        }
+      }
+
+      function setActivePasscode(newCode) {
+        try {
+          localStorage.setItem(PASSCODE_KEY, newCode);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function applyEditableStateToAll() {
+        document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+          el.setAttribute("contenteditable", isUnlocked ? "true" : "false");
+        });
+      }
+
+      function setEditMode(enable) {
+        isUnlocked = enable;
+        cvRoot.classList.toggle("edit-mode", enable);
+        applyEditableStateToAll();
+
+        if (enable) {
+          statusLabel.textContent = "ပြင်ဆင်ခွင့် ရရှိထားသည် (တိုက်ရိုက် သို့မဟုတ် Form ဖြင့် ပြင်နိုင်သည်)";
+          statusText.classList.add("unlocked");
+          toggleEditBtn.textContent = "ပြင်ဆင်မှု ပိတ်မည်";
+        } else {
+          statusLabel.textContent = "ကြည့်ရှုနေသည် (ပြင်ရန် Passcode လိုအပ်ပါသည်)";
+          statusText.classList.remove("unlocked");
+          toggleEditBtn.textContent = "ပြင်ဆင်ရန် (Passcode)";
+        }
+      }
+
+      function renderCvList(type, items) {
+        const ul = cvListEls[type];
+        if (!ul) return;
+        ul.innerHTML = "";
+        const safeItems = Array.isArray(items) ? items : [];
+        safeItems.forEach((text) => {
+          const li = document.createElement("li");
+          li.setAttribute("data-editable", "true");
+          li.textContent = text;
+          ul.appendChild(li);
+        });
+        applyEditableStateToAll();
+      }
+
+      function getCvListItems(type) {
+        const ul = cvListEls[type];
+        if (!ul) return [];
+        return Array.from(ul.querySelectorAll("li")).map((li) => li.innerText);
+      }
+
+      function createModalRow(type, value) {
+        const row = document.createElement("div");
+        row.className = "dynamic-row";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = value || "";
+        input.placeholder = type === "edu"
+          ? "ဘွဲ့ / အတန်း / သင်တန်း အချက်အလက်"
+          : type === "exp"
+          ? "ရာထူး / ကုမ္ပဏီ / ကာလ / တာဝန်များ"
+          : "ကျွမ်းကျင်မှု အချက်အလက်";
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "small-btn danger-outline remove-item-btn";
+        removeBtn.textContent = "ဖျက်မည်";
+        removeBtn.addEventListener("click", () => {
+          row.remove();
+        });
+
+        row.appendChild(input);
+        row.appendChild(removeBtn);
+        return row;
+      }
+
+      function addModalRow(type, value) {
+        const container = modalContainers[type];
+        if (!container) return;
+        const row = createModalRow(type, value);
+        container.appendChild(row);
+        if (!value) {
+          const input = row.querySelector("input");
+          if (input) input.focus();
+        }
+      }
+
+      function populateCvFormModal() {
+        fieldKeys.forEach((key) => {
+          const sourceEl = document.querySelector(`[data-field="${key}"]`);
+          const inputEl = document.getElementById(`f_${key}`);
+          if (sourceEl && inputEl) {
+            inputEl.value = sourceEl.innerText.trim();
+          }
+        });
+
+        ["edu", "exp", "skill"].forEach((type) => {
+          const container = modalContainers[type];
+          container.innerHTML = "";
+          const currentItems = getCvListItems(type);
+          currentItems.forEach((text) => {
+            container.appendChild(createModalRow(type, text.trim()));
+          });
+        });
+      }
+
+      function openPasscodeModal(afterSuccess) {
+        pendingAction = afterSuccess || null;
+        passcodeInput.value = "";
+        passcodeError.textContent = "";
+        passcodeModal.classList.add("open");
+        setTimeout(() => passcodeInput.focus(), 50);
+      }
+
+      function closePasscodeModal() {
+        passcodeModal.classList.remove("open");
+        pendingAction = null;
+      }
+
+      function requireUnlock(callback) {
+        if (isUnlocked) {
+          callback();
+        } else {
+          openPasscodeModal(callback);
+        }
+      }
+
+      function verifyPasscode() {
+        const entered = passcodeInput.value.trim();
+        if (entered === getActivePasscode()) {
+          const action = pendingAction;
+          closePasscodeModal();
+          setEditMode(true);
+          if (typeof action === "function") {
+            action();
+          }
+        } else {
+          passcodeError.textContent = "Passcode မှားယွင်းနေပါသည်။";
+          passcodeInput.focus();
+        }
+      }
+
+      function openChangePasscodeModal() {
+        oldPasscodeInput.value = "";
+        newPasscodeInput.value = "";
+        confirmNewPasscodeInput.value = "";
+        changePasscodeError.textContent = "";
+        changePasscodeModal.classList.add("open");
+        setTimeout(() => oldPasscodeInput.focus(), 50);
+      }
+
+      function closeChangePasscodeModal() {
+        changePasscodeModal.classList.remove("open");
+      }
+
+      function handleChangePasscode() {
+        const oldCode = oldPasscodeInput.value.trim();
+        const newCode = newPasscodeInput.value.trim();
+        const confirmCode = confirmNewPasscodeInput.value.trim();
+
+        if (oldCode !== getActivePasscode()) {
+          changePasscodeError.textContent = "လက်ရှိ Passcode မှားယွင်းနေပါသည်။";
+          oldPasscodeInput.focus();
+          return;
+        }
+
+        if (newCode.length < 4) {
+          changePasscodeError.textContent = "Passcode အသစ်သည် အနည်းဆုံး ၄ လုံး ရှိရပါမည်။";
+          newPasscodeInput.focus();
+          return;
+        }
+
+        if (newCode !== confirmCode) {
+          changePasscodeError.textContent = "Passcode အသစ် နှစ်ခု တူညီမှု မရှိပါ။";
+          confirmNewPasscodeInput.focus();
+          return;
+        }
+
+        if (setActivePasscode(newCode)) {
+          closeChangePasscodeModal();
+          alert("Passcode အသစ်ကို ပြောင်းလဲသိမ်းဆည်းပြီးပါပြီ။");
+        } else {
+          changePasscodeError.textContent = "သိမ်းဆည်းရာတွင် အခက်အခဲရှိပါသည်။";
+        }
+      }
+
+      function openCvFormModal() {
+        populateCvFormModal();
+        cvFormModal.classList.add("open");
+        setTimeout(() => {
+          const first = document.getElementById("f_fullName");
+          if (first) first.focus();
+        }, 50);
+      }
+
+      function closeCvFormModal() {
+        cvFormModal.classList.remove("open");
+      }
+
+      function applyCvFormModal(e) {
+        e.preventDefault();
+
+        fieldKeys.forEach((key) => {
+          const sourceEl = document.querySelector(`[data-field="${key}"]`);
+          const inputEl = document.getElementById(`f_${key}`);
+          if (sourceEl && inputEl) {
+            sourceEl.innerText = inputEl.value;
+          }
+        });
+
+        ["edu", "exp", "skill"].forEach((type) => {
+          const container = modalContainers[type];
+          const values = Array.from(container.querySelectorAll("input"))
+            .map((inp) => inp.value.trim())
+            .filter((val) => val.length > 0);
+          renderCvList(type, values);
+        });
+
+        saveData(false);
+        closeCvFormModal();
+        alert("CV Form အချက်အလက်များကို သိမ်းဆည်းပြီးပါပြီ။");
+      }
+
+      function applyPhoto(dataUrl) {
+        if (dataUrl) {
+          photoPreview.src = dataUrl;
+          photoFrame.classList.add("has-photo");
+        } else {
+          photoPreview.removeAttribute("src");
+          photoFrame.classList.remove("has-photo");
+        }
+      }
+
+      function collectData() {
+        const fields = {};
+        document.querySelectorAll("[data-field]").forEach((el) => {
+          fields[el.getAttribute("data-field")] = el.innerText;
+        });
+
+        const lists = {
+          edu: getCvListItems("edu"),
+          exp: getCvListItems("exp"),
+          skill: getCvListItems("skill")
+        };
+
+        const photoData = photoFrame.classList.contains("has-photo") ? photoPreview.src : "";
+
+        return { fields, lists, photoData };
+      }
+
+      function saveData(showAlert) {
+        try {
+          const payload = collectData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          if (showAlert) {
+            alert("အချက်အလက်များကို သိမ်းဆည်းပြီးပါပြီ။");
+          }
+        } catch (err) {
+          if (showAlert) {
+            alert("သိမ်းဆည်းရာတွင် အခက်အခဲရှိပါသည်။ (ပုံအရွယ်အစား ကြီးနေပါက ပုံသေးကို ရွေးပါ)");
+          }
+        }
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+
+          if (data.fields) {
+            Object.keys(data.fields).forEach((key) => {
+              const el = document.querySelector(`[data-field="${key}"]`);
+              if (el) el.innerText = data.fields[key];
+            });
+          }
+
+          if (data.lists) {
+            if (Array.isArray(data.lists.edu)) renderCvList("edu", data.lists.edu);
+            if (Array.isArray(data.lists.exp)) renderCvList("exp", data.lists.exp);
+            if (Array.isArray(data.lists.skill)) renderCvList("skill", data.lists.skill);
+          }
+
+          if (data.photoData) {
+            applyPhoto(data.photoData);
+          }
+        } catch (err) {
+          // Ignore malformed storage data
+        }
+      }
+
+      // Add item buttons in CV Form Modal
+      document.querySelectorAll(".add-item-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetType = btn.getAttribute("data-target");
+          addModalRow(targetType, "");
+        });
+      });
+
+      toggleEditBtn.addEventListener("click", () => {
+        if (isUnlocked) {
+          saveData(false);
+          setEditMode(false);
+        } else {
+          openPasscodeModal(null);
+        }
+      });
+
+      openCvFormBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          openCvFormModal();
+        });
+      });
+
+      changePasscodeBtn.addEventListener("click", () => {
+        openChangePasscodeModal();
+      });
+
+      confirmPasscodeBtn.addEventListener("click", verifyPasscode);
+      cancelPasscodeBtn.addEventListener("click", closePasscodeModal);
+
+      passcodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          verifyPasscode();
+        } else if (e.key === "Escape") {
+          closePasscodeModal();
+        }
+      });
+
+      cancelChangePasscodeBtn.addEventListener("click", closeChangePasscodeModal);
+      saveNewPasscodeBtn.addEventListener("click", handleChangePasscode);
+
+      cancelCvFormBtn.addEventListener("click", closeCvFormModal);
+      cvModalForm.addEventListener("submit", applyCvFormModal);
+
+      function triggerPhotoPick() {
+        requireUnlock(() => {
+          photoInput.click();
+        });
+      }
+
+      photoFrame.addEventListener("click", triggerPhotoPick);
+      photoBtn.addEventListener("click", triggerPhotoPick);
+
+      photoInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          applyPhoto(evt.target.result);
+          saveData(false);
+        };
+        reader.readAsDataURL(file);
+        photoInput.value = "";
+      });
+
+      document.addEventListener("mousedown", (e) => {
+        const targetEditable = e.target.closest('[data-editable="true"]');
+        if (targetEditable && !isUnlocked) {
+          e.preventDefault();
+          openPasscodeModal(() => {
+            targetEditable.focus();
+          });
+        }
+      });
+
+      cvRoot.addEventListener("input", () => {
+        if (isUnlocked) {
+          saveData(false);
+        }
+      });
+
+      saveBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          saveData(true);
+        });
+      });
+
+      printBtn.addEventListener("click", () => {
+        window.print();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        requireUnlock(() => {
+          const ok = confirm("ပြင်ဆင်ထားသော CV အချက်အလက်များကို ဖျက်၍ မူလပုံစံသို့ ပြန်ထားမလား?");
+          if (!ok) return;
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {
+            // Ignore storage error
+          }
+          window.location.reload();
+        });
+      });
+
+      setEditMode(false);
+      loadData();
+    })();
+  </script>
+</body>
+</html>

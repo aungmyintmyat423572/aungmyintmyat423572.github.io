@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>အလင်းရောင် အထက်တန်းကျောင်း | ကျောင်းအပ်နှံရန်</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1736;
+  --indigo:#18336b;
+  --teal:#0d9488;
+  --gold:#f59e0b;
+  --emerald:#10b981;
+  --rose:#ef4444;
+  --bg:#f4f7fc;
+  --surface:#ffffff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --shadow:0 14px 36px rgba(11,23,54,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans Myanmar','Padauk',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Padauk','Noto Sans Myanmar',sans-serif}
+a{text-decoration:none}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(90deg,rgba(11,23,54,.97),rgba(24,51,107,.96));
+  backdrop-filter:blur(10px);
+  color:#fff;padding:12px 4%;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--gold),#fbbf24);
+  color:var(--navy);display:grid;place-items:center;
+  font-weight:800;font-size:1.15rem;box-shadow:0 4px 12px rgba(245,158,11,.35);
+}
+.brand strong{display:block;font-size:.96rem;line-height:1.3}
+.brand span{display:none;font-size:.7rem;color:#cbd5e1}
+.nav{display:none;gap:18px}
+.nav a{color:#e2e8f0;font-weight:600;font-size:.88rem;transition:.2s}
+.nav a:hover{color:#fbbf24}
+.header-btn{
+  display:none;
+  background:linear-gradient(135deg,var(--gold),#fbbf24);
+  color:var(--navy);padding:9px 18px;border-radius:50px;
+  font-weight:700;font-size:.86rem;box-shadow:0 6px 16px rgba(245,158,11,.3);
+}
+.menu-btn{background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;padding:6px}
+.mobile-menu{
+  display:none;background:var(--navy);padding:8px 5% 16px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.mobile-menu.open{display:block}
+.mobile-menu a{
+  display:block;color:#f1f5f9;font-weight:600;padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);font-size:.96rem;
+}
+.mobile-menu a:last-child{border-bottom:none}
+
+/* Hero Section */
+.hero{
+  background:
+    radial-gradient(circle at 80% 20%, rgba(13,148,136,.35), transparent 45%),
+    linear-gradient(125deg,rgba(11,23,54,.94),rgba(24,51,107,.88)),
+    url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80") center/cover;
+  color:#fff;text-align:center;padding:70px 5%;
+}
+.hero small{
+  display:inline-block;
+  background:rgba(245,158,11,.18);
+  border:1px solid rgba(251,191,36,.45);
+  color:#fde68a;
+  padding:6px 16px;border-radius:50px;font-size:.72rem;letter-spacing:1.2px;margin-bottom:16px;
+  font-weight:700;
+}
+.hero h2{font-size:clamp(1.6rem,6vw,3rem);margin-bottom:14px;line-height:1.28}
+.hero p{max-width:650px;margin:0 auto 26px;color:#dbeafe;font-size:1.02rem}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-actions a{width:100%;max-width:290px;text-align:center}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),#fbbf24);
+  color:var(--navy);padding:14px 26px;border-radius:50px;
+  font-weight:700;min-height:48px;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 24px rgba(245,158,11,.35);transition:.25s;
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-outline{
+  border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);
+  color:#fff;padding:13px 26px;border-radius:50px;
+  font-weight:600;min-height:48px;display:inline-flex;align-items:center;justify-content:center;
+  transition:.25s;
+}
+.btn-outline:hover{background:rgba(255,255,255,.15);border-color:#fff}
+
+/* Multi-Ad Banner Showcase */
+.ads-strip{padding:28px 4% 0;max-width:960px;margin:0 auto}
+.ad-banner{
+  background:linear-gradient(120deg,var(--navy),var(--indigo) 60%,var(--teal));
+  color:#fff;border-radius:22px;padding:22px;
+  box-shadow:0 16px 36px rgba(11,23,54,.16);
+  border:1px solid rgba(255,255,255,.14);
+  display:grid;grid-template-columns:1fr;gap:16px;align-items:center;
+}
+.ad-img{
+  width:100%;max-height:200px;object-fit:cover;border-radius:14px;
+  border:1px solid rgba(255,255,255,.2);
+}
+.ad-badge{
+  display:inline-block;background:linear-gradient(135deg,var(--gold),#fbbf24);
+  color:var(--navy);font-weight:800;font-size:.74rem;padding:3px 12px;
+  border-radius:50px;margin-bottom:8px;
+}
+.ad-content h3{font-size:1.22rem;color:#fff;margin-bottom:6px;line-height:1.35}
+.ad-content p{color:#e2e8f0;font-size:.92rem;margin-bottom:12px}
+.ad-cta{
+  display:inline-block;background:#fff;color:var(--navy);font-weight:700;
+  font-size:.86rem;padding:8px 18px;border-radius:50px;transition:.2s;
+}
+.ad-cta:hover{background:#fde68a}
+.ad-controls{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:12px;gap:10px;flex-wrap:wrap;
+}
+.ad-nav-btns{display:flex;gap:8px;align-items:center}
+.ad-arrow{
+  background:#fff;color:var(--navy);border:1px solid var(--border);
+  width:36px;height:36px;border-radius:50%;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 10px rgba(11,23,54,.08);
+}
+.ad-dots{display:flex;gap:6px;align-items:center}
+.ad-dot{
+  width:10px;height:10px;border-radius:50%;background:#cbd5e1;border:none;cursor:pointer;
+}
+.ad-dot.active{width:24px;border-radius:50px;background:var(--teal)}
+
+/* Sections */
+.section{padding:52px 4%}
+.section-title{text-align:center;max-width:720px;margin:0 auto 32px}
+.eyebrow{
+  display:inline-block;background:#e0f2fe;color:#0369a1;
+  padding:3px 12px;border-radius:50px;font-weight:700;font-size:.72rem;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.section-title h2{color:var(--navy);font-size:clamp(1.4rem,5vw,2.3rem);margin:10px 0 8px}
+.section-title p{color:var(--muted);font-size:.96rem}
+
+/* Cards & Stats */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{
+  background:var(--surface);border-radius:20px;padding:24px;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  transition:.25s;position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--teal),var(--indigo));
+}
+.card:hover{transform:translateY(-4px)}
+.icon{
+  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+  font-size:1.4rem;background:linear-gradient(135deg,#ecfdf5,#e0f2fe);margin-bottom:12px;
+}
+.card h3{color:var(--navy);margin-bottom:6px;font-size:1.1rem}
+.card p{color:var(--muted);font-size:.94rem}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+.stat{
+  background:linear-gradient(135deg,var(--navy),var(--indigo));
+  color:#fff;border-radius:18px;padding:20px 10px;text-align:center;
+  box-shadow:0 10px 24px rgba(11,23,54,.15);
+}
+.stat strong{display:block;font-size:1.5rem;color:#fbbf24}
+.stat span{font-size:.82rem;color:#cbd5e1}
+
+/* Academics & Homeroom Teachers */
+.academics-band{
+  background:radial-gradient(circle at 15% 80%, rgba(13,148,136,.25), transparent 50%),
+             linear-gradient(135deg,var(--navy),#132854);
+  color:#e2e8f0;
+}
+.academics-card{
+  background:rgba(255,255,255,.06);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:24px;
+}
+
+.teacher-showcase{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(135deg,#f0fdfa,#eff6ff);
+  border:1.5px solid #99f6e4;border-radius:16px;
+  padding:14px 16px;margin-bottom:16px;
+}
+.teacher-avatar{
+  width:68px;height:68px;border-radius:50%;object-fit:cover;
+  border:3px solid var(--teal);background:linear-gradient(135deg,var(--navy),var(--indigo));
+  color:#fbbf24;display:grid;place-items:center;font-weight:800;font-size:1.35rem;
+  flex-shrink:0;
+}
+.teacher-meta small{
+  display:inline-block;background:#ccfbf1;color:#0f766e;
+  font-weight:700;font-size:.74rem;padding:2px 10px;border-radius:50px;margin-bottom:4px;
+}
+.teacher-meta h4{color:var(--navy);font-size:1.05rem;line-height:1.3}
+.teacher-meta p{color:var(--muted);font-size:.86rem;margin-top:2px}
+
+.all-teachers-grid{
+  display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px;
+}
+.all-teacher-item{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;
+}
+.all-teacher-item img{
+  width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);
+  flex-shrink:0;
+}
+.all-teacher-fallback{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#fbbf24);color:var(--navy);
+  display:grid;place-items:center;font-weight:800;font-size:1.1rem;flex-shrink:0;
+}
+.all-teacher-item strong{display:block;color:#fff;font-size:.96rem}
+.all-teacher-item span{display:block;color:#fde68a;font-size:.78rem;font-weight:600}
+.all-teacher-item small{display:block;color:#cbd5e1;font-size:.8rem}
+
+/* Booking & Split Male/Female Seats */
+.booking-section{background:linear-gradient(180deg,#f0fdfa 0%,#f4f7fc 100%)}
+.class-tabs,.admin-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tab,.admin-tab{
+  border:1px solid var(--border);background:#fff;color:var(--navy);font-family:inherit;font-weight:700;
+  padding:11px 20px;border-radius:50px;cursor:pointer;box-shadow:0 4px 12px rgba(11,23,54,.06);
+  font-size:.92rem;min-height:44px;transition:.2s;
+}
+.tab:hover,.admin-tab:hover{border-color:var(--teal);color:var(--teal)}
+.tab.active,.admin-tab.active{
+  background:linear-gradient(135deg,var(--navy),var(--indigo));
+  color:#fbbf24;border-color:transparent;
+}
+
+.box-panel{
+  max-width:960px;margin:0 auto 22px;background:var(--surface);border-radius:22px;
+  padding:22px;box-shadow:var(--shadow);border:1px solid var(--border);
+}
+.box-panel h3{color:var(--navy);margin-bottom:14px;font-size:1.15rem}
+
+.board{
+  background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;text-align:center;
+  padding:12px;border-radius:14px;font-weight:700;margin-bottom:16px;font-size:.92rem;
+}
+
+.seat-halves{
+  display:grid;grid-template-columns:1fr;gap:16px;
+}
+.seat-zone{
+  border-radius:16px;padding:14px;border:1.5px solid #cbd5e1;background:#f8fafc;
+}
+.seat-zone.male-zone{border-color:#93c5fd;background:#f0f9ff}
+.seat-zone.female-zone{border-color:#f9a8d4;background:#fdf2f8}
+.zone-header{
+  display:flex;justify-content:space-between;align-items:center;
+  font-weight:800;font-size:.92rem;margin-bottom:10px;padding:6px 10px;border-radius:10px;
+}
+.male-zone .zone-header{background:#dbeafe;color:#1e3a8a}
+.female-zone .zone-header{background:#fce7f3;color:#831843}
+
+.desk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.desk{
+  width:100%;min-height:56px;border:none;border-radius:11px;font-family:inherit;
+  cursor:pointer;transition:.2s;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:4px 3px;line-height:1.2;
+}
+.desk-num{font-weight:800;font-size:.86rem}
+.desk-state{font-size:.7rem;font-weight:700;margin-top:2px}
+
+.desk.available{background:#ecfdf5;color:#065f46;border:2px solid #6ee7b7}
+.desk.available:hover{background:var(--emerald);color:#fff;transform:translateY(-2px)}
+.desk.booked{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;cursor:not-allowed;opacity:.9}
+.desk.selected{
+  background:linear-gradient(135deg,var(--gold),#fbbf24);
+  color:var(--navy);border:2px solid #d97706;
+}
+
+.teacher-desk{
+  margin:16px auto 0;width:min(240px,85%);background:#f1f5f9;border:2px dashed #94a3b8;
+  border-radius:12px;text-align:center;padding:8px;font-weight:700;color:var(--navy);font-size:.86rem;
+}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:.82rem;color:var(--muted)}
+.legend div{display:flex;align-items:center;gap:6px;font-weight:600}
+.dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+.dot-green{background:var(--emerald)}.dot-red{background:var(--rose)}.dot-gold{background:var(--gold)}
+
+.form-grid{display:grid;grid-template-columns:1fr;gap:13px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1 / -1}
+.form-group label{font-size:.86rem;font-weight:700;color:var(--navy)}
+.req{color:var(--rose)}
+.input-field{
+  width:100%;padding:11px 14px;border:1.5px solid #cbd5e1;border-radius:11px;
+  font-family:inherit;font-size:15px;background:#f8fafc;color:var(--text);transition:.2s;
+}
+.input-field:focus{outline:none;background:#fff;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.15)}
+
+.teacher-edit-card{
+  background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:16px;padding:15px;margin-bottom:14px;
+}
+.teacher-edit-card h5{color:var(--indigo);font-size:1rem;margin-bottom:10px}
+
+.doc-upload-card{
+  background:linear-gradient(135deg,#f8fafc,#f0fdfa);
+  border:1.5px dashed #5eead4;border-radius:14px;padding:13px;
+}
+.doc-upload-card label{display:block;font-weight:700;color:var(--navy);font-size:.88rem;margin-bottom:6px}
+.doc-upload-card small{display:block;color:var(--muted);font-size:.78rem;margin-top:5px}
+
+.payment-methods{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 16px}
+.method{
+  background:linear-gradient(135deg,#f8fafc,#eff6ff);
+  border:1px solid #bfdbfe;border-radius:13px;padding:13px;text-align:center;
+}
+.method strong{color:var(--indigo);display:block;font-size:.94rem}
+.method p{font-size:.86rem;color:var(--text);font-weight:600}
+
+.summary-pill{
+  background:linear-gradient(135deg,#eff6ff,#ecfdf5);
+  border:1px solid #a7f3d0;border-radius:14px;padding:13px 16px;
+  margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+  font-size:.92rem;font-weight:700;color:var(--navy);
+}
+
+.action-btn{
+  display:block;width:100%;
+  background:linear-gradient(135deg,var(--teal),#059669);
+  color:#fff;border:none;padding:15px;border-radius:13px;font-family:inherit;
+  font-size:1rem;font-weight:700;cursor:pointer;text-align:center;margin-top:14px;min-height:50px;
+  box-shadow:0 8px 20px rgba(13,148,136,.25);transition:.2s;
+}
+.action-btn:hover{transform:translateY(-1px)}
+.action-btn.navy{background:linear-gradient(135deg,var(--navy),var(--indigo))}
+.action-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.status-msg{margin-top:10px;font-size:.88rem;text-align:center;font-weight:600;color:var(--teal)}
+
+.confirm-card{
+  display:none;margin-top:16px;background:#ecfdf5;border:2px solid var(--emerald);
+  border-radius:16px;padding:16px;color:#065f46;
+}
+.confirm-card.show{display:block}
+.confirm-id{
+  display:inline-block;background:#fff;border:1px solid #6ee7b7;
+  padding:4px 12px;border-radius:8px;font-weight:800;font-size:1rem;color:var(--navy);margin:6px 0;
+}
+
+.status-box{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.status-box div{background:#f8fafc;border:1px solid var(--border);border-radius:13px;padding:12px}
+.status-box strong{display:block;font-size:.78rem;color:var(--muted)}
+.status-box span{font-weight:700;color:var(--navy);font-size:.94rem}
+.pending{color:#d97706!important}.approved{color:var(--emerald)!important}.rejected{color:var(--rose)!important}
+
+.receipt-box{
+  margin-top:20px;border:2px dashed var(--emerald);background:#ecfdf5;
+  border-radius:18px;padding:20px;display:none;
+}
+.receipt-box.show{display:block}
+.receipt-header{text-align:center;border-bottom:1px solid #a7f3d0;padding-bottom:10px;margin-bottom:12px}
+.receipt-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #a7f3d0;font-size:.92rem}
+
+.admin-section{background:linear-gradient(180deg,#eef2ff 0%,#f8fafc 100%)}
+.role-badge{
+  display:inline-block;padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),#fbbf24);color:var(--navy);margin-bottom:12px;
+}
+
+.grade-group-box{
+  background:#ffffff;border:1.5px solid #cbd5e1;border-radius:18px;
+  padding:16px;margin-bottom:16px;
+}
+.grade-group-title{
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(135deg,var(--navy),var(--indigo));
+  color:#fff;padding:10px 16px;border-radius:12px;margin-bottom:12px;
+  font-weight:700;font-size:.96rem;
+}
+.grade-count-pill{
+  background:var(--gold);color:var(--navy);padding:2px 10px;
+  border-radius:50px;font-size:.78rem;font-weight:800;
+}
+
+.seat-map-table{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+}
+.seat-slot-card{
+  border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;font-size:.84rem;
+}
+.seat-slot-card.occupied{background:#fef2f2;border-color:#fca5a5}
+.seat-slot-card.vacant{background:#ecfdf5;border-color:#a7f3d0}
+
+.adm-record{
+  background:#f8fafc;border:1px solid #cbd5e1;border-radius:16px;padding:15px;margin-bottom:12px;
+}
+.adm-record-head{
+  display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;
+}
+.adm-id-pill{
+  background:#e0e7ff;color:#1e3a8a;padding:2px 10px;border-radius:8px;
+  font-weight:800;font-size:.82rem;
+}
+.adm-contact-pill{
+  background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;
+  padding:2px 10px;border-radius:8px;font-weight:700;font-size:.82rem;
+}
+.adm-email-pill{
+  background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;
+  padding:2px 10px;border-radius:8px;font-weight:700;font-size:.82rem;
+}
+.doc-links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.doc-chip{
+  background:#e0f2fe;color:#0369a1;padding:5px 11px;border-radius:8px;
+  font-size:.78rem;font-weight:700;border:1px solid #bae6fd;
+}
+.adm-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sm-btn{
+  border:none;padding:8px 14px;border-radius:9px;font-family:inherit;font-size:.82rem;
+  font-weight:700;cursor:pointer;color:#fff;
+}
+.sm-approve{background:var(--emerald)}
+.sm-reject{background:#f59e0b}
+.sm-edit{background:var(--indigo)}
+.sm-delete{background:var(--rose)}
+.edit-drawer{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #cbd5e1}
+.edit-drawer.open{display:block}
+
+.ad-add-box{
+  background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:16px;padding:16px;margin-bottom:20px;
+}
+
+.contact-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.contact-card{
+  background:#fff;border-radius:18px;padding:22px;text-align:center;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+}
+.contact-card span{font-size:1.6rem;display:block;margin-bottom:6px}
+.contact-card h3{font-size:1rem;margin-bottom:4px;color:var(--navy)}
+.contact-card p{font-size:.9rem;color:var(--muted)}
+
+footer{
+  background:linear-gradient(135deg,#060d21,var(--navy));
+  color:#cbd5e1;text-align:center;padding:28px 5%;font-size:.85rem;
+}
+footer strong{color:#fbbf24;display:block;margin-bottom:4px;font-size:1rem}
+
+@media(min-width:640px){
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .contact-grid{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .all-teachers-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+  .payment-methods{grid-template-columns:repeat(2,1fr)}
+  .status-box{grid-template-columns:repeat(3,1fr)}
+  .seat-halves{grid-template-columns:1fr 1fr}
+  .seat-map-table{grid-template-columns:repeat(5,1fr)}
+  .ad-banner.has-img{grid-template-columns:1.35fr 1fr}
+}
+@media(min-width:960px){
+  .brand span{display:block}
+  .nav{display:flex}
+  .header-btn{display:inline-flex;align-items:center}
+  .menu-btn{display:none}
+  .mobile-menu{display:none !important}
+  .section{padding:72px 6%}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .all-teachers-grid{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:repeat(4,1fr)}
+  .box-panel{padding:30px}
+}
+@media print{
+  header,.hero,.ads-strip,#about,#academics,#booking,#payment-status > .section-title,.check-btn,#admin,#contact,footer,.no-print{display:none !important}
+  .receipt-box{display:block !important;border:1px solid #000 !important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">အ</div>
+    <div>
+      <strong id="hdrSchoolName">အလင်းရောင် အထက်တန်းကျောင်း</strong>
+      <span id="hdrTagline">Learning • Character • Future</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#about">ကျောင်းအကြောင်း</a>
+    <a href="#academics">ပညာရေးနှင့် ဆရာမများ</a>
+    <a href="#booking">ကျောင်းအပ်နှံရန်</a>
+    <a href="#payment-status">အခြေအနေစစ်ရန်</a>
+    <a href="#admin">Owner / Admin</a>
+    <a href="#contact">ဆက်သွယ်ရန်</a>
+  </nav>
+  <a href="#booking" class="header-btn">ကျောင်းအပ်နှံရန်</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">ကျောင်းအကြောင်း</a>
+  <a href="#academics">ပညာရေးနှင့် ဆရာမများ</a>
+  <a href="#booking">ကျောင်းအပ်နှံရန်</a>
+  <a href="#payment-status">အခြေအနေစစ်ရန်</a>
+  <a href="#admin">Owner / Admin</a>
+  <a href="#contact">ဆက်သွယ်ရန်</a>
+</div>
+
+<section class="hero">
+  <div>
+    <small>WELCOME TO ALAIN YAUNG HIGH SCHOOL</small>
+    <h2 id="heroTitleText">ကျောင်းအပ်နှံရန် ခုံနေရာနှင့် အထောက်အထားများ တင်နိုင်ပါသည်</h2>
+    <p id="heroSubText">တန်း ၁ မှ ၅ အထိ ခုံ ၃၀ (ကျား ၁၅ ခုံ / မ ၁၅ ခုံ) ခွဲခြားလက်ခံပါသည်။</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">ခုံရွေးပြီး ကျောင်းအပ်ရန်</a>
+      <a href="#payment-status" class="btn-outline">လျှောက်လွှာအခြေအနေ စစ်ရန်</a>
+    </div>
+  </div>
+</section>
+
+<!-- MULTI-AD BANNER SHOWCASE -->
+<div class="ads-strip" id="adsSection">
+  <div class="ad-banner" id="adBannerCard">
+    <div class="ad-content">
+      <span class="ad-badge" id="adBadge">ကြော်ညာ</span>
+      <h3 id="adTitle">ကျောင်းအပ်နှံမှု ဖိတ်ခေါ်ချက်</h3>
+      <p id="adDesc">ပညာသင်နှစ်သစ်အတွက် ကျောင်းအပ်လက်ခံနေပါသည်။</p>
+      <a href="#booking" class="ad-cta" id="adCtaBtn">ကြည့်ရန်</a>
+    </div>
+    <img id="adImage" class="ad-img" src="" alt="Ad Banner" style="display:none">
+  </div>
+  <div class="ad-controls" id="adControls" style="display:none">
+    <span id="adCounter" style="font-size:.82rem;color:var(--muted);font-weight:700">ကြော်ညာ 1 / 1</span>
+    <div class="ad-dots" id="adDots"></div>
+    <div class="ad-nav-btns">
+      <button type="button" class="ad-arrow" onclick="prevAd()">◀</button>
+      <button type="button" class="ad-arrow" onclick="nextAd()">▶</button>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="section-title">
+    <div class="eyebrow">About Our School</div>
+    <h2>ကျောင်းသားတိုင်း၏ အနာဂတ်ကို ဂရုစိုက်ပါသည်</h2>
+    <p>အသိပညာ၊ စာရိတ္တနှင့် လူမှုရေးစွမ်းရည်များကို အခြေခံ၍ ကျောင်းသားများကို ပြုစုပျိုးထောင်ပါသည်။</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="icon">🎯</div><h3>ရည်မှန်းချက်</h3><p>ကျောင်းသားတိုင်းကို အသိပညာ၊ စာရိတ္တ၊ တာဝန်သိစိတ်နှင့် ခေါင်းဆောင်မှုစွမ်းရည် ပြည့်ဝစွာ ပျိုးထောင်ရန်။</p></div>
+    <div class="card"><div class="icon">📚</div><h3>သင်ကြားရေးဝါဒ</h3><p>ကျောင်းသားအခြေခံသင်ကြားရေး၊ လက်တွေ့သင်ယူမှုနှင့် ဖန်တီးနိုင်စွမ်းကို အာရုံစိုက်ပါသည်။</p></div>
+    <div class="card"><div class="icon">🏫</div><h3>ကျွန်ုပ်တို့၏အားသာချက်</h3><p>အတန်းအရေအတွက်နည်း၊ အတွေ့အကြုံရှိဆရာများ၊ စာကြည့်တိုက်နှင့် စမ်းသပ်ခန်းများ ပါဝင်ပါသည်။</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>1,200+</strong><span>ကျောင်းသား</span></div>
+    <div class="stat"><strong>80+</strong><span>ဆရာ/ဆရာမ</span></div>
+    <div class="stat"><strong>25</strong><span>နှစ် အတွေ့အကြုံ</span></div>
+    <div class="stat"><strong>98%</strong><span>ဝင်ခွင့်အောင်မြင်မှု</span></div>
+  </div>
+</section>
+
+<section class="section academics-band" id="academics">
+  <div class="section-title">
+    <div class="eyebrow" style="background:rgba(251,191,36,.2);color:#fde68a">Academics & Teachers</div>
+    <h2 style="color:#fff">အဆင့်လိုက် ပညာရေးနှင့် အတန်းပိုင်ဆရာမများ</h2>
+    <p style="color:#cbd5e1">တန်း ၁ မှ တန်း ၅ အထိ တာဝန်ယူသင်ကြားပေးနေသော အတန်းပိုင်ဆရာမများ ဖြစ်ပါသည်။</p>
+  </div>
+  <div class="grid">
+    <div class="academics-card">
+      <div class="icon" style="background:rgba(251,191,36,.18)">🧒</div>
+      <h3 style="color:#fff;margin-bottom:6px">မူလတန်း</h3>
+      <p style="color:#cbd5e1;font-size:.94rem">အခြေခံဘာသာရပ်များ၊ စာဖတ်နှင့် စာရေးစွမ်းရည်ကို သင်ကြားပါသည်။</p>
+    </div>
+    <div class="academics-card">
+      <div class="icon" style="background:rgba(251,191,36,.18)">🧪</div>
+      <h3 style="color:#fff;margin-bottom:6px">အလယ်တန်း</h3>
+      <p style="color:#cbd5e1;font-size:.94rem">မြန်မာ၊ အင်္ဂလိပ်၊ သင်္ချာ၊ သိပ္ပံနှင့် လေ့ကျင့်ခန်းများကို သင်ကြားပါသည်။</p>
+    </div>
+    <div class="academics-card">
+      <div class="icon" style="background:rgba(251,191,36,.18)">🎓</div>
+      <h3 style="color:#fff;margin-bottom:6px">အထက်တန်း</h3>
+      <p style="color:#cbd5e1;font-size:.94rem">အနာဂတ်ပညာရေးအတွက် အခြေခံခိုင်မာစေရန် ပြုစုပျိုးထောင်ပေးပါသည်။</p>
+    </div>
+  </div>
+  <div class="all-teachers-grid" id="allTeachersGrid"></div>
+</section>
+
+<!-- ADMISSION BOOKING & SPLIT MALE/FEMALE SEATS -->
+<section class="section booking-section" id="booking">
+  <div class="section-title">
+    <div class="eyebrow">School Admission</div>
+    <h2>ကျောင်းအပ်နှံရန် ခုံနေရာနှင့် အထောက်အထားများ ဖြည့်သွင်းပါ</h2>
+    <p>ကျားတစ်ခြမ်း (ခုံ ၁–၁၅) နှင့် မတစ်ခြမ်း (ခုံ ၁၆–၃၀) ခွဲခြားထားပြီး ခုံပေါ်တွင် <strong>ရှိသည် / မရှိပါ</strong> ကြည့်၍ ရွေးချယ်နိုင်ပါသည်။</p>
+  </div>
+
+  <div class="class-tabs" id="classTabs"></div>
+
+  <div class="box-panel">
+    <div class="teacher-showcase" id="currentGradeTeacherCard">
+      <div class="teacher-avatar" id="curTeacherAvatar">ဆ</div>
+      <div class="teacher-meta">
+        <small id="curTeacherGradeTag">တန်း (၁) အတန်းပိုင်ဆရာမ</small>
+        <h4 id="curTeacherName">ဆရာမ ဒေါ်ခင်မာဝင်း</h4>
+        <p id="curTeacherNote">တန်း (၁) အတန်းပိုင်ဆရာမ • မူလတန်းအခြေခံ</p>
+      </div>
+    </div>
+
+    <div class="board">🧑‍🏫 ဆရာ/ဆရာမ ရှေ့တွင် သင်ကြားသည်</div>
+
+    <div class="seat-halves">
+      <div class="seat-zone male-zone">
+        <div class="zone-header">
+          <span>👦 ကျား ဘက်ခြမ်း</span>
+          <span>ခုံ ၁ – ၁၅</span>
+        </div>
+        <div class="desk-grid" id="maleDeskGrid"></div>
+      </div>
+
+      <div class="seat-zone female-zone">
+        <div class="zone-header">
+          <span>👧 မ ဘက်ခြမ်း</span>
+          <span>ခုံ ၁၆ – ၃၀</span>
+        </div>
+        <div class="desk-grid" id="femaleDeskGrid"></div>
+      </div>
+    </div>
+
+    <div class="teacher-desk">ဆရာ/ဆရာမ စားပွဲ</div>
+    <div class="legend">
+      <div><span class="dot dot-green"></span>ရှိသည် (ရွေးနိုင်)</div>
+      <div><span class="dot dot-red"></span>မရှိပါ (ပြည့်ပြီး)</div>
+      <div><span class="dot dot-gold"></span>ရွေးထားသောနေရာ</div>
+    </div>
+    <p class="status-msg" id="seatSyncMsg"></p>
+  </div>
+
+  <div class="box-panel">
+    <h3>📝 ကျောင်းသားကိုယ်ရေးအချက်အလက်နှင့် လိုအပ်သော စာရွက်စာတမ်းများ</h3>
+
+    <div class="summary-pill">
+      <span>အတန်း: <strong id="selectedClass">တန်း ၁</strong></span>
+      <span>ခုံနေရာ: <strong id="selectedSeat">မရွေးရသေးပါ</strong></span>
+      <span>ကျောင်းကြေး: <strong id="selectedFee">—</strong></span>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>ကျောင်းသားအမည် (အပြည့်အစုံ) <span class="req">*</span></label>
+        <input type="text" id="stuName" class="input-field" placeholder="ဥပမာ - မောင်အောင်မင်းခန့်">
+      </div>
+      <div class="form-group">
+        <label>ကျား / မ <span class="req">*</span></label>
+        <select id="stuGender" class="input-field">
+          <option value="ကျား">ကျား</option>
+          <option value="မ">မ</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>မွေးသက္ကရာဇ် <span class="req">*</span></label>
+        <input type="date" id="stuDob" class="input-field">
+      </div>
+      <div class="form-group">
+        <label>မွေးစာရင်းအမှတ် (သို့) မှတ်ပုံတင်အမှတ်</label>
+        <input type="text" id="stuNrc" class="input-field" placeholder="ဥပမာ - ၁၂/မရက(နိုင်)၁၂၃၄၅၆">
+      </div>
+      <div class="form-group">
+        <label>အဘအမည် <span class="req">*</span></label>
+        <input type="text" id="fatherName" class="input-field" placeholder="ဥပမာ - ဦးကျော်စွာ">
+      </div>
+      <div class="form-group">
+        <label>အမိအမည် <span class="req">*</span></label>
+        <input type="text" id="motherName" class="input-field" placeholder="ဥပမာ - ဒေါ်မြမြ">
+      </div>
+      <div class="form-group">
+        <label>မိဘ/အုပ်ထိန်းသူ ဖုန်းနံပါတ် <span class="req">*</span></label>
+        <input type="tel" id="parentPhone" class="input-field" placeholder="ဥပမာ - 09123456789">
+      </div>
+      <div class="form-group">
+        <label>အကြောင်းပြန်စာ ပို့ရန် Email <span class="req">*</span></label>
+        <input type="email" id="stuEmail" class="input-field" placeholder="ဥပမာ - parent@gmail.com">
+      </div>
+      <div class="form-group">
+        <label>ယခင်တက်ရောက်ခဲ့သော ကျောင်းအမည်</label>
+        <input type="text" id="prevSchool" class="input-field" placeholder="မူလတန်းစတက်ပါက မူကြို/မရှိ ရေးပါ">
+      </div>
+      <div class="form-group full">
+        <label>နေရပ်လိပ်စာ (အပြည့်အစုံ) <span class="req">*</span></label>
+        <input type="text" id="stuAddress" class="input-field" placeholder="အိမ်အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ်">
+      </div>
+    </div>
+
+    <h4 style="color:var(--navy);margin:20px 0 10px">📎 လိုအပ်သော အထောက်အထား ဓာတ်ပုံ / PDF များ တင်ရန်</h4>
+    <div class="form-grid">
+      <div class="doc-upload-card">
+        <label>၁။ ကျောင်းသား ပတ်စ်ပို့ဓာတ်ပုံ <span class="req">*</span></label>
+        <input type="file" id="filePhoto" accept="image/*">
+        <small>ရှင်းလင်းသော ဓာတ်ပုံ (1MB–3MB ဝန်းကျင် သင့်တော်ပါသည်)</small>
+      </div>
+      <div class="doc-upload-card">
+        <label>၂။ မွေးစာရင်း မိတ္တူ <span class="req">*</span></label>
+        <input type="file" id="fileBirthCert" accept="image/*,application/pdf">
+        <small>ဓာတ်ပုံ သို့မဟုတ် PDF ဖိုင်</small>
+      </div>
+      <div class="doc-upload-card">
+        <label>၃။ အိမ်ထောင်စုစာရင်း (သန်းခေါင်စာရင်း) <span class="req">*</span></label>
+        <input type="file" id="fileHousehold" accept="image/*,application/pdf">
+        <small>ကျောင်းသားအမည်ပါသော စာမျက်နှာ</small>
+      </div>
+      <div class="doc-upload-card">
+        <label>၄။ နောက်ဆုံးကျောင်းအောင်လက်မှတ် / TC</label>
+        <input type="file" id="fileReportCard" accept="image/*,application/pdf">
+        <small>ကျောင်းပြောင်းလက်မှတ် သို့မဟုတ် အစီရင်ခံစာ</small>
+      </div>
+    </div>
+
+    <h4 style="color:var(--navy);margin:20px 0 8px">💳 ကျောင်းကြေး ပေးချေမှု အချက်အလက်</h4>
+    <div class="payment-methods">
+      <div class="method"><strong>KPay</strong><p id="dispKpay">09-123-456-789 (U Aung)</p></div>
+      <div class="method"><strong>WavePay</strong><p id="dispWave">09-123-456-789 (U Aung)</p></div>
+      <div class="method"><strong>AYA Pay</strong><p id="dispAya">09-123-456-789 (U Aung)</p></div>
+      <div class="method"><strong>Bank Transfer</strong><p id="dispBank">KBZ Bank - 1234567890 (U Aung)</p></div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>ငွေလွှဲနည်းလမ်း</label>
+        <select id="payMethod" class="input-field">
+          <option value="KPay">KPay</option>
+          <option value="WavePay">WavePay</option>
+          <option value="AYA Pay">AYA Pay</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Transaction ID / မှတ်ချက်</label>
+        <input type="text" id="transNote" class="input-field" placeholder="ငွေလွှဲနံပါတ် နောက်ဆုံး ၆ လုံး">
+      </div>
+      <div class="doc-upload-card full">
+        <label>၅။ ကျောင်းကြေး ငွေလွှဲပြေစာ Screenshot <span class="req">*</span></label>
+        <input type="file" id="fileReceipt" accept="image/*,application/pdf">
+        <small>ဖိုင်တစ်ခုချင်းစီ 4MB ထက်မကြီးပါစေနှင့်</small>
+      </div>
+    </div>
+
+    <button type="button" class="action-btn" id="submitAllBtn" onclick="submitFullAdmission()">
+      ကျောင်းအပ်လျှောက်လွှာနှင့် အထောက်အထားများ ပေးပို့ရန်
+    </button>
+    <p class="status-msg" id="submitStatusMsg"></p>
+
+    <div class="confirm-card" id="confirmCard">
+      <strong>✅ ကျောင်းအပ်လျှောက်လွှာ ပေးပို့ပြီးပါပြီ!</strong><br>
+      သင်၏ Admission ID:<br>
+      <span class="confirm-id" id="confirmedIdText">ADM-000000</span>
+      <p style="font-size:.86rem;margin-top:6px">
+        ⚠️ နောက်ပိုင်း Status ပြန်စစ်ရန် ဤနံပါတ်ကို <strong>Screenshot ရိုက်ထားပါ (သို့) မှတ်သားထားပါ</strong>။
+      </p>
+      <a href="#payment-status" class="sm-btn sm-edit" style="display:inline-block;margin-top:10px">
+        🔍 အခြေအနေ စစ်ဆေးရန် သွားမည်
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS CHECK -->
+<section class="section" id="payment-status">
+  <div class="section-title">
+    <div class="eyebrow">Application Status</div>
+    <h2>ကျောင်းအပ်နှံမှုနှင့် ငွေလွှဲအခြေအနေ စစ်ဆေးရန်</h2>
+    <p>ဖုန်းနံပါတ် / Admission ID ရိုက်ထည့်၍ဖြစ်စေ၊ ခုံနံပါတ်ရွေး၍ဖြစ်စေ စစ်ဆေးနိုင်ပါသည်။</p>
+  </div>
+
+  <div class="box-panel">
+    <div class="form-group" style="margin-bottom:14px">
+      <label>ဖုန်းနံပါတ် သို့မဟုတ် Admission ID ဖြင့် ရှာရန်</label>
+      <input type="text" id="searchPhoneOrId" class="input-field" placeholder="ဥပမာ - 09123456789 သို့မဟုတ် ADM-123456">
+    </div>
+
+    <div class="status-box">
+      <div><strong>Admission ID</strong><span id="stAdmId">—</span></div>
+      <div><strong>ကျောင်းသားအမည်</strong><span id="stName">—</span></div>
+      <div><strong>အတန်း / ခုံအမှတ်</strong><span id="stGradeSeat">—</span></div>
+      <div><strong>ကျောင်းကြေး</strong><span id="stAmount">—</span></div>
+      <div><strong>ငွေလွှဲနည်းလမ်း</strong><span id="stMethod">—</span></div>
+      <div><strong>အခြေအနေ</strong><span id="stStatus" class="pending">မစစ်ဆေးရသေးပါ</span></div>
+    </div>
+
+    <button type="button" class="action-btn navy check-btn" id="checkBtn" onclick="checkAdmissionStatus()">
+      အခြေအနေ စစ်ဆေးရန်
+    </button>
+    <p class="status-msg" id="checkMsg"></p>
+
+    <div class="receipt-box" id="receiptBox">
+      <div class="receipt-header">
+        <h4 style="color:#065f46">✅ ကျောင်းအပ်နှံမှု အတည်ပြုပြေစာ (Admission Receipt)</h4>
+        <small id="recSchoolName">အလင်းရောင် အထက်တန်းကျောင်း</small>
+      </div>
+      <div class="receipt-row"><span>Admission ID</span><strong id="recAdmId">—</strong></div>
+      <div class="receipt-row"><span>ကျောင်းသားအမည်</span><strong id="recName">—</strong></div>
+      <div class="receipt-row"><span>အဘအမည်</span><strong id="recFather">—</strong></div>
+      <div class="receipt-row"><span>အတန်း / ခုံအမှတ်</span><strong id="recGradeSeat">—</strong></div>
+      <div class="receipt-row"><span>ကျောင်းကြေး</span><strong id="recAmount">—</strong></div>
+      <div class="receipt-row"><span>အခြေအနေ</span><strong style="color:var(--emerald)">အတည်ပြုပြီး (APPROVED)</strong></div>
+      <div style="text-align:center;margin-top:14px" class="no-print">
+        <button type="button" class="sm-btn sm-edit" onclick="window.print()">🖨️ ပြေစာ Print / PDF သိမ်းရန်</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER & ADMIN CONTROL PANEL -->
+<section class="section admin-section" id="admin">
+  <div class="section-title">
+    <div class="eyebrow">Owner & Admin Control Panel</div>
+    <h2>Owner နှင့် Admin စီမံခန့်ခွဲမှု</h2>
+    <p>Owner Password ဖြင့် ဝင်ပါက ခုံအလိုက် ကျောင်းသားစာရင်း (နာမည်၊ ID)၊ လာအပ်/လက်ခံပြီးစာရင်း၊ ဆရာမများ၊ ကြော်ညာများနှင့် နှုန်းထားများကို ကြည့်ရှုပြင်ဆင်နိုင်ပါသည်။</p>
+  </div>
+
+  <div class="box-panel">
+    <div class="form-grid" style="align-items:end">
+      <div class="form-group">
+        <label>Owner (သို့) Admin Password</label>
+        <input type="password" id="adminPassword" class="input-field" placeholder="Password ရိုက်ထည့်ပါ" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <button type="button" class="action-btn navy" style="margin-top:0" id="adminLoginBtn" onclick="loginDashboard()">
+          ဝင်ရောက်ရန်
+        </button>
+      </div>
+    </div>
+    <p class="status-msg" id="adminStatusMsg"></p>
+
+    <div id="dashboardArea" style="display:none;margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <span class="role-badge" id="roleBadgeText">ROLE: ADMIN</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="sm-btn sm-edit" onclick="loginDashboard()">🔄 စာရင်းပြန်စစ်ရန်</button>
+          <button type="button" class="sm-btn sm-delete" onclick="logoutDashboard()">🔒 ထွက်ရန်</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" id="tabAdmissionsBtn" onclick="switchDashTab('admissions')">
+          📋 လျှောက်လွှာစီမံရန်
+        </button>
+        <button type="button" class="admin-tab" id="tabSeatMapOwnerBtn" onclick="switchDashTab('seatMapOwner')" style="display:none">
+          🪑 Owner: ခုံအလိုက် ကျောင်းသားစာရင်း
+        </button>
+        <button type="button" class="admin-tab" id="tabPendingByGradeBtn" onclick="switchDashTab('pendingByGrade')" style="display:none">
+          ⏳ Owner: လာအပ်စာရင်း (တန်းအလိုက်)
+        </button>
+        <button type="button" class="admin-tab" id="tabApprovedByGradeBtn" onclick="switchDashTab('approvedByGrade')" style="display:none">
+          ✅ Owner: လက်ခံပြီးစာရင်း (တန်းအလိုက်)
+        </button>
+        <button type="button" class="admin-tab" id="tabTeachersBtn" onclick="switchDashTab('teachers')" style="display:none">
+          👩‍🏫 Owner: ဆရာမများ
+        </button>
+        <button type="button" class="admin-tab" id="tabAdsBtn" onclick="switchDashTab('ads')" style="display:none">
+          📢 Owner: ကြော်ညာများ
+        </button>
+        <button type="button" class="admin-tab" id="tabSettingsBtn" onclick="switchDashTab('settings')" style="display:none">
+          ⚙️ Owner: ကျောင်း & နှုန်းထား
+        </button>
+      </div>
+
+      <!-- TAB 1: ALL ADMISSIONS MANAGE -->
+      <div id="dashAdmissions">
+        <div id="admissionsContainer"></div>
+      </div>
+
+      <!-- TAB 2: OWNER SEAT-BY-SEAT STUDENT LIST -->
+      <div id="dashSeatMapOwner" style="display:none">
+        <h4 style="color:var(--navy);margin-bottom:10px">🪑 ခုံနံပါတ်အလိုက် ကျောင်းသားစာရင်း (ဘယ်ခုံမှာ ဘယ်ကျောင်းသားရှိ၊ နာမည်၊ ID)</h4>
+        <div id="seatMapOwnerContainer"></div>
+      </div>
+
+      <!-- TAB 3: OWNER PENDING BY GRADE (1-5) -->
+      <div id="dashPendingByGrade" style="display:none">
+        <h4 style="color:var(--navy);margin-bottom:10px">⏳ လာအပ်ထားသူများ စာရင်း (အတန်း ၁ မှ ၅ အလိုက် အလိုအလျောက် ခွဲပြချက်)</h4>
+        <div id="pendingByGradeContainer"></div>
+      </div>
+
+      <!-- TAB 4: OWNER APPROVED BY GRADE (1-5) -->
+      <div id="dashApprovedByGrade" style="display:none">
+        <h4 style="color:var(--navy);margin-bottom:10px">✅ လက်ခံပြီးသား ကျောင်းသားစာရင်း (အတန်း ၁ မှ ၅ အလိုက် အလိုအလျောက် ခွဲပြချက်)</h4>
+        <div id="approvedByGradeContainer"></div>
+      </div>
+
+      <!-- TAB 5: HOMEROOM TEACHERS EDITOR (OWNER) -->
+      <div id="dashTeachers" style="display:none">
+        <h4 style="color:var(--navy);margin-bottom:8px">တန်း ၁ မှ တန်း ၅ အထိ အတန်းပိုင်ဆရာမများ ပြင်ဆင်ခြင်း</h4>
+        <p style="font-size:.86rem;color:var(--muted);margin-bottom:14px">
+          ဆရာမပုံအတွက် Google Drive Share Link သို့မဟုတ် ဓာတ်ပုံ Link ထည့်နိုင်ပါသည်။ ပြင်ပြီးပါက သိမ်းဆည်းခလုတ်ကို နှိပ်ပါ။
+        </p>
+        <div id="teachersEditorContainer"></div>
+        <button type="button" class="action-btn" id="saveTeachersBtn" onclick="saveTeachersSettings()">
+          💾 အတန်းပိုင်ဆရာမ အချက်အလက်များ သိမ်းဆည်းရန်
+        </button>
+      </div>
+
+      <!-- TAB 6: MULTI-AD MANAGER (OWNER) -->
+      <div id="dashAds" style="display:none">
+        <div class="ad-add-box">
+          <h4 style="color:var(--navy);margin-bottom:10px">➕ ကြော်ညာအသစ် တင်ရန်</h4>
+          <div class="form-grid">
+            <div class="form-group"><label>Badge / အမျိုးအစား</label><input type="text" id="newAdBadge" class="input-field" placeholder="ဥပမာ - အထူးကြော်ညာ / ပညာသင်ဆု"></div>
+            <div class="form-group"><label>ကြော်ညာခေါင်းစဉ် <span class="req">*</span></label><input type="text" id="newAdTitle" class="input-field" placeholder="ကြော်ညာခေါင်းစဉ် ရေးပါ"></div>
+            <div class="form-group full"><label>ကြော်ညာအသေးစိတ်စာသား <span class="req">*</span></label><input type="text" id="newAdDesc" class="input-field" placeholder="အကြောင်းအရာ အကျဉ်းချုပ် ရေးပါ"></div>
+            <div class="form-group"><label>ဓာတ်ပုံ Link (Optional)</label><input type="text" id="newAdImg" class="input-field" placeholder="https://..."></div>
+            <div class="form-group"><label>သွားရန် Link (Optional)</label><input type="text" id="newAdLink" class="input-field" placeholder="#booking သို့မဟုတ် https://..."></div>
+            <div class="form-group"><label>ခလုတ်စာသား</label><input type="text" id="newAdLinkText" class="input-field" value="ယခုပင် ကြည့်ရန်"></div>
+          </div>
+          <button type="button" class="action-btn" id="addAdBtn" onclick="addNewAd()">📢 ကြော်ညာတင်ရန်</button>
+        </div>
+
+        <h4 style="color:var(--navy);margin-bottom:10px">တင်ထားသော ကြော်ညာများ (ပြင်ရန် / ဖွင့်ပိတ်ရန် / ဖျက်ရန်)</h4>
+        <div id="adsManageList"></div>
+      </div>
+
+      <!-- TAB 7: OWNER SITE & FEE SETTINGS -->
+      <div id="dashSettings" style="display:none">
+        <h4 style="color:var(--navy);margin-bottom:10px">ကျောင်းအချက်အလက်နှင့် ဆက်သွယ်ရန် ပြင်ဆင်ခြင်း</h4>
+        <div class="form-grid">
+          <div class="form-group"><label>ကျောင်းအမည်</label><input type="text" id="setSchoolName" class="input-field"></div>
+          <div class="form-group"><label>ဆောင်ပုဒ် (Tagline)</label><input type="text" id="setTagline" class="input-field"></div>
+          <div class="form-group full"><label>ပင်မခေါင်းစဉ် (Hero Title)</label><input type="text" id="setHeroTitle" class="input-field"></div>
+          <div class="form-group full"><label>ပင်မစာသား (Hero Subtitle)</label><input type="text" id="setHeroSubtitle" class="input-field"></div>
+          <div class="form-group"><label>ဖုန်းနံပါတ်</label><input type="text" id="setPhone" class="input-field"></div>
+          <div class="form-group"><label>Email</label><input type="text" id="setEmail" class="input-field"></div>
+          <div class="form-group"><label>တည်နေရာ</label><input type="text" id="setAddress" class="input-field"></div>
+          <div class="form-group"><label>အလုပ်လုပ်ချိန်</label><input type="text" id="setHours" class="input-field"></div>
+        </div>
+
+        <h4 style="color:var(--navy);margin:18px 0 10px">အတန်းအလိုက် ကျောင်းကြေးများ (MMK)</h4>
+        <div class="form-grid">
+          <div class="form-group"><label>တန်း ၁ ကျောင်းကြေး</label><input type="number" id="setFee1" class="input-field"></div>
+          <div class="form-group"><label>တန်း ၂ ကျောင်းကြေး</label><input type="number" id="setFee2" class="input-field"></div>
+          <div class="form-group"><label>တန်း ၃ ကျောင်းကြေး</label><input type="number" id="setFee3" class="input-field"></div>
+          <div class="form-group"><label>တန်း ၄ ကျောင်းကြေး</label><input type="number" id="setFee4" class="input-field"></div>
+          <div class="form-group"><label>တန်း ၅ ကျောင်းကြေး</label><input type="number" id="setFee5" class="input-field"></div>
+        </div>
+
+        <h4 style="color:var(--navy);margin:18px 0 10px">ငွေလွှဲအကောင့်များ ပြင်ဆင်ခြင်း</h4>
+        <div class="form-grid">
+          <div class="form-group"><label>KPay ဖုန်း/အမည်</label><input type="text" id="setKpay" class="input-field"></div>
+          <div class="form-group"><label>WavePay ဖုန်း/အမည်</label><input type="text" id="setWavepay" class="input-field"></div>
+          <div class="form-group"><label>AYA Pay ဖုန်း/အမည်</label><input type="text" id="setAyapay" class="input-field"></div>
+          <div class="form-group"><label>Bank Transfer အကောင့်</label><input type="text" id="setBankInfo" class="input-field"></div>
+        </div>
+
+        <h4 style="color:var(--navy);margin:18px 0 10px">လုံခြုံရေး Password များ ပြောင်းလဲခြင်း</h4>
+        <div class="form-grid">
+          <div class="form-group"><label>Owner Password အသစ်</label><input type="text" id="setOwnerPass" class="input-field"></div>
+          <div class="form-group"><label>Admin Password အသစ်</label><input type="text" id="setAdminPass" class="input-field"></div>
+        </div>
+
+        <button type="button" class="action-btn" id="saveSettingsBtn" onclick="saveOwnerSettings()">
+          💾 ပြင်ဆင်ချက်အားလုံး သိမ်းဆည်းရန်
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-title">
+    <div class="eyebrow">Contact Us</div>
+    <h2>ကျွန်ုပ်တို့ကို ဆက်သွယ်ပါ</h2>
+    <p>မေးခွန်း သို့မဟုတ် ကျောင်းအပ်နှံမှုဆိုင်ရာ အချက်အလက်လိုအပ်ပါက ဆက်သွယ်ပါ။</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card"><span>📍</span><h3>တည်နေရာ</h3><p id="cntAddress">အမှတ်(၁၂၃)၊ ပညာရေးလမ်း၊ ရန်ကုန်မြို့</p></div>
+    <div class="contact-card"><span>📞</span><h3>ဖုန်း</h3><p id="cntPhone">09-123-456-789</p></div>
+    <div class="contact-card"><span>✉️</span><h3>Email</h3><p id="cntEmail">info@alainyaung-school.edu.mm</p></div>
+    <div class="contact-card"><span>🕘</span><h3>အလုပ်လုပ်ချိန်</h3><p id="cntHours">တနင်္လာ–သောကြာ | ၈:၀၀ AM – ၄:၀၀ PM</p></div>
+  </div>
+</section>
+
+<footer>
+  <strong id="ftrSchoolName">အလင်းရောင် အထက်တန်းကျောင်း</strong>
+  ကျောင်းသားတိုင်း၏ ပညာရေး၊ စာရိတ္တနှင့် အနာဂတ်အောင်မြင်မှုအတွက် အာရုံစိုက်ပါသည်။<br>
+  © 2026 All Rights Reserved
+</footer>
+
+<script>
+// === သင့် Google Apps Script Web App URL ထည့်ပါ ===
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxY-smWNCe46A3g89t17TckLY4yDxngteczslNmR4ZLlWTJQpfKaiglRJULduTFF6oCcg/exec";
+
+const totalSeats = 30;
+let currentGrade = 1;
+let selectedSeat = null;
+let currentRole = null;
+let activePassword = "";
+let latestSettings = {};
+let cachedAdmissions = [];
+let cachedAds = [];
+
+let classTeachers = {
+  1: { name: 'ဆရာမ ဒေါ်ခင်မာဝင်း', photo: '', note: 'တန်း (၁) အတန်းပိုင်ဆရာမ • မူလတန်းအခြေခံ' },
+  2: { name: 'ဆရာမ ဒေါ်သီတာစိုး', photo: '', note: 'တန်း (၂) အတန်းပိုင်ဆရာမ • မြန်မာ/သင်္ချာ' },
+  3: { name: 'ဆရာမ ဒေါ်နှင်းနှင်းဝေ', photo: '', note: 'တန်း (၃) အတန်းပိုင်ဆရာမ • အင်္ဂလိပ်/သိပ္ပံ' },
+  4: { name: 'ဆရာမ ဒေါ်စုမြတ်နိုး', photo: '', note: 'တန်း (၄) အတန်းပိုင်ဆရာမ • အထွေထွေ' },
+  5: { name: 'ဆရာမ ဒေါ်အေးအေးမွန်', photo: '', note: 'တန်း (၅) အတန်းပိုင်ဆရာမ • အဆင့်မြင့်အခြေခံ' }
+};
+
+let activeAds = [
+  {
+    badge: 'ကျောင်းအပ်ဖိတ်ခေါ်ချက်',
+    title: '၂၀၂၆–၂၀၂၇ ပညာသင်နှစ် ကျောင်းအပ်လက်ခံနေပါပြီ',
+    description: 'တန်း ၁ မှ ၅ အထိ ကျား/မ ခုံခွဲခြား၍ လက်ခံနေပါသည်။ ကြိုတင်ခုံရွေးချယ်ပြီး စာရွက်စာတမ်းများ တင်သွင်းနိုင်ပါသည်။',
+    imageUrl: '',
+    linkUrl: '#booking',
+    linkText: 'ယခုပင် ခုံရွေးရန်'
+  }
+];
+let currentAdIdx = 0;
+let adTimer = null;
+
+let bookedSeats = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+let seatInfoMap = { 1: {}, 2: {}, 3: {}, 4: {}, 5: {} };
+let schoolFees = { 1: 50000, 2: 50000, 3: 55000, 4: 55000, 5: 60000 };
+
+const classTabs = document.getElementById('classTabs');
+const maleDeskGrid = document.getElementById('maleDeskGrid');
+const femaleDeskGrid = document.getElementById('femaleDeskGrid');
+
+for(let i = 1; i <= 5; i++){
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'tab' + (i === 1 ? ' active' : '');
+  btn.textContent = 'တန်း ' + i;
+  btn.onclick = () => selectGrade(i);
+  classTabs.appendChild(btn);
+}
+
+function normalizeImageUrl(url){
+  const u = String(url || '').trim();
+  if(!u) return '';
+  const matchFileId = u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if(matchFileId && matchFileId[1]){
+    return `https://drive.google.com/uc?export=view&id=${matchFileId[1]}`;
+  }
+  return u;
+}
+
+// === HOMEROOM TEACHERS ===
+function renderGradeTeacherCard(grade){
+  const t = classTeachers[grade] || { name: '', photo: '', note: '' };
+  const imgUrl = normalizeImageUrl(t.photo);
+  const avatarEl = document.getElementById('curTeacherAvatar');
+  const displayName = t.name || `တန်း (${grade}) အတန်းပိုင်ဆရာမ`;
+  const initial = displayName.replace(/^ဆရာမ\s*|^ဆရာ\s*|^ဦး|^ဒေါ်/g, '').trim().charAt(0) || 'ဆ';
+
+  if(imgUrl){
+    avatarEl.innerHTML = `<img src="${esc(imgUrl)}" alt="${esc(displayName)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover" onerror="this.parentElement.textContent='${esc(initial)}'">`;
+  } else {
+    avatarEl.textContent = initial;
+  }
+
+  document.getElementById('curTeacherGradeTag').textContent = `တန်း (${grade}) အတန်းပိုင်ဆရာမ`;
+  document.getElementById('curTeacherName').textContent = displayName;
+  document.getElementById('curTeacherNote').textContent = t.note || `တန်း (${grade}) ကျောင်းသား/သူများအား ကြီးကြပ်သင်ကြားပါသည်။`;
+}
+
+function renderAllTeachersGrid(){
+  const grid = document.getElementById('allTeachersGrid');
+  grid.innerHTML = '';
+  for(let g = 1; g <= 5; g++){
+    const t = classTeachers[g] || { name: '', photo: '', note: '' };
+    const imgUrl = normalizeImageUrl(t.photo);
+    const displayName = t.name || `တန်း (${g}) အတန်းပိုင်ဆရာမ`;
+    const initial = displayName.replace(/^ဆရာမ\s*|^ဆရာ\s*|^ဦး|^ဒေါ်/g, '').trim().charAt(0) || 'ဆ';
+
+    const mediaHtml = imgUrl
+      ? `<img src="${esc(imgUrl)}" alt="${esc(displayName)}" onerror="this.outerHTML='<div class=\\'all-teacher-fallback\\'>${esc(initial)}</div>'">`
+      : `<div class="all-teacher-fallback">${esc(initial)}</div>`;
+
+    const card = document.createElement('div');
+    card.className = 'all-teacher-item';
+    card.innerHTML = `
+      ${mediaHtml}
+      <div>
+        <span>တန်း (${g}) အတန်းပိုင်</span>
+        <strong>${esc(displayName)}</strong>
+        <small>${esc(t.note || '')}</small>
+      </div>
+    `;
+    grid.appendChild(card);
+  }
+}
+
+function renderTeachersEditor(){
+  const wrap = document.getElementById('teachersEditorContainer');
+  wrap.innerHTML = '';
+  for(let g = 1; g <= 5; g++){
+    const t = classTeachers[g] || { name: '', photo: '', note: '' };
+    const box = document.createElement('div');
+    box.className = 'teacher-edit-card';
+    box.innerHTML = `
+      <h5>👩‍🏫 တန်း (${g}) အတန်းပိုင်ဆရာမ</h5>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ဆရာ/ဆရာမ အမည်</label>
+          <input type="text" id="edTeacherName_${g}" class="input-field" value="${esc(t.name)}">
+        </div>
+        <div class="form-group">
+          <label>ဓာတ်ပုံ Link (Google Drive / Image URL)</label>
+          <input type="text" id="edTeacherPhoto_${g}" class="input-field" value="${esc(t.photo)}" placeholder="https://...">
+        </div>
+        <div class="form-group full">
+          <label>အချက်အလက် / မှတ်ချက်</label>
+          <input type="text" id="edTeacherNote_${g}" class="input-field" value="${esc(t.note)}">
+        </div>
+      </div>
+    `;
+    wrap.appendChild(box);
+  }
+}
+
+async function saveTeachersSettings(){
+  const btn = document.getElementById('saveTeachersBtn');
+  btn.disabled = true;
+
+  const updates = {};
+  for(let g = 1; g <= 5; g++){
+    updates['teacherName' + g] = document.getElementById('edTeacherName_' + g).value.trim();
+    updates['teacherPhoto' + g] = document.getElementById('edTeacherPhoto_' + g).value.trim();
+    updates['teacherNote' + g] = document.getElementById('edTeacherNote_' + g).value.trim();
+  }
+
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveSettings', password: activePassword, settings: updates })
+    });
+    const result = await res.json();
+    if(result.status === 'success'){
+      alert('အတန်းပိုင်ဆရာမ အချက်အလက်များ သိမ်းဆည်းပြီးပါပြီ။');
+      applySiteSettings(updates);
+    } else {
+      alert(result.message || 'သိမ်းဆည်း၍ မရပါ။');
+    }
+  } catch(e){
+    alert('ချိတ်ဆက်မှု အမှားရှိနေပါသည်။');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// === MULTI-AD SLIDER ===
+function renderAdSlider(){
+  const section = document.getElementById('adsSection');
+  if(!activeAds || activeAds.length === 0){
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+  if(currentAdIdx >= activeAds.length) currentAdIdx = 0;
+
+  const ad = activeAds[currentAdIdx];
+  const card = document.getElementById('adBannerCard');
+  const imgEl = document.getElementById('adImage');
+  const ctaEl = document.getElementById('adCtaBtn');
+
+  document.getElementById('adBadge').textContent = ad.badge || 'ကြော်ညာ';
+  document.getElementById('adTitle').textContent = ad.title || '';
+  document.getElementById('adDesc').textContent = ad.description || '';
+
+  const imgUrl = normalizeImageUrl(ad.imageUrl);
+  if(imgUrl){
+    imgEl.src = imgUrl;
+    imgEl.style.display = 'block';
+    card.classList.add('has-img');
+  } else {
+    imgEl.style.display = 'none';
+    card.classList.remove('has-img');
+  }
+
+  if(ad.linkUrl){
+    ctaEl.href = ad.linkUrl;
+    ctaEl.textContent = ad.linkText || 'ပိုမိုကြည့်ရန်';
+    ctaEl.style.display = 'inline-block';
+  } else {
+    ctaEl.style.display = 'none';
+  }
+
+  const controls = document.getElementById('adControls');
+  const dotsWrap = document.getElementById('adDots');
+  if(activeAds.length > 1){
+    controls.style.display = 'flex';
+    document.getElementById('adCounter').textContent = `ကြော်ညာ ${currentAdIdx + 1} / ${activeAds.length}`;
+    dotsWrap.innerHTML = '';
+    activeAds.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'ad-dot' + (idx === currentAdIdx ? ' active' : '');
+      dot.onclick = () => { currentAdIdx = idx; renderAdSlider(); };
+      dotsWrap.appendChild(dot);
+    });
+  } else {
+    controls.style.display = 'none';
+  }
+}
+
+function nextAd(){
+  if(activeAds.length > 1){
+    currentAdIdx = (currentAdIdx + 1) % activeAds.length;
+    renderAdSlider();
+  }
+}
+function prevAd(){
+  if(activeAds.length > 1){
+    currentAdIdx = (currentAdIdx - 1 + activeAds.length) % activeAds.length;
+    renderAdSlider();
+  }
+}
+
+function startAdAutoSlide(){
+  if(adTimer) clearInterval(adTimer);
+  adTimer = setInterval(() => {
+    if(activeAds.length > 1) nextAd();
+  }, 5500);
+}
+
+// === SEATS (MALE 1-15 / FEMALE 16-30) ===
+function selectGrade(grade){
+  currentGrade = grade;
+  selectedSeat = null;
+  document.getElementById('selectedClass').textContent = 'တန်း ' + grade;
+  document.getElementById('selectedSeat').textContent = 'မရွေးရသေးပါ';
+  document.getElementById('selectedFee').textContent = Number(schoolFees[grade] || 0).toLocaleString() + ' MMK';
+  document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('active', idx + 1 === grade));
+  renderGradeTeacherCard(grade);
+  renderSeats();
+}
+
+function buildSeatButton(i, booked){
+  const seat = document.createElement('button');
+  seat.type = 'button';
+  const isBooked = booked.includes(i);
+  const isSelected = selectedSeat === i;
+
+  if(isBooked){
+    seat.className = 'desk booked';
+    seat.disabled = true;
+    seat.title = 'ဤခုံနေရာ မရှိတော့ပါ';
+    seat.innerHTML = `<span class="desk-num">ခုံ ${i}</span><span class="desk-state">မရှိပါ</span>`;
+  } else {
+    seat.className = 'desk available' + (isSelected ? ' selected' : '');
+    seat.title = 'ဤခုံနေရာ လွတ်ပါသည်';
+    seat.innerHTML = `<span class="desk-num">ခုံ ${i}</span><span class="desk-state">${isSelected ? 'ရွေးပြီး' : 'ရှိသည်'}</span>`;
+    seat.onclick = () => {
+      selectedSeat = i;
+      const sideLabel = i <= 15 ? 'ကျားဘက်ခြမ်း' : 'မဘက်ခြမ်း';
+      document.getElementById('stuGender').value = i <= 15 ? 'ကျား' : 'မ';
+      document.getElementById('selectedSeat').textContent = `ခုံအမှတ် ${i} (${sideLabel})`;
+      document.getElementById('selectedFee').textContent = Number(schoolFees[currentGrade] || 0).toLocaleString() + ' MMK';
+      renderSeats();
+    };
+  }
+  return seat;
+}
+
+function renderSeats(){
+  maleDeskGrid.innerHTML = '';
+  femaleDeskGrid.innerHTML = '';
+  const booked = bookedSeats[currentGrade] || [];
+
+  for(let i = 1; i <= 15; i++){
+    maleDeskGrid.appendChild(buildSeatButton(i, booked));
+  }
+  for(let i = 16; i <= totalSeats; i++){
+    femaleDeskGrid.appendChild(buildSeatButton(i, booked));
+  }
+}
+
+function applySiteSettings(s){
+  if(!s) return;
+  latestSettings = Object.assign({}, latestSettings, s);
+
+  if(s.schoolName){
+    document.getElementById('hdrSchoolName').textContent = s.schoolName;
+    document.getElementById('ftrSchoolName').textContent = s.schoolName;
+    document.getElementById('recSchoolName').textContent = s.schoolName;
+    document.title = s.schoolName + ' | ကျောင်းအပ်နှံရန်';
+  }
+  if(s.tagline) document.getElementById('hdrTagline').textContent = s.tagline;
+  if(s.heroTitle) document.getElementById('heroTitleText').textContent = s.heroTitle;
+  if(s.heroSubtitle) document.getElementById('heroSubText').textContent = s.heroSubtitle;
+  if(s.address) document.getElementById('cntAddress').textContent = s.address;
+  if(s.phone) document.getElementById('cntPhone').textContent = s.phone;
+  if(s.email) document.getElementById('cntEmail').textContent = s.email;
+  if(s.hours) document.getElementById('cntHours').textContent = s.hours;
+  if(s.kpay) document.getElementById('dispKpay').textContent = s.kpay;
+  if(s.wavepay) document.getElementById('dispWave').textContent = s.wavepay;
+  if(s.ayapay) document.getElementById('dispAya').textContent = s.ayapay;
+  if(s.bankInfo) document.getElementById('dispBank').textContent = s.bankInfo;
+
+  schoolFees = {
+    1: Number(s.fee1 !== undefined ? s.fee1 : schoolFees[1]),
+    2: Number(s.fee2 !== undefined ? s.fee2 : schoolFees[2]),
+    3: Number(s.fee3 !== undefined ? s.fee3 : schoolFees[3]),
+    4: Number(s.fee4 !== undefined ? s.fee4 : schoolFees[4]),
+    5: Number(s.fee5 !== undefined ? s.fee5 : schoolFees[5])
+  };
+  document.getElementById('selectedFee').textContent = Number(schoolFees[currentGrade] || 0).toLocaleString() + ' MMK';
+
+  for(let g = 1; g <= 5; g++){
+    if(s['teacherName' + g] !== undefined) classTeachers[g].name = s['teacherName' + g];
+    if(s['teacherPhoto' + g] !== undefined) classTeachers[g].photo = s['teacherPhoto' + g];
+    if(s['teacherNote' + g] !== undefined) classTeachers[g].note = s['teacherNote' + g];
+  }
+  renderGradeTeacherCard(currentGrade);
+  renderAllTeachersGrid();
+}
+
+async function initApp(){
+  renderGradeTeacherCard(currentGrade);
+  renderAllTeachersGrid();
+  renderSeats();
+  renderAdSlider();
+  startAdAutoSlide();
+  document.getElementById('selectedFee').textContent = Number(schoolFees[currentGrade]).toLocaleString() + ' MMK';
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL === "YOUR_APPS_SCRIPT_URL") return;
+
+  const syncMsg = document.getElementById('seatSyncMsg');
+  syncMsg.textContent = 'နောက်ဆုံးရ ကျောင်းအချက်အလက်၊ ကြော်ညာနှင့် ခုံစာရင်းများ ရယူနေပါသည်...';
+  try{
+    const res = await fetch(`${APPS_SCRIPT_URL}?action=init`);
+    const data = await res.json();
+    if(data.status === 'success'){
+      applySiteSettings(data.settings);
+      if(data.bookedSeats) bookedSeats = data.bookedSeats;
+      if(data.seatInfo) seatInfoMap = data.seatInfo;
+      if(Array.isArray(data.ads)){
+        activeAds = data.ads;
+        currentAdIdx = 0;
+        renderAdSlider();
+      }
+      renderSeats();
+      syncMsg.textContent = '';
+    }
+  } catch(e){
+    syncMsg.textContent = '';
+  }
+}
+
+// === ADMISSION SUBMISSION ===
+function readFileAsBase64(inputId){
+  return new Promise((resolve, reject) => {
+    const input = document.getElementById(inputId);
+    const file = input && input.files && input.files[0];
+    if(!file) return resolve(null);
+    if(file.size > 4.5 * 1024 * 1024){
+      return reject(new Error(`"${file.name}" ဖိုင်သည် 4.5MB ထက် ကြီးနေပါသည်။`));
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = String(reader.result).split(',')[1];
+      resolve({ fileName: file.name, mimeType: file.type, base64 });
+    };
+    reader.onerror = () => reject(new Error('ဖိုင်ဖတ်ရာတွင် အမှားရှိနေပါသည်။'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function submitFullAdmission(){
+  const btn = document.getElementById('submitAllBtn');
+  const msg = document.getElementById('submitStatusMsg');
+  const confirmCard = document.getElementById('confirmCard');
+  confirmCard.classList.remove('show');
+
+  const studentName = document.getElementById('stuName').value.trim();
+  const gender = document.getElementById('stuGender').value;
+  const dob = document.getElementById('stuDob').value;
+  const nrcBirthNo = document.getElementById('stuNrc').value.trim();
+  const fatherName = document.getElementById('fatherName').value.trim();
+  const motherName = document.getElementById('motherName').value.trim();
+  const parentPhone = document.getElementById('parentPhone').value.trim();
+  const studentEmail = document.getElementById('stuEmail').value.trim();
+  const prevSchool = document.getElementById('prevSchool').value.trim();
+  const address = document.getElementById('stuAddress').value.trim();
+  const payMethod = document.getElementById('payMethod').value;
+  const transactionNote = document.getElementById('transNote').value.trim();
+
+  if(selectedSeat === null){ alert('ကျေးဇူးပြု၍ ခုံနေရာတစ်ခုကို အရင်ရွေးပါ။'); return; }
+  if((selectedSeat <= 15 && gender !== 'ကျား') || (selectedSeat >= 16 && gender !== 'မ')){
+    alert('ခုံ ၁–၁၅ သည် ကျားဘက်ခြမ်းဖြစ်ပြီး ခုံ ၁၆–၃၀ သည် မဘက်ခြမ်းဖြစ်ပါသည်။ ကျား/မ နှင့် ကိုက်ညီသော ခုံကို ရွေးချယ်ပါ။');
+    return;
+  }
+  if(!studentName || !dob || !fatherName || !motherName || !parentPhone || !studentEmail || !address){
+    alert('ကျေးဇူးပြု၍ (*) ပြထားသော ကျောင်းသား၊ မိဘ၊ ဖုန်းနံပါတ်နှင့် Email အချက်အလက်များကို ပြည့်စုံစွာ ဖြည့်ပါ။'); return;
+  }
+  if(!studentEmail.includes('@') || !studentEmail.includes('.')){
+    alert('မှန်ကန်သော Email လိပ်စာ (ဥပမာ - name@gmail.com) ရိုက်ထည့်ပါ။'); return;
+  }
+  if(!document.getElementById('filePhoto').files[0] ||
+     !document.getElementById('fileBirthCert').files[0] ||
+     !document.getElementById('fileHousehold').files[0] ||
+     !document.getElementById('fileReceipt').files[0]){
+    alert('ကျောင်းသားဓာတ်ပုံ၊ မွေးစာရင်း၊ အိမ်ထောင်စုစာရင်းနှင့် ငွေလွှဲပြေစာတို့ကို မဖြစ်မနေ တင်ပေးပါ။'); return;
+  }
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL === "YOUR_APPS_SCRIPT_URL"){
+    alert('APPS_SCRIPT_URL ထည့်သွင်းရန် လိုအပ်ပါသည်။'); return;
+  }
+
+  btn.disabled = true;
+  msg.style.color = 'var(--teal)';
+  msg.textContent = 'စာရွက်စာတမ်းဓာတ်ပုံများနှင့် လျှောက်လွှာကို တင်နေပါသည်...';
+
+  try{
+    const [photo, birthCert, household, reportCard, receipt] = await Promise.all([
+      readFileAsBase64('filePhoto'),
+      readFileAsBase64('fileBirthCert'),
+      readFileAsBase64('fileHousehold'),
+      readFileAsBase64('fileReportCard'),
+      readFileAsBase64('fileReceipt')
+    ]);
+
+    const payload = {
+      action: 'submitAdmission',
+      studentName, gender, dob, nrcBirthNo,
+      fatherName, motherName, parentPhone, studentEmail, address, prevSchool,
+      grade: currentGrade, seat: selectedSeat, amount: schoolFees[currentGrade],
+      payMethod, transactionNote,
+      files: { photo, birthCert, household, reportCard, receipt }
+    };
+
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const result = await res.json();
+
+    if(result.status === 'success'){
+      msg.style.color = 'var(--emerald)';
+      msg.textContent = '✅ လျှောက်လွှာ ပေးပို့မှု အောင်မြင်ပါသည်။';
+      document.getElementById('confirmedIdText').textContent = result.admissionId;
+      confirmCard.classList.add('show');
+      document.getElementById('searchPhoneOrId').value = result.admissionId;
+    } else {
+      msg.style.color = 'var(--rose)';
+      msg.textContent = result.message || 'ပေးပို့ရာတွင် အမှားရှိနေပါသည်။';
+    }
+  } catch(err){
+    msg.style.color = 'var(--rose)';
+    msg.textContent = err.message || 'ဖိုင်တင်ရာတွင် အမှားရှိနေပါသည်။';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function checkAdmissionStatus(){
+  const btn = document.getElementById('checkBtn');
+  const msg = document.getElementById('checkMsg');
+  const receiptBox = document.getElementById('receiptBox');
+  const phoneOrId = document.getElementById('searchPhoneOrId').value.trim();
+  receiptBox.classList.remove('show');
+
+  if(!phoneOrId && selectedSeat === null){
+    alert('ဖုန်းနံပါတ် / Admission ID ရိုက်ထည့်ပါ သို့မဟုတ် ခုံနံပါတ်ရွေးပါ။'); return;
+  }
+
+  btn.disabled = true;
+  msg.textContent = 'စစ်ဆေးနေပါသည်...';
+
+  try{
+    const url = `${APPS_SCRIPT_URL}?action=check&grade=${currentGrade}&seat=${selectedSeat || 0}&phone=${encodeURIComponent(phoneOrId)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+
+    if(data.status !== 'success'){
+      msg.textContent = 'လျှောက်လွှာမှတ်တမ်း မတွေ့ပါ။'; return;
+    }
+
+    const r = data.record;
+    const amtText = Number(r.amount || 0).toLocaleString() + ' MMK';
+    document.getElementById('stAdmId').textContent = r.admissionId || '—';
+    document.getElementById('stName').textContent = r.studentName || '—';
+    document.getElementById('stGradeSeat').textContent = `တန်း ${r.grade} | ခုံ ${r.seat}`;
+    document.getElementById('stAmount').textContent = amtText;
+    document.getElementById('stMethod').textContent = r.payMethod || '—';
+
+    const stEl = document.getElementById('stStatus');
+    if(r.status === 'approved'){
+      stEl.textContent = 'အတည်ပြုပြီး';
+      stEl.className = 'approved';
+      document.getElementById('recAdmId').textContent = r.admissionId;
+      document.getElementById('recName').textContent = r.studentName;
+      document.getElementById('recFather').textContent = r.fatherName;
+      document.getElementById('recGradeSeat').textContent = `တန်း ${r.grade} | ခုံအမှတ် ${r.seat}`;
+      document.getElementById('recAmount').textContent = amtText;
+      receiptBox.classList.add('show');
+    } else if(r.status === 'rejected'){
+      stEl.textContent = 'ပယ်ချထားသည် / ပြန်စစ်ရန်';
+      stEl.className = 'rejected';
+    } else {
+      stEl.textContent = 'စောင့်ဆိုင်းနေသည် (Pending)';
+      stEl.className = 'pending';
+    }
+    msg.textContent = '';
+  } catch(e){
+    msg.textContent = 'စစ်ဆေးရာတွင် အမှားရှိနေပါသည်။';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// === OWNER & ADMIN DASHBOARD ===
+function switchDashTab(tab){
+  const tabs = ['admissions', 'seatMapOwner', 'pendingByGrade', 'approvedByGrade', 'teachers', 'ads', 'settings'];
+  const panes = {
+    admissions: 'dashAdmissions',
+    seatMapOwner: 'dashSeatMapOwner',
+    pendingByGrade: 'dashPendingByGrade',
+    approvedByGrade: 'dashApprovedByGrade',
+    teachers: 'dashTeachers',
+    ads: 'dashAds',
+    settings: 'dashSettings'
+  };
+  const btns = {
+    admissions: 'tabAdmissionsBtn',
+    seatMapOwner: 'tabSeatMapOwnerBtn',
+    pendingByGrade: 'tabPendingByGradeBtn',
+    approvedByGrade: 'tabApprovedByGradeBtn',
+    teachers: 'tabTeachersBtn',
+    ads: 'tabAdsBtn',
+    settings: 'tabSettingsBtn'
+  };
+
+  tabs.forEach(t => {
+    document.getElementById(panes[t]).style.display = t === tab ? 'block' : 'none';
+    document.getElementById(btns[t]).classList.toggle('active', t === tab);
+  });
+}
+
+function logoutDashboard(){
+  currentRole = null;
+  activePassword = "";
+  cachedAdmissions = [];
+  cachedAds = [];
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('dashboardArea').style.display = 'none';
+  document.getElementById('adminStatusMsg').textContent = 'ထွက်ပြီးပါပြီ။';
+}
+
+async function loginDashboard(){
+  const passInput = document.getElementById('adminPassword').value;
+  const pass = passInput || activePassword;
+  const btn = document.getElementById('adminLoginBtn');
+  const msg = document.getElementById('adminStatusMsg');
+
+  if(!pass){ alert('Password ရိုက်ထည့်ပါ။'); return; }
+  btn.disabled = true;
+  msg.textContent = 'ဝင်ရောက်နေပါသည်...';
+
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'adminData', password: pass })
+    });
+    const data = await res.json();
+
+    if(data.status !== 'success'){
+      msg.textContent = '';
+      alert(data.message || 'Password မှားနေပါသည်။');
+      return;
+    }
+
+    activePassword = pass;
+    currentRole = data.role;
+    cachedAdmissions = data.admissions || [];
+    cachedAds = data.ads || [];
+
+    document.getElementById('dashboardArea').style.display = 'block';
+    document.getElementById('roleBadgeText').textContent =
+      currentRole === 'owner'
+        ? '👑 ROLE: OWNER (ခုံအလိုက်စာရင်း/အတန်းအလိုက်စာရင်း/ဆရာမ/ကြော်ညာ/နှုန်းထား အပြည့်အဝ ကြည့်ရှုပြင်ဆင်ခွင့်)'
+        : '🛡️ ROLE: ADMIN (လျှောက်လွှာစစ်ဆေးပြင်ဆင်ခွင့်)';
+
+    const ownerOnlyBtns = [
+      'tabSeatMapOwnerBtn',
+      'tabPendingByGradeBtn',
+      'tabApprovedByGradeBtn',
+      'tabTeachersBtn',
+      'tabAdsBtn',
+      'tabSettingsBtn'
+    ];
+
+    if(currentRole === 'owner'){
+      ownerOnlyBtns.forEach(id => document.getElementById(id).style.display = 'inline-block');
+      applySiteSettings(data.settings);
+      renderTeachersEditor();
+      populateOwnerSettingsForm(data.settings);
+      renderAdsManager();
+      renderOwnerSeatMap();
+      renderOwnerGradeLists();
+    } else {
+      ownerOnlyBtns.forEach(id => document.getElementById(id).style.display = 'none');
+      switchDashTab('admissions');
+    }
+
+    renderAdminAdmissions();
+    msg.textContent = '';
+  } catch(e){
+    msg.textContent = 'ချိတ်ဆက်မှု အမှားရှိနေပါသည်။';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderOwnerSeatMap(){
+  if(currentRole !== 'owner') return;
+  const wrap = document.getElementById('seatMapOwnerContainer');
+  wrap.innerHTML = '';
+
+  for(let g = 1; g <= 5; g++){
+    const approvedInGrade = cachedAdmissions.filter(a => Number(a.grade) === g && a.status === 'approved');
+    const bySeat = {};
+    approvedInGrade.forEach(a => { bySeat[Number(a.seat)] = a; });
+
+    const slotsHtml = [];
+    for(let s = 1; s <= totalSeats; s++){
+      const side = s <= 15 ? 'ကျား' : 'မ';
+      const student = bySeat[s];
+      if(student){
+        slotsHtml.push(`
+          <div class="seat-slot-card occupied">
+            <div><strong>ခုံ ${s} (${side})</strong> • <span style="color:var(--rose);font-weight:800">မရှိပါ</span></div>
+            <div style="margin-top:4px;font-weight:700;color:var(--navy)">${esc(student.studentName)}</div>
+            <div style="color:#1e3a8a;font-weight:700">${esc(student.admissionId)}</div>
+          </div>
+        `);
+      } else {
+        slotsHtml.push(`
+          <div class="seat-slot-card vacant">
+            <div><strong>ခုံ ${s} (${side})</strong> • <span style="color:#065f46;font-weight:800">ရှိသည်</span></div>
+            <div style="margin-top:4px;color:var(--muted)">လွတ်နေသည်</div>
+          </div>
+        `);
+      }
+    }
+
+    const box = document.createElement('div');
+    box.className = 'grade-group-box';
+    box.innerHTML = `
+      <div class="grade-group-title">
+        <span>🪑 တန်း (${g}) — ခုံ ၁ မှ ၃၀ အခြေအနေ</span>
+        <span class="grade-count-pill">ရှိသည် ${30 - approvedInGrade.length} / မရှိပါ ${approvedInGrade.length}</span>
+      </div>
+      <div class="seat-map-table">${slotsHtml.join('')}</div>
+    `;
+    wrap.appendChild(box);
+  }
+}
+
+function buildStudentRecordCard(rec, showActions = true){
+  const docs = [
+    rec.photoUrl ? `<a class="doc-chip" href="${rec.photoUrl}" target="_blank" rel="noopener">📷 ဓာတ်ပုံ</a>` : '',
+    rec.birthCertUrl ? `<a class="doc-chip" href="${rec.birthCertUrl}" target="_blank" rel="noopener">📄 မွေးစာရင်း</a>` : '',
+    rec.householdUrl ? `<a class="doc-chip" href="${rec.householdUrl}" target="_blank" rel="noopener">🏠 သန်းခေါင်စာရင်း</a>` : '',
+    rec.reportCardUrl ? `<a class="doc-chip" href="${rec.reportCardUrl}" target="_blank" rel="noopener">🎓 အောင်လက်မှတ်/TC</a>` : '',
+    rec.receiptUrl ? `<a class="doc-chip" href="${rec.receiptUrl}" target="_blank" rel="noopener">💳 ငွေလွှဲပြေစာ</a>` : ''
+  ].filter(Boolean).join('');
+
+  const actionsHtml = showActions ? `
+    <div class="adm-btns">
+      <button type="button" class="sm-btn sm-approve" onclick="quickUpdateRow(${rec.rowNumber}, {status:'approved'})">✅ အတည်ပြု & Email ပို့</button>
+      <button type="button" class="sm-btn sm-reject" onclick="quickUpdateRow(${rec.rowNumber}, {status:'rejected'})">❌ ပယ်ချ</button>
+      <button type="button" class="sm-btn sm-edit" onclick="toggleEditDrawer('adm_${rec.rowNumber}')">✏️ ပြင်ဆင်ရန်</button>
+      <button type="button" class="sm-btn sm-delete" onclick="deleteRow(${rec.rowNumber})">🗑️ ဖျက်ရန်</button>
+    </div>
+    <div class="edit-drawer" id="drawer_adm_${rec.rowNumber}">
+      <div class="form-grid">
+        <div class="form-group"><label>ကျောင်းသားအမည်</label><input type="text" id="edName_${rec.rowNumber}" class="input-field" value="${esc(rec.studentName)}"></div>
+        <div class="form-group"><label>အဘအမည်</label><input type="text" id="edFather_${rec.rowNumber}" class="input-field" value="${esc(rec.fatherName)}"></div>
+        <div class="form-group"><label>ဖုန်းနံပါတ်</label><input type="text" id="edPhone_${rec.rowNumber}" class="input-field" value="${esc(rec.parentPhone)}"></div>
+        <div class="form-group"><label>Email</label><input type="text" id="edEmail_${rec.rowNumber}" class="input-field" value="${esc(rec.studentEmail)}"></div>
+        <div class="form-group"><label>အတန်း (1-5)</label><input type="number" id="edGrade_${rec.rowNumber}" class="input-field" value="${rec.grade}"></div>
+        <div class="form-group"><label>ခုံအမှတ် (1-30)</label><input type="number" id="edSeat_${rec.rowNumber}" class="input-field" value="${rec.seat}"></div>
+        <div class="form-group"><label>ကျောင်းကြေး (MMK)</label><input type="number" id="edAmount_${rec.rowNumber}" class="input-field" value="${rec.amount}"></div>
+      </div>
+      <button type="button" class="action-btn" style="margin-top:10px" onclick="saveRowEdits(${rec.rowNumber})">ပြင်ဆင်မှု သိမ်းဆည်းရန်</button>
+    </div>
+  ` : '';
+
+  return `
+    <div class="adm-record">
+      <div class="adm-record-head">
+        <strong>${esc(rec.studentName)}</strong>
+        <span class="adm-id-pill">${esc(rec.admissionId)}</span>
+        <span class="adm-contact-pill">📞 ${esc(rec.parentPhone || '—')}</span>
+        <span class="adm-email-pill">✉️ ${esc(rec.studentEmail || '—')}</span>
+        <span class="${esc(rec.status)}" style="font-weight:700;margin-left:auto">${esc(rec.status.toUpperCase())}</span>
+      </div>
+      <div style="font-size:.88rem;color:#475569">
+        တန်း <b>${rec.grade}</b> | ခုံအမှတ် <b>${rec.seat}</b> (${esc(rec.gender)}) | ကျောင်းကြေး: <b>${Number(rec.amount).toLocaleString()} MMK</b> (${esc(rec.payMethod)})<br>
+        အဘ: ${esc(rec.fatherName)} | အမိ: ${esc(rec.motherName)} | လိပ်စာ: ${esc(rec.address)} ${rec.transactionNote ? '| Trans: ' + esc(rec.transactionNote) : ''}
+      </div>
+      <div class="doc-links">${docs || '<small>ဖိုင်တွဲမပါပါ</small>'}</div>
+      ${actionsHtml}
+    </div>
+  `;
+}
+
+function renderOwnerGradeLists(){
+  if(currentRole !== 'owner') return;
+
+  const pendingWrap = document.getElementById('pendingByGradeContainer');
+  const approvedWrap = document.getElementById('approvedByGradeContainer');
+  pendingWrap.innerHTML = '';
+  approvedWrap.innerHTML = '';
+
+  for(let g = 1; g <= 5; g++){
+    const pendingList = cachedAdmissions.filter(a => Number(a.grade) === g && a.status === 'pending');
+    const approvedList = cachedAdmissions.filter(a => Number(a.grade) === g && a.status === 'approved')
+      .sort((a, b) => Number(a.seat) - Number(b.seat));
+
+    const pBox = document.createElement('div');
+    pBox.className = 'grade-group-box';
+    pBox.innerHTML = `
+      <div class="grade-group-title">
+        <span>⏳ တန်း (${g}) — လာအပ်ထားသူများ</span>
+        <span class="grade-count-pill">${pendingList.length} ဦး</span>
+      </div>
+      ${pendingList.length ? pendingList.map(r => buildStudentRecordCard(r, true)).join('') : '<p style="font-size:.88rem;color:var(--muted)">လာအပ်ထားသူ မရှိသေးပါ။</p>'}
+    `;
+    pendingWrap.appendChild(pBox);
+
+    const aBox = document.createElement('div');
+    aBox.className = 'grade-group-box';
+    aBox.innerHTML = `
+      <div class="grade-group-title">
+        <span>✅ တန်း (${g}) — လက်ခံပြီးသား ကျောင်းသားများ</span>
+        <span class="grade-count-pill">${approvedList.length} ဦး</span>
+      </div>
+      ${approvedList.length ? approvedList.map(r => buildStudentRecordCard(r, true)).join('') : '<p style="font-size:.88rem;color:var(--muted)">လက်ခံပြီးသူ မရှိသေးပါ။</p>'}
+    `;
+    approvedWrap.appendChild(aBox);
+  }
+}
+
+// === OWNER MULTI-AD CRUD ===
+function renderAdsManager(){
+  const listEl = document.getElementById('adsManageList');
+  listEl.innerHTML = '';
+  if(cachedAds.length === 0){
+    listEl.innerHTML = '<p>ကြော်ညာ မရှိသေးပါ။ အပေါ်မှ ကြော်ညာအသစ် ထည့်နိုင်ပါသည်။</p>';
+    return;
+  }
+
+  cachedAds.forEach(ad => {
+    const div = document.createElement('div');
+    div.className = 'adm-record';
+    div.innerHTML = `
+      <div class="adm-record-head">
+        <strong>[${esc(ad.badge)}] ${esc(ad.title)}</strong>
+        <span style="font-weight:700;color:${ad.active ? 'var(--emerald)' : 'var(--rose)'};margin-left:auto">
+          ${ad.active ? '● ACTIVE (ပြသနေသည်)' : '○ HIDDEN (ပိတ်ထားသည်)'}
+        </span>
+      </div>
+      <p style="font-size:.88rem;color:var(--muted)">${esc(ad.description)}</p>
+      <div class="adm-btns">
+        <button type="button" class="sm-btn sm-approve" onclick="toggleAdActive(${ad.rowNumber}, ${!ad.active})">
+          ${ad.active ? '🙈 ခေတ္တပိတ်ရန်' : '👁️ ပြန်ဖွင့်ရန်'}
+        </button>
+        <button type="button" class="sm-btn sm-edit" onclick="toggleEditDrawer('ad_${ad.rowNumber}')">✏️ ပြင်ဆင်ရန်</button>
+        <button type="button" class="sm-btn sm-delete" onclick="deleteAdRow(${ad.rowNumber})">🗑️ ဖျက်ရန်</button>
+      </div>
+      <div class="edit-drawer" id="drawer_ad_${ad.rowNumber}">
+        <div class="form-grid">
+          <div class="form-group"><label>Badge</label><input type="text" id="edAdBadge_${ad.rowNumber}" class="input-field" value="${esc(ad.badge)}"></div>
+          <div class="form-group"><label>ခေါင်းစဉ်</label><input type="text" id="edAdTitle_${ad.rowNumber}" class="input-field" value="${esc(ad.title)}"></div>
+          <div class="form-group full"><label>စာသား</label><input type="text" id="edAdDesc_${ad.rowNumber}" class="input-field" value="${esc(ad.description)}"></div>
+          <div class="form-group"><label>ဓာတ်ပုံ Link</label><input type="text" id="edAdImg_${ad.rowNumber}" class="input-field" value="${esc(ad.imageUrl)}"></div>
+          <div class="form-group"><label>Link</label><input type="text" id="edAdLink_${ad.rowNumber}" class="input-field" value="${esc(ad.linkUrl)}"></div>
+          <div class="form-group"><label>ခလုတ်စာသား</label><input type="text" id="edAdLinkText_${ad.rowNumber}" class="input-field" value="${esc(ad.linkText)}"></div>
+        </div>
+        <button type="button" class="action-btn" style="margin-top:10px" onclick="saveAdEdits(${ad.rowNumber}, ${ad.active})">ကြော်ညာ ပြင်ဆင်ချက် သိမ်းရန်</button>
+      </div>
+    `;
+    listEl.appendChild(div);
+  });
+}
+
+async function addNewAd(){
+  const title = document.getElementById('newAdTitle').value.trim();
+  const description = document.getElementById('newAdDesc').value.trim();
+  if(!title || !description){
+    alert('ကြော်ညာခေါင်းစဉ်နှင့် စာသားကို ဖြည့်ပါ။'); return;
+  }
+
+  const ad = {
+    badge: document.getElementById('newAdBadge').value.trim() || 'ကြော်ညာ',
+    title,
+    description,
+    imageUrl: document.getElementById('newAdImg').value.trim(),
+    linkUrl: document.getElementById('newAdLink').value.trim() || '#booking',
+    linkText: document.getElementById('newAdLinkText').value.trim() || 'ကြည့်ရန်',
+    active: true
+  };
+
+  const btn = document.getElementById('addAdBtn');
+  btn.disabled = true;
+
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'addAd', password: activePassword, ad })
+    });
+    const data = await res.json();
+    if(data.status === 'success'){
+      alert('ကြော်ညာအသစ် တင်ပြီးပါပြီ။');
+      document.getElementById('newAdTitle').value = '';
+      document.getElementById('newAdDesc').value = '';
+      document.getElementById('newAdImg').value = '';
+      loginDashboard();
+      initApp();
+    } else {
+      alert(data.message || 'တင်၍ မရပါ။');
+    }
+  } catch(e){
+    alert('ချိတ်ဆက်မှု အမှားရှိနေပါသည်။');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function toggleAdActive(rowNumber, nextActive){
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'updateAd', password: activePassword, rowNumber, ad: { active: nextActive } })
+    });
+    const data = await res.json();
+    if(data.status === 'success'){
+      loginDashboard();
+      initApp();
+    }
+  } catch(e){ alert('အမှားရှိနေပါသည်။'); }
+}
+
+async function saveAdEdits(rowNumber, active){
+  const ad = {
+    badge: document.getElementById('edAdBadge_' + rowNumber).value.trim(),
+    title: document.getElementById('edAdTitle_' + rowNumber).value.trim(),
+    description: document.getElementById('edAdDesc_' + rowNumber).value.trim(),
+    imageUrl: document.getElementById('edAdImg_' + rowNumber).value.trim(),
+    linkUrl: document.getElementById('edAdLink_' + rowNumber).value.trim(),
+    linkText: document.getElementById('edAdLinkText_' + rowNumber).value.trim(),
+    active
+  };
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'updateAd', password: activePassword, rowNumber, ad })
+    });
+    const data = await res.json();
+    if(data.status === 'success'){
+      alert('ကြော်ညာ ပြင်ဆင်ပြီးပါပြီ။');
+      loginDashboard();
+      initApp();
+    }
+  } catch(e){ alert('အမှားရှိနေပါသည်။'); }
+}
+
+async function deleteAdRow(rowNumber){
+  if(!confirm('ဤကြော်ညာကို ဖျက်မှာ သေချာပါသလား?')) return;
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'deleteAd', password: activePassword, rowNumber })
+    });
+    const data = await res.json();
+    if(data.status === 'success'){
+      loginDashboard();
+      initApp();
+    }
+  } catch(e){ alert('အမှားရှိနေပါသည်။'); }
+}
+
+// === OWNER SETTINGS & ADMISSIONS ===
+function populateOwnerSettingsForm(s){
+  if(!s) return;
+  document.getElementById('setSchoolName').value = s.schoolName || '';
+  document.getElementById('setTagline').value = s.tagline || '';
+  document.getElementById('setHeroTitle').value = s.heroTitle || '';
+  document.getElementById('setHeroSubtitle').value = s.heroSubtitle || '';
+  document.getElementById('setPhone').value = s.phone || '';
+  document.getElementById('setEmail').value = s.email || '';
+  document.getElementById('setAddress').value = s.address || '';
+  document.getElementById('setHours').value = s.hours || '';
+  document.getElementById('setFee1').value = s.fee1 || 50000;
+  document.getElementById('setFee2').value = s.fee2 || 50000;
+  document.getElementById('setFee3').value = s.fee3 || 55000;
+  document.getElementById('setFee4').value = s.fee4 || 55000;
+  document.getElementById('setFee5').value = s.fee5 || 60000;
+  document.getElementById('setKpay').value = s.kpay || '';
+  document.getElementById('setWavepay').value = s.wavepay || '';
+  document.getElementById('setAyapay').value = s.ayapay || '';
+  document.getElementById('setBankInfo').value = s.bankInfo || '';
+  document.getElementById('setOwnerPass').value = s.ownerPassword || '';
+  document.getElementById('setAdminPass').value = s.adminPassword || '';
+}
+
+async function saveOwnerSettings(){
+  const btn = document.getElementById('saveSettingsBtn');
+  btn.disabled = true;
+
+  const updatedSettings = {
+    schoolName: document.getElementById('setSchoolName').value.trim(),
+    tagline: document.getElementById('setTagline').value.trim(),
+    heroTitle: document.getElementById('setHeroTitle').value.trim(),
+    heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
+    phone: document.getElementById('setPhone').value.trim(),
+    email: document.getElementById('setEmail').value.trim(),
+    address: document.getElementById('setAddress').value.trim(),
+    hours: document.getElementById('setHours').value.trim(),
+    fee1: Number(document.getElementById('setFee1').value || 0),
+    fee2: Number(document.getElementById('setFee2').value || 0),
+    fee3: Number(document.getElementById('setFee3').value || 0),
+    fee4: Number(document.getElementById('setFee4').value || 0),
+    fee5: Number(document.getElementById('setFee5').value || 0),
+    kpay: document.getElementById('setKpay').value.trim(),
+    wavepay: document.getElementById('setWavepay').value.trim(),
+    ayapay: document.getElementById('setAyapay').value.trim(),
+    bankInfo: document.getElementById('setBankInfo').value.trim(),
+    ownerPassword: document.getElementById('setOwnerPass').value.trim(),
+    adminPassword: document.getElementById('setAdminPass').value.trim()
+  };
+
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveSettings', password: activePassword, settings: updatedSettings })
+    });
+    const result = await res.json();
+    if(result.status === 'success'){
+      alert('ပြင်ဆင်ချက်များ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။');
+      applySiteSettings(updatedSettings);
+      if(updatedSettings.ownerPassword){
+        activePassword = updatedSettings.ownerPassword;
+      }
+    } else {
+      alert(result.message || 'သိမ်းဆည်း၍ မရပါ။');
+    }
+  } catch(e){
+    alert('ချိတ်ဆက်မှု အမှားရှိနေပါသည်။');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderAdminAdmissions(){
+  const container = document.getElementById('admissionsContainer');
+  container.innerHTML = '';
+
+  if(cachedAdmissions.length === 0){
+    container.innerHTML = '<p>ကျောင်းအပ်စာရင်း မရှိသေးပါ။</p>';
+    return;
+  }
+
+  container.innerHTML = [...cachedAdmissions].reverse().map(rec => buildStudentRecordCard(rec, true)).join('');
+}
+
+function toggleEditDrawer(key){
+  document.getElementById('drawer_' + key).classList.toggle('open');
+}
+
+function saveRowEdits(row){
+  quickUpdateRow(row, {
+    studentName: document.getElementById('edName_' + row).value.trim(),
+    fatherName: document.getElementById('edFather_' + row).value.trim(),
+    parentPhone: document.getElementById('edPhone_' + row).value.trim(),
+    studentEmail: document.getElementById('edEmail_' + row).value.trim(),
+    grade: Number(document.getElementById('edGrade_' + row).value),
+    seat: Number(document.getElementById('edSeat_' + row).value),
+    amount: Number(document.getElementById('edAmount_' + row).value)
+  });
+}
+
+async function quickUpdateRow(rowNumber, fields){
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action: 'updateAdmission', password: activePassword, rowNumber }, fields))
+    });
+    const data = await res.json();
+    if(data.status === 'success'){
+      if(data.message) alert(data.message);
+      loginDashboard();
+      initApp();
+    } else {
+      alert(data.message || 'ပြင်ဆင်၍ မရပါ။');
+    }
+  } catch(e){
+    alert('ချိတ်ဆက်မှု အမှားရှိနေပါသည်။');
+  }
+}
+
+async function deleteRow(rowNumber){
+  if(!confirm('ဤကျောင်းသားစာရင်းကို အပြီးတိုင် ဖျက်မှာ သေချာပါသလား?')) return;
+  try{
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'deleteAdmission', password: activePassword, rowNumber })
+    });
+    const data = await res.json();
+    if(data.status === 'success'){
+      loginDashboard();
+      initApp();
+    } else {
+      alert(data.message || 'ဖျက်၍ မရပါ။');
+    }
+  } catch(e){
+    alert('ချိတ်ဆက်မှု အမှားရှိနေပါသည်။');
+  }
+}
+
+function esc(str){
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.querySelectorAll('#mobileMenu a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+});
+
+initApp();
+</script>
+</body>
+</html>
