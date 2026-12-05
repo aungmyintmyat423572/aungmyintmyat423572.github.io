@@ -87,7 +87,7 @@ textarea{resize:vertical}
 
   <section id="viewLogin" class="card hidden">
     <h2>ဝင်ရောက်ရန်</h2>
-    <p class="muted">ပထမဆုံးအကြိမ် ဝင်ရောက်သူတိုင်း ပတ်စပေါ့ <b>Myanmar</b> ဖြင့် ဝင်ပါ။ ဝင်ပြီးနောက် ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်နိုင်ပါသည်။ ကိုယ်ပိုင်ပတ်စပေါ့ ရှိပြီးသားဆိုလျှင် ၎င်းဖြင့် ဝင်ပါ။</p>
+    <p class="muted">ပထမဆုံးအကြိမ် ဝင်ရောက်သူတိုင်း ပတ်စပေါ့ <b></b> ဖြင့် ဝင်ပါ။ ဝင်ပြီးနောက် ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်နိုင်ပါသည်။ ကိုယ်ပိုင်ပတ်စပေါ့ ရှိပြီးသားဆိုလျှင် ၎င်းဖြင့် ဝင်ပါ။</p>
     <input type="password" id="loginPw" placeholder="ပတ်စပေါ့" autocomplete="current-password">
     <div class="row" style="margin-top:12px"><button class="btn" id="btnLogin">ဝင်မည်</button></div>
     <div id="loginMsg" class="msg"></div>
@@ -399,7 +399,7 @@ function refreshEditorMode(){
   show('boxChg', !state.isNew);
   if(state.isNew){
     show('sharePanel',false);
-    setStatus('Myanmar ဖြင့် ဝင်ထားသည်။ အချက်အလက်ဖြည့်ပြီး ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်ကာ သိမ်းပါ။');
+    setStatus(' ဖြင့် ဝင်ထားသည်။ အချက်အလက်ဖြည့်ပြီး ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်ကာ သိမ်းပါ။');
   } else {
     updateShare(state.id);
     setStatus('');
@@ -647,7 +647,7 @@ async function doLogin(){
     $('loginPw').value = '';
     setMsg('loginMsg','');
   }catch(e){
-    if(e && e.message === 'NOTFOUND') setMsg('loginMsg','ပတ်စပေါ့ မှားနေသည် (သို့) CV မတွေ့ပါ။ ပထမဆုံးအကြိမ်ဆိုလျှင် Myanmar ဖြင့် ဝင်ပါ။','err');
+    if(e && e.message === 'NOTFOUND') setMsg('loginMsg','ပတ်စပေါ့ မှားနေသည် (သို့) CV မတွေ့ပါ။ ပထမဆုံးအကြိမ်ဆိုလျှင်  ဖြင့် ဝင်ပါ။','err');
     else setMsg('loginMsg', errText(e), 'err');
   }finally{
     btn.disabled = false;
