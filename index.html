@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>ကိုယ်ရေးရာဇဝင်အကျဉ်း</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#4f46e5;--p2:#7c3aed;--ink:#1e1b3a;--mut:#6b7090;--line:#e3e5f3;--bg:#f1f2fa}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Myanmar','Padauk','Myanmar Text',sans-serif;line-height:1.75}
+.hidden{display:none!important}
+.hero{background:linear-gradient(135deg,var(--p) 0%,var(--p2) 100%);color:#fff;padding:30px 16px 56px;text-align:center;border-radius:0 0 28px 28px}
+.heroIn{max-width:860px;margin:0 auto}
+.logo{width:56px;height:56px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(255,255,255,.2);border-radius:16px}
+.hero h1{margin:0;font-size:24px;font-weight:700}
+.hero p{margin:6px 0 0;font-size:14px;opacity:.9}
+.wrap{max-width:860px;margin:-30px auto 0;padding:0 14px 24px;position:relative}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(60,60,130,.08);border:1px solid var(--line)}
+h2{margin:0 0 8px;font-size:18px;color:var(--ink)}
+.muted{color:var(--mut);font-size:14px;margin:0 0 12px}
+input[type=text],input[type=password],textarea{width:100%;padding:11px 13px;border:1.5px solid #d3d6ea;border-radius:12px;font:inherit;font-size:15px;background:#fafaff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(79,70,229,.15);background:#fff}
+textarea{resize:vertical}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:14px;color:#454a6b;margin-bottom:3px}
+.file{display:none}
+.pw2{margin-top:8px}
+.btn{display:inline-block;padding:11px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 4px 12px rgba(79,70,229,.3);text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#eceefa;color:var(--ink);box-shadow:none}
+.btn.small{padding:7px 14px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.center{justify-content:center}
+.between{justify-content:space-between}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em;color:#454a6b}
+.msg.err{color:#b42318}
+.msg.ok{color:#067647}
+.banner{background:#fff4d6;border:1px solid #f0d58a;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+#linkOut{flex:1;min-width:0;font-size:14px}
+.qrFrame{margin:16px auto;padding:16px 16px 12px;max-width:300px;background:#fff;border:2px solid var(--line);border-radius:20px;text-align:center}
+.qrBox{display:flex;justify-content:center}
+.qrBox canvas{width:260px;max-width:100%;height:auto;display:block}
+.qrCap{font-size:13px;color:var(--mut);margin-top:8px}
+.cvScroll{overflow-x:auto;margin-bottom:14px}
+.cv{background:#fff;color:#222;padding:44px 48px 56px;font-size:15px;line-height:1.8;border:1px solid #d9dbe8;border-radius:4px;width:100%;max-width:794px;margin:0 auto;box-shadow:0 6px 20px rgba(60,60,130,.12)}
+.cvTitle{text-align:center;font-weight:700;font-size:18px;margin:0 0 6px}
+.cvPhotoRow{display:flex;justify-content:flex-end;margin-bottom:18px}
+.cvPhoto{width:104px;height:110px;border:1px solid #555;background:#fff;overflow:hidden}
+.cvPhoto img{width:100%;height:100%;display:block;object-fit:cover}
+.cvRow{display:grid;grid-template-columns:minmax(110px,34%) 22px 1fr;align-items:end;margin:0 0 14px}
+.cvLbl{padding-bottom:1px}
+.cvDash{text-align:center}
+.cvVal{border-bottom:1px dotted #444;min-height:1.8em;white-space:pre-wrap;word-break:break-word;padding:0 4px}
+.cvSign{margin-top:54px;display:flex;flex-direction:column;align-items:flex-end}
+.cvSign .line{width:210px;height:34px;border-bottom:1px dotted #444;margin-top:2px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+@media (max-width:520px){
+  .cv{padding:26px 16px 36px;font-size:14px}
+  .cvPhoto{width:84px;height:90px}
+  .cvRow{grid-template-columns:minmax(96px,36%) 16px 1fr;margin-bottom:11px}
+  .hero h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="heroIn">
+    <div class="logo">📄</div>
+    <h1>ကိုယ်ရေးရာဇဝင်အကျဉ်း</h1>
+    <p>အချက်အလက်ဖြည့် · လင့်နှင့် QR ဖြင့် လွယ်ကူစွာ မျှဝေပါ</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div id="banner" class="banner hidden"></div>
+
+  <section id="viewLogin" class="card hidden">
+    <h2>ဝင်ရောက်ရန်</h2>
+    <p class="muted">ပထမဆုံးအကြိမ် ဝင်ရောက်သူတိုင်း ပတ်စပေါ့ <b>Myanmar</b> ဖြင့် ဝင်ပါ။ ဝင်ပြီးနောက် ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်နိုင်ပါသည်။ ကိုယ်ပိုင်ပတ်စပေါ့ ရှိပြီးသားဆိုလျှင် ၎င်းဖြင့် ဝင်ပါ။</p>
+    <input type="password" id="loginPw" placeholder="ပတ်စပေါ့" autocomplete="current-password">
+    <div class="row" style="margin-top:12px"><button class="btn" id="btnLogin">ဝင်မည်</button></div>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <section id="viewMsg" class="card hidden">
+    <p id="viewMsgText" style="margin:0 0 12px"></p>
+    <a class="btn" id="homeLink" href="#">ပင်မစာမျက်နှာသို့</a>
+  </section>
+
+  <section id="viewEditor" class="hidden">
+    <div class="card">
+      <div class="row between">
+        <h2>အချက်အလက် ဖြည့်ရန်</h2>
+        <button class="btn small ghost" id="btnLogout">ထွက်မည်</button>
+      </div>
+      <div class="fld">
+        <span>ပရိုဖိုင်ဓာတ်ပုံ</span>
+        <div class="row">
+          <label class="btn small" for="photoIn">ဓာတ်ပုံ ရွေးရန်</label>
+          <button class="btn small ghost" id="btnPhotoDel" type="button">ဓာတ်ပုံ ဖယ်ရန်</button>
+        </div>
+        <input type="file" id="photoIn" class="file" accept="image/*">
+      </div>
+      <div id="formFields"></div>
+    </div>
+
+    <div class="card hidden" id="boxNew">
+      <h2>ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်ပြီး သိမ်းရန်</h2>
+      <p class="muted">ဤပတ်စပေါ့ဖြင့် နောက်ထပ် ပြန်ဝင်ပြင်နိုင်ပြီး လင့်နှင့် QR ကိုလည်း ဤပတ်စပေါ့ အပေါ် မူတည်၍ ထုတ်ပေးပါမည်။</p>
+      <input type="password" id="setPw" placeholder="ပတ်စပေါ့အသစ် (အနည်းဆုံး ၄ လုံး)" autocomplete="new-password" maxlength="64">
+      <input type="password" id="setPw2" class="pw2" placeholder="ပတ်စပေါ့ ထပ်ရိုက်ပါ" autocomplete="new-password" maxlength="64">
+      <div class="row" style="margin-top:12px"><button class="btn" id="btnSaveNew">သိမ်းမည်</button></div>
+    </div>
+
+    <div class="card hidden" id="boxSave">
+      <button class="btn" id="btnSave">သိမ်းမည်</button>
+    </div>
+
+    <div class="card hidden" id="boxChg">
+      <h2>ပတ်စပေါ့ ပြောင်းရန်</h2>
+      <p class="muted">ပတ်စပေါ့ပြောင်းလျှင် လင့်နှင့် QR အသစ် ပြောင်းသွားပါမည်။ အဟောင်းလင့်သည် မရတော့ပါ။</p>
+      <input type="password" id="chgPw" placeholder="ပတ်စပေါ့အသစ်" autocomplete="new-password" maxlength="64">
+      <input type="password" id="chgPw2" class="pw2" placeholder="ပတ်စပေါ့အသစ် ထပ်ရိုက်ပါ" autocomplete="new-password" maxlength="64">
+      <div class="row" style="margin-top:12px"><button class="btn" id="btnChg">ပတ်စပေါ့ ပြောင်းမည်</button></div>
+    </div>
+
+    <div id="status" class="msg"></div>
+  </section>
+
+  <section id="cvSection" class="hidden">
+    <div class="cvScroll"><div id="cv" class="cv"></div></div>
+  </section>
+
+  <section id="pubBox" class="card hidden">
+    <a class="btn" id="pubLink" href="#">ကိုယ်ပိုင် CV ဖန်တီးရန် / ပြင်ရန် ဝင်မည်</a>
+  </section>
+
+  <section id="sharePanel" class="card hidden">
+    <h2>မျှဝေရန်</h2>
+    <div class="row">
+      <input type="text" id="linkOut" readonly>
+      <button class="btn small" id="btnCopy">ကူးယူ</button>
+      <a class="btn small ghost" id="btnOpen" href="#" target="_blank" rel="noopener">ဖွင့်ကြည့်</a>
+    </div>
+    <div class="qrFrame">
+      <div id="qr" class="qrBox"></div>
+      <div class="qrCap">QR ကို ကင်မရာဖြင့် စကန်ဖတ်ပါ</div>
+    </div>
+    <div class="row center">
+      <button class="btn" id="btnImg">CV ကို ပုံအဖြစ် ဒေါင်းလုဒ်</button>
+      <button class="btn ghost" id="btnQrImg">QR ကို ဒေါင်းလုဒ်</button>
+    </div>
+    <div id="shareNote" class="msg"></div>
+  </section>
+
+  <footer class="foot">© ကိုယ်ရေးရာဇဝင်အကျဉ်း</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+const DB_URL = "https://myanmar-17f21-default-rtdb.firebaseio.com";
+const DEFAULT_PW = "Myanmar";
+const CV_TITLE = "ကိုယ်ရေးရာဇဝင်အကျဉ်း";
+const SIGN_LABEL = "လျှောက်ထားသူ၏ ဆိုင်ရာလက်မှတ်";
+
+const FIELDS = [
+  {k:'name',l:'အမည်'},
+  {k:'father',l:'အဖအမည်'},
+  {k:'nrc',l:'မှတ်ပုံတင်အမှတ်'},
+  {k:'dob',l:'မွေးသက္ကရာဇ်'},
+  {k:'race',l:'လူမျိုး'},
+  {k:'religion',l:'ဘာသာ'},
+  {k:'marital',l:'အိမ်ထောင် ရှိ/မရှိ'},
+  {k:'gender',l:'ကျား/မ'},
+  {k:'height',l:'အရပ်အမြင့်'},
+  {k:'weight',l:'ကိုယ်အလေးချိန်'},
+  {k:'blood',l:'သွေးအုပ်စု'},
+  {k:'edu',l:'ပညာအရည်အချင်း',area:true},
+  {k:'other',l:'အခြားအရည်အချင်း',area:true},
+  {k:'courses',l:'တက်ရောက်ဖူးသည့်သင်တန်း',area:true},
+  {k:'exp',l:'လုပ်ငန်းအတွေ့အကြုံ',area:true},
+  {k:'position',l:'လျှောက်ထားလိုသည့်ရာထူး'},
+  {k:'address',l:'နေရပ်လိပ်စာ',area:true},
+  {k:'phone',l:'ဆက်သွယ်ရန်ဖုန်းနံပါတ်'}
+];
+
+const DB = DB_URL.replace(/\/+$/, '');
+const BASE = location.origin + location.pathname;
+const $ = id => document.getElementById(id);
+
+const store = {
+  get:(s,k)=>{try{return s.getItem(k)}catch(e){return null}},
+  set:(s,k,v)=>{try{s.setItem(k,v)}catch(e){}},
+  del:(s,k)=>{try{s.removeItem(k)}catch(e){}}
+};
+
+const state = {id:null,pw:null,isNew:false,data:emptyData()};
+let dirty = false;
+const formEls = {};
+const cvEls = {};
+
+function emptyData(){
+  const f={};
+  FIELDS.forEach(x=>f[x.k]='');
+  return {fields:f,photo:''};
+}
+
+function normalize(rec){
+  const d=emptyData();
+  if(rec&&rec.fields&&typeof rec.fields==='object'){
+    FIELDS.forEach(f=>{
+      if(typeof rec.fields[f.k]==='string')d.fields[f.k]=rec.fields[f.k];
+    });
+  }
+  if(rec&&typeof rec.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(rec.photo)){
+    d.photo=rec.photo;
+  }
+  return d;
+}
+
+function payload(){
+  return {fields:state.data.fields,photo:state.data.photo,updated:Date.now()};
+}
+
+function show(id,on){$(id).classList.toggle('hidden',on===false)}
+function setMsg(id,text,type){
+  const el=$(id);
+  el.textContent=text||'';
+  el.className='msg'+(type?' '+type:'');
+}
+function setStatus(t,type){setMsg('status',t,type)}
+
+function showMsg(text){
+  ['viewLogin','viewEditor','cvSection','pubBox','sharePanel'].forEach(i=>show(i,false));
+  $('viewMsgText').textContent=text;
+  $('homeLink').href=BASE;
+  show('viewMsg',true);
+}
+
+function errText(e){
+  const m=(e&&e.message)?e.message:'';
+  if(m==='SECURE')return 'ဤစာမျက်နှာကို HTTPS ဖြင့် ဖွင့်ရပါမည်။';
+  if(m==='HTTP 401'||m==='HTTP 403')return 'Firebase Rules က ခွင့်မပြုပါ။ Realtime Database > Rules တွင် cv path အတွက် read/write ခွင့်ပြုပြီး Publish လုပ်ပါ။';
+  if(m==='HTTP 404')return 'Firebase Database URL မှားနေသည် သို့မဟုတ် Database မဖန်တီးရသေးပါ။';
+  return 'ဆာဗာနှင့် ချိတ်ဆက်မရပါ။ အင်တာနက်ကို စစ်ပါ။ ('+m+')';
+}
+
+async function dbGet(id){
+  const r=await fetch(DB+'/cv/'+id+'.json',{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return await r.json();
+}
+
+async function dbPut(id,obj){
+  const r=await fetch(DB+'/cv/'+id+'.json',{
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(obj)
+  });
+  if(!r.ok)throw new Error('HTTP '+r.status);
+}
+
+async function dbDel(id){
+  const r=await fetch(DB+'/cv/'+id+'.json',{method:'DELETE'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+}
+
+async function makeId(pw){
+  if(!(window.crypto&&crypto.subtle))throw new Error('SECURE');
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('myanmar-cv:'+pw.normalize('NFC')));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,24);
+}
+
+function buildCV(){
+  const cv=$('cv');
+  cv.innerHTML='';
+  const t=document.createElement('div');
+  t.className='cvTitle';
+  t.textContent=CV_TITLE;
+  cv.appendChild(t);
+
+  const pr=document.createElement('div');pr.className='cvPhotoRow';
+  const pb=document.createElement('div');pb.className='cvPhoto';
+  const im=document.createElement('img');im.alt='';im.style.display='none';
+  pb.appendChild(im);pr.appendChild(pb);cv.appendChild(pr);
+  cvEls._img=im;
+
+  FIELDS.forEach(f=>{
+    const row=document.createElement('div');row.className='cvRow';
+    const lbl=document.createElement('div');lbl.className='cvLbl';lbl.textContent=f.l;
+    const dash=document.createElement('div');dash.className='cvDash';dash.textContent='–';
+    const val=document.createElement('div');val.className='cvVal';
+    row.appendChild(lbl);row.appendChild(dash);row.appendChild(val);
+    cv.appendChild(row);
+    cvEls[f.k]=val;
+  });
+
+  const sign=document.createElement('div');sign.className='cvSign';
+  const st=document.createElement('div');st.textContent=SIGN_LABEL;
+  const ln=document.createElement('div');ln.className='line';
+  sign.appendChild(st);sign.appendChild(ln);cv.appendChild(sign);
+}
+
+function renderCV(){
+  FIELDS.forEach(f=>cvEls[f.k].textContent=state.data.fields[f.k]);
+  const im=cvEls._img;
+  if(state.data.photo){im.src=state.data.photo;im.style.display='block'}
+  else{im.removeAttribute('src');im.style.display='none'}
+}
+
+function buildForm(){
+  const box=$('formFields');
+  box.innerHTML='';
+  FIELDS.forEach(f=>{
+    const wrap=document.createElement('label');wrap.className='fld';
+    const sp=document.createElement('span');sp.textContent=f.l;
+    const el=document.createElement(f.area?'textarea':'input');
+    if(f.area)el.rows=2;else el.type='text';
+    el.autocomplete='off';
+    el.addEventListener('input',()=>{
+      state.data.fields[f.k]=el.value;
+      renderCV();
+      markDirty();
+    });
+    wrap.appendChild(sp);wrap.appendChild(el);
+    box.appendChild(wrap);
+    formEls[f.k]=el;
+  });
+}
+
+function markDirty(){
+  dirty=true;
+  if(state.isNew){
+    store.set(localStorage,'cv_draft',JSON.stringify(state.data));
+    setStatus('မသိမ်းရသေးပါ — ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်ပြီး "သိမ်းမည်" ကိုနှိပ်ပါ။');
+  }else{
+    setStatus('ပြင်ထားသည် — "သိမ်းမည်" ကိုနှိပ်ပါ။');
+  }
+}
+
+function loadDraft(){
+  try{
+    const s=store.get(localStorage,'cv_draft');
+    return s?normalize(JSON.parse(s)):emptyData();
+  }catch(e){return emptyData()}
+}
+
+function resizeImage(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{
+      const W=312,H=330;
+      const c=document.createElement('canvas');c.width=W;c.height=H;
+      const ctx=c.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+      const s=Math.max(W/img.width,H/img.height);
+      const w=img.width*s,h=img.height*s;
+      ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg',0.85));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('IMG'))};
+    img.src=url;
+  });
+}
+
+function openEditor(){
+  show('viewLogin',false);show('viewMsg',false);show('pubBox',false);
+  show('viewEditor',true);show('cvSection',true);
+  FIELDS.forEach(f=>formEls[f.k].value=state.data.fields[f.k]);
+  renderCV();
+  refreshEditorMode();
+}
+
+function refreshEditorMode(){
+  show('boxNew',state.isNew);
+  show('boxSave',!state.isNew);
+  show('boxChg',!state.isNew);
+  if(state.isNew){
+    show('sharePanel',false);
+    setStatus('Myanmar ဖြင့် ဝင်ထားသည်။ အချက်အလက်ဖြည့်ပြီး ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်ကာ သိမ်းပါ။');
+  }else{
+    updateShare(state.id);
+    setStatus('');
+  }
+}
+
+async function login(pw){
+  if(pw===DEFAULT_PW){
+    state.id=null;state.pw=null;state.isNew=true;
+    state.data=loadDraft();
+    dirty=false;
+    store.set(sessionStorage,'cv_pw',pw);
+    openEditor();
+    return;
+  }
+  const id=await makeId(pw);
+  const rec=await dbGet(id);
+  if(!rec)throw new Error('NOTFOUND');
+  state.id=id;state.pw=pw;state.isNew=false;
+  state.data=normalize(rec);
+  dirty=false;
+  store.set(sessionStorage,'cv_pw',pw);
+  openEditor();
+}
+
+function checkNewPw(p1,p2){
+  if(p1.length<4)return 'ပတ်စပေါ့ အနည်းဆုံး ၄ လုံး ရှိရမည်။';
+  if(p1.toLowerCase()===DEFAULT_PW.toLowerCase())return '"Myanmar" ကို ကိုယ်ပိုင်ပတ်စပေါ့အဖြစ် မသုံးရပါ။';
+  if(p1!==p2)return 'ပတ်စပေါ့ နှစ်ခု မတူပါ။';
+  return '';
+}
+
+async function saveNew(){
+  const p1=$('setPw').value.trim(),p2=$('setPw2').value.trim();
+  const bad=checkNewPw(p1,p2);
+  if(bad){setStatus(bad,'err');return}
+  const btn=$('btnSaveNew');btn.disabled=true;
+  setStatus('သိမ်းနေသည်…');
+  try{
+    const id=await makeId(p1);
+    const ex=await dbGet(id);
+    if(ex){setStatus('ဤပတ်စပေါ့ကို အခြားသူ သုံးပြီးသားဖြစ်သည်။ တခြားပတ်စပေါ့ ရွေးပါ။','err');return}
+    await dbPut(id,payload());
+    state.id=id;state.pw=p1;state.isNew=false;dirty=false;
+    store.set(sessionStorage,'cv_pw',p1);
+    store.del(localStorage,'cv_draft');
+    $('setPw').value='';$('setPw2').value='';
+    refreshEditorMode();
+    setStatus('သိမ်းပြီးပါပြီ ✓ လင့်နှင့် QR ကို အောက်တွင် ကြည့်ပါ။','ok');
+  }catch(e){
+    setStatus(errText(e),'err');
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+async function saveExisting(){
+  const btn=$('btnSave');btn.disabled=true;
+  setStatus('သိမ်းနေသည်…');
+  try{
+    await dbPut(state.id,payload());
+    dirty=false;
+    setStatus('သိမ်းပြီးပါပြီ ✓','ok');
+  }catch(e){
+    setStatus(errText(e),'err');
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+async function changePw(){
+  const p1=$('chgPw').value.trim(),p2=$('chgPw2').value.trim();
+  const bad=checkNewPw(p1,p2);
+  if(bad){setStatus(bad,'err');return}
+  if(p1===state.pw){setStatus('လက်ရှိ ပတ်စပေါ့နှင့် တူနေသည်။','err');return}
+  const btn=$('btnChg');btn.disabled=true;
+  setStatus('ပြောင်းနေသည်…');
+  try{
+    const newId=await makeId(p1);
+    const ex=await dbGet(newId);
+    if(ex){setStatus('ဤပတ်စပေါ့ကို အခြားသူ သုံးပြီးသားဖြစ်သည်။ တခြားပတ်စပေါ့ ရွေးပါ။','err');return}
+    await dbPut(newId,payload());
+    const oldId=state.id;
+    state.id=newId;state.pw=p1;dirty=false;
+    store.set(sessionStorage,'cv_pw',p1);
+    try{await dbDel(oldId)}catch(e){}
+    $('chgPw').value='';$('chgPw2').value='';
+    updateShare(newId);
+    setStatus('ပတ်စပေါ့ ပြောင်းပြီးပါပြီ ✓ လင့်နှင့် QR အသစ် ပြောင်းသွားပါပြီ။','ok');
+  }catch(e){
+    setStatus(errText(e),'err');
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+async function showPublic(id){
+  try{
+    const rec=await dbGet(id);
+    if(!rec){showMsg('ဤလင့်ဖြင့် CV မတွေ့ပါ။ (ပိုင်ရှင်က ပတ်စပေါ့ ပြောင်းထားခြင်း ဖြစ်နိုင်သည်)');return}
+    state.data=normalize(rec);
+    renderCV();
+    if(state.data.fields.name)document.title=state.data.fields.name+' - CV';
+    show('viewLogin',false);show('viewEditor',false);show('viewMsg',false);
+    show('cvSection',true);
+    $('pubLink').href=BASE;
+    show('pubBox',true);
+    updateShare(id);
+  }catch(e){
+    showMsg(errText(e));
+  }
+}
+
+function shareLink(id){return BASE+'?u='+id}
+
+function buildQR(text){
+  const box=$('qr');
+  box.innerHTML='';
+  if(typeof qrcode==='undefined'){
+    box.textContent='QR library မရပါ။ အင်တာနက်စစ်ပြီး refresh လုပ်ပါ။';
+    return;
+  }
+  try{
+    const qr=qrcode(0,'M');
+    qr.addData(text);
+    qr.make();
+    const n=qr.getModuleCount();
+    const quiet=4;
+    const cell=Math.max(4,Math.floor(840/(n+quiet*2)));
+    const size=(n+quiet*2)*cell;
+    const canvas=document.createElement('canvas');
+    canvas.width=size;canvas.height=size;
+    const g=canvas.getContext('2d');
+    g.fillStyle='#ffffff';
+    g.fillRect(0,0,size,size);
+    g.fillStyle='#000000';
+    for(let r=0;r<n;r++){
+      for(let k=0;k<n;k++){
+        if(qr.isDark(r,k))g.fillRect((k+quiet)*cell,(r+quiet)*cell,cell,cell);
+      }
+    }
+    canvas.id='qrCanvas';
+    box.appendChild(canvas);
+  }catch(e){
+    box.textContent='QR ထုတ်မရပါ: '+(e&&e.message?e.message:e);
+  }
+}
+
+function updateShare(id){
+  const link=shareLink(id);
+  $('linkOut').value=link;
+  $('btnOpen').href=link;
+  buildQR(link);
+  show('sharePanel',true);
+  if(location.protocol==='file:'){
+    setMsg('shareNote','သတိ: ဤဖိုင်ကို ဖုန်းထဲမှ တိုက်ရိုက်ဖွင့်ထားသည်။ တခြားဖုန်းမှ ဖွင့်ရန် GitHub Pages ပေါ်သို့ upload လုပ်ပါ။','err');
+  }else if(location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+    setMsg('shareNote','သတိ: localhost ဖြင့် ဖွင့်ထားသည်။ တခြားဖုန်းမှ မဖွင့်နိုင်ပါ။ GitHub Pages URL ဖြင့် ဖွင့်ပါ။','err');
+  }else{
+    setMsg('shareNote','');
+  }
+}
+
+async function copyLink(){
+  const el=$('linkOut');
+  let ok=false;
+  try{await navigator.clipboard.writeText(el.value);ok=true}
+  catch(e){
+    try{el.focus();el.select();ok=document.execCommand('copy')}catch(_){}
+  }
+  setMsg('shareNote',ok?'လင့် ကူးယူပြီးပါပြီ ✓':'ကူးမရပါ၊ လင့်ကို ရွေးပြီး ကိုယ်တိုင်ကူးပါ။',ok?'ok':'err');
+}
+
+function saveCanvas(canvas,name){
+  canvas.toBlob(b=>{
+    if(!b){alert('ဖိုင်ထုတ်မရပါ');return}
+    const url=URL.createObjectURL(b);
+    const a=document.createElement('a');
+    a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  },'image/png');
+}
+
+function fileBase(){
+  const n=(state.data.fields.name||'').trim().replace(/[\\\/:*?"<>|]+/g,'').slice(0,40);
+  return 'CV-'+(n||'myanmar');
+}
+
+async function downloadCV(){
+  if(typeof html2canvas==='undefined'){alert('html2canvas library မရပါ၊ အင်တာနက်စစ်ပါ။');return}
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:#fff;z-index:99999;display:flex;align-items:center;justify-content:center;font-size:18px';
+  overlay.textContent='ပုံ ပြင်ဆင်နေသည်…';
+  const holder=document.createElement('div');
+  holder.style.cssText='position:absolute;left:0;top:0;width:794px;z-index:1;background:#fff';
+  const clone=$('cv').cloneNode(true);
+  clone.removeAttribute('id');
+  clone.style.width='794px';
+  clone.style.maxWidth='794px';
+  clone.style.minHeight='1123px';
+  clone.style.margin='0';
+  clone.style.padding='44px 48px 56px';
+  clone.style.fontSize='15px';
+  clone.style.boxShadow='none';
+  clone.style.border='0';
+  clone.style.borderRadius='0';
+  Array.prototype.forEach.call(clone.querySelectorAll('.cvRow'),r=>{
+    r.style.gridTemplateColumns='minmax(110px,34%) 22px 1fr';
+    r.style.marginBottom='14px';
+  });
+  const cp=clone.querySelector('.cvPhoto');
+  if(cp){cp.style.width='104px';cp.style.height='110px'}
+  holder.appendChild(clone);
+  const y=window.scrollY;
+  document.body.appendChild(holder);
+  document.body.appendChild(overlay);
+  window.scrollTo(0,0);
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const canvas=await html2canvas(clone,{
+      scale:2,backgroundColor:'#ffffff',useCORS:true,
+      scrollX:0,scrollY:0,windowWidth:794
+    });
+    saveCanvas(canvas,fileBase()+'.png');
+  }catch(e){
+    alert('ပုံထုတ်မရပါ: '+(e&&e.message?e.message:e));
+  }finally{
+    holder.remove();overlay.remove();
+    window.scrollTo(0,y);
+  }
+}
+
+function downloadQR(){
+  const canvas=$('qrCanvas');
+  if(!canvas){alert('QR မရှိသေးပါ');return}
+  saveCanvas(canvas,'QR-'+fileBase()+'.png');
+}
+
+async function doLogin(){
+  const pw=$('loginPw').value.trim();
+  if(!pw){setMsg('loginMsg','ပတ်စပေါ့ ရိုက်ထည့်ပါ။','err');return}
+  const btn=$('btnLogin');btn.disabled=true;
+  setMsg('loginMsg','စစ်ဆေးနေသည်…');
+  try{
+    await login(pw);
+    $('loginPw').value='';
+    setMsg('loginMsg','');
+  }catch(e){
+    if(e&&e.message==='NOTFOUND')setMsg('loginMsg','ပတ်စပေါ့ မှားနေသည် (သို့) CV မတွေ့ပါ။ ပထမဆုံးအကြိမ်ဆိုလျှင် Myanmar ဖြင့် ဝင်ပါ။','err');
+    else setMsg('loginMsg',errText(e),'err');
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+function bindEvents(){
+  $('btnLogin').addEventListener('click',doLogin);
+  $('loginPw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+  $('btnSaveNew').addEventListener('click',saveNew);
+  $('btnSave').addEventListener('click',saveExisting);
+  $('btnChg').addEventListener('click',changePw);
+  $('btnCopy').addEventListener('click',copyLink);
+  $('btnImg').addEventListener('click',downloadCV);
+  $('btnQrImg').addEventListener('click',downloadQR);
+
+  $('btnLogout').addEventListener('click',()=>{
+    if(dirty&&!confirm('မသိမ်းရသေးသော ပြင်ဆင်ချက်များ ပျောက်သွားနိုင်သည်။ ထွက်မလား?'))return;
+    dirty=false;
+    store.del(sessionStorage,'cv_pw');
+    location.href=BASE;
+  });
+
+  $('photoIn').addEventListener('change',async e=>{
+    const f=e.target.files&&e.target.files[0];
+    if(!f)return;
+    try{
+      state.data.photo=await resizeImage(f);
+      renderCV();
+      markDirty();
+    }catch(err){
+      setStatus('ဓာတ်ပုံ ဖွင့်မရပါ။ အခြားပုံ ရွေးကြည့်ပါ။','err');
+    }
+    e.target.value='';
+  });
+
+  $('btnPhotoDel').addEventListener('click',()=>{
+    state.data.photo='';
+    renderCV();
+    markDirty();
+  });
+
+  window.addEventListener('beforeunload',e=>{
+    if(dirty&&!state.isNew){e.preventDefault();e.returnValue=''}
+  });
+}
+
+async function init(){
+  buildForm();
+  buildCV();
+  bindEvents();
+  renderCV();
+
+  if(location.protocol==='file:'){
+    const b=$('banner');
+    b.textContent='သတိ: ဤဖိုင်ကို ဖုန်းထဲမှ တိုက်ရိုက်ဖွင့်ထားသည်။ တခြားဖုန်းမှ QR ဖြင့် ဖွင့်ရန် GitHub Pages ပေါ်သို့ upload လုပ်ပါ။';
+    show('banner',true);
+  }
+
+  const u=new URLSearchParams(location.search).get('u');
+  if(u!==null){
+    if(/^[a-f0-9]{24}$/.test(u))await showPublic(u);
+    else showMsg('လင့် မမှန်ပါ။');
+    return;
+  }
+
+  const spw=store.get(sessionStorage,'cv_pw');
+  if(spw){
+    try{await login(spw);return}
+    catch(e){store.del(sessionStorage,'cv_pw')}
+  }
+  show('viewLogin',true);
+}
+
+init();
+})();
+</script>
+</body>
+</html>
