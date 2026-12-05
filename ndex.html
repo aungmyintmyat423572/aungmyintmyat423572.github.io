@@ -3,82 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
 <title>ကိုယ်ရေးရာဇဝင်အကျဉ်း</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
 <style>
+:root{--p:#4f46e5;--p2:#7c3aed;--ink:#1e1b3a;--mut:#6b7090;--line:#e3e5f3;--bg:#f1f2fa}
 *{box-sizing:border-box}
-body{margin:0;background:#eef0f4;color:#1f2430;font-family:'Noto Sans Myanmar','Padauk','Myanmar Text',sans-serif;line-height:1.7}
-.wrap{max-width:860px;margin:0 auto;padding:14px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Myanmar','Padauk','Myanmar Text',sans-serif;line-height:1.75}
 .hidden{display:none!important}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-h2{margin:0 0 8px;font-size:18px}
-.muted{color:#5b6475;font-size:14px;margin:0 0 10px}
-input[type=text],input[type=password],textarea{width:100%;padding:10px 12px;border:1px solid #c9ced8;border-radius:8px;font:inherit;background:#fff;color:#1f2430}
+.hero{background:linear-gradient(135deg,var(--p) 0%,var(--p2) 100%);color:#fff;padding:30px 16px 56px;text-align:center;border-radius:0 0 28px 28px}
+.heroIn{max-width:860px;margin:0 auto}
+.logo{width:56px;height:56px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(255,255,255,.2);border-radius:16px}
+.hero h1{margin:0;font-size:24px;font-weight:700}
+.hero p{margin:6px 0 0;font-size:14px;opacity:.9}
+.wrap{max-width:860px;margin:-30px auto 0;padding:0 14px 24px;position:relative}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(60,60,130,.08);border:1px solid var(--line)}
+h2{margin:0 0 8px;font-size:18px;color:var(--ink)}
+.muted{color:var(--mut);font-size:14px;margin:0 0 12px}
+input[type=text],input[type=password],textarea{width:100%;padding:11px 13px;border:1.5px solid #d3d6ea;border-radius:12px;font:inherit;font-size:15px;background:#fafaff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(79,70,229,.15);background:#fff}
 textarea{resize:vertical}
-.fld{display:block;margin-bottom:10px}
-.fld span{display:block;font-size:14px;color:#3b4252;margin-bottom:2px}
-.btn{display:inline-block;padding:10px 16px;border:0;border-radius:8px;background:#2f5bea;color:#fff;font:inherit;cursor:pointer;text-decoration:none}
-.btn.ghost{background:#e6e9f0;color:#1f2430}
-.btn.small{padding:6px 12px;font-size:14px}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:14px;color:#454a6b;margin-bottom:3px}
+.file{display:none}
+.pw2{margin-top:8px}
+.btn{display:inline-block;padding:11px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 4px 12px rgba(79,70,229,.3);text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#eceefa;color:var(--ink);box-shadow:none}
+.btn.small{padding:7px 14px;font-size:14px}
 .btn:disabled{opacity:.6;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.center{justify-content:center}
 .between{justify-content:space-between}
-.msg{font-size:14px;margin-top:8px;min-height:1.4em;color:#3b4252}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em;color:#454a6b}
 .msg.err{color:#b42318}
 .msg.ok{color:#067647}
-.banner{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px}
-#linkOut{flex:1;min-width:0}
-.qrBox{display:flex;justify-content:center;margin:14px 0}
-.qrBox img,.qrBox canvas{max-width:100%;height:auto}
-.pw2{margin-top:8px}
+.banner{background:#fff4d6;border:1px solid #f0d58a;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+#linkOut{flex:1;min-width:0;font-size:14px}
+.qrFrame{margin:16px auto;padding:16px 16px 12px;max-width:300px;background:#fff;border:2px solid var(--line);border-radius:20px;text-align:center}
+.qrBox{display:flex;justify-content:center}
+.qrBox canvas{width:260px;max-width:100%;height:auto;display:block}
+.qrCap{font-size:13px;color:var(--mut);margin-top:8px}
 
-/* CV */
+/* ===== CV စာရွက် (ပုံစံအတိုင်း) ===== */
 .cvScroll{overflow-x:auto;margin-bottom:14px}
-.cv{background:#fff;color:#111;padding:34px 38px;font-size:15px;line-height:1.7;border:1px solid #d5d8de;width:100%;max-width:794px;margin:0 auto}
-.cvTitle{text-align:center;font-weight:700;font-size:20px;margin-bottom:8px}
-.cvPhotoRow{display:flex;justify-content:flex-end;margin-bottom:14px}
-.cvPhoto{width:96px;height:128px;border:1px solid #444;background:#fff;overflow:hidden}
-.cvPhoto img{width:100%;height:100%;display:block}
-.cvRow{display:grid;grid-template-columns:minmax(110px,36%) 16px 1fr;align-items:start;margin:2px 0}
-.cvVal{border-bottom:1px dotted #555;min-height:1.7em;white-space:pre-wrap;word-break:break-word;padding:0 4px}
-.cvSign{margin-top:40px;display:flex;flex-direction:column;align-items:flex-end}
-.cvSign .line{width:200px;height:30px;border-bottom:1px dotted #555}
+.cv{background:#fff;color:#222;padding:44px 48px 56px;font-size:15px;line-height:1.8;border:1px solid #d9dbe8;border-radius:4px;width:100%;max-width:794px;margin:0 auto;box-shadow:0 6px 20px rgba(60,60,130,.12)}
+.cvTitle{text-align:center;font-weight:700;font-size:18px;margin:0 0 6px}
+.cvPhotoRow{display:flex;justify-content:flex-end;margin-bottom:18px}
+.cvPhoto{width:104px;height:110px;border:1px solid #555;background:#fff;overflow:hidden}
+.cvPhoto img{width:100%;height:100%;display:block;object-fit:cover}
+.cvRow{display:grid;grid-template-columns:minmax(110px,34%) 22px 1fr;align-items:end;margin:0 0 14px}
+.cvLbl{padding-bottom:1px}
+.cvDash{text-align:center}
+.cvVal{border-bottom:1px dotted #444;min-height:1.8em;white-space:pre-wrap;word-break:break-word;padding:0 4px}
+.cvSign{margin-top:54px;display:flex;flex-direction:column;align-items:flex-end}
+.cvSign .line{width:210px;height:34px;border-bottom:1px dotted #444;margin-top:2px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+@media (max-width:520px){
+  .cv{padding:26px 16px 36px;font-size:14px}
+  .cvPhoto{width:84px;height:90px}
+  .cvRow{grid-template-columns:minmax(96px,36%) 16px 1fr;margin-bottom:11px}
+  .hero h1{font-size:21px}
+}
 </style>
 </head>
 <body>
+
+<header class="hero">
+  <div class="heroIn">
+    <div class="logo">📄</div>
+    <h1>ကိုယ်ရေးရာဇဝင်အကျဉ်း</h1>
+    <p>အချက်အလက်ဖြည့် · လင့်နှင့် QR ဖြင့် လွယ်ကူစွာ မျှဝေပါ</p>
+  </div>
+</header>
+
 <div class="wrap">
 
   <div id="banner" class="banner hidden"></div>
 
-  <!-- ဝင်ရောက်ရန် -->
   <section id="viewLogin" class="card hidden">
     <h2>ဝင်ရောက်ရန်</h2>
     <p class="muted">ပထမဆုံးအကြိမ် ဝင်ရောက်သူတိုင်း ပတ်စပေါ့ <b>Myanmar</b> ဖြင့် ဝင်ပါ။ ဝင်ပြီးနောက် ကိုယ်ပိုင်ပတ်စပေါ့ သတ်မှတ်နိုင်ပါသည်။ ကိုယ်ပိုင်ပတ်စပေါ့ ရှိပြီးသားဆိုလျှင် ၎င်းဖြင့် ဝင်ပါ။</p>
     <input type="password" id="loginPw" placeholder="ပတ်စပေါ့" autocomplete="current-password">
-    <div class="row" style="margin-top:10px"><button class="btn" id="btnLogin">ဝင်မည်</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="btnLogin">ဝင်မည်</button></div>
     <div id="loginMsg" class="msg"></div>
   </section>
 
-  <!-- စာမျက်နှာ မတွေ့ / အမှား -->
   <section id="viewMsg" class="card hidden">
-    <p id="viewMsgText" style="margin:0 0 10px"></p>
+    <p id="viewMsgText" style="margin:0 0 12px"></p>
     <a class="btn" id="homeLink" href="#">ပင်မစာမျက်နှာသို့</a>
   </section>
 
-  <!-- ပြင်ဆင်ရန် -->
   <section id="viewEditor" class="hidden">
     <div class="card">
       <div class="row between">
         <h2>အချက်အလက် ဖြည့်ရန်</h2>
         <button class="btn small ghost" id="btnLogout">ထွက်မည်</button>
       </div>
-      <label class="fld">
+      <div class="fld">
         <span>ပရိုဖိုင်ဓာတ်ပုံ</span>
-        <input type="file" id="photoIn" accept="image/*">
-      </label>
-      <div class="row" style="margin-bottom:12px"><button class="btn small ghost" id="btnPhotoDel">ဓာတ်ပုံ ဖယ်ရန်</button></div>
+        <div class="row">
+          <label class="btn small" for="photoIn">ဓာတ်ပုံ ရွေးရန်</label>
+          <button class="btn small ghost" id="btnPhotoDel" type="button">ဓာတ်ပုံ ဖယ်ရန်</button>
+        </div>
+        <input type="file" id="photoIn" class="file" accept="image/*">
+      </div>
       <div id="formFields"></div>
     </div>
 
@@ -87,7 +120,7 @@ textarea{resize:vertical}
       <p class="muted">ဤပတ်စပေါ့ဖြင့် နောက်ထပ် ပြန်ဝင်ပြင်နိုင်ပြီး လင့်နှင့် QR ကိုလည်း ဤပတ်စပေါ့ အပေါ် မူတည်၍ ထုတ်ပေးပါမည်။</p>
       <input type="password" id="setPw" placeholder="ပတ်စပေါ့အသစ် (အနည်းဆုံး ၄ လုံး)" autocomplete="new-password" maxlength="64">
       <input type="password" id="setPw2" class="pw2" placeholder="ပတ်စပေါ့ ထပ်ရိုက်ပါ" autocomplete="new-password" maxlength="64">
-      <div class="row" style="margin-top:10px"><button class="btn" id="btnSaveNew">သိမ်းမည်</button></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="btnSaveNew">သိမ်းမည်</button></div>
     </div>
 
     <div class="card hidden" id="boxSave">
@@ -99,13 +132,12 @@ textarea{resize:vertical}
       <p class="muted">ပတ်စပေါ့ပြောင်းလျှင် လင့်နှင့် QR အသစ် ပြောင်းသွားပါမည်။ အဟောင်းလင့်သည် မရတော့ပါ။</p>
       <input type="password" id="chgPw" placeholder="ပတ်စပေါ့အသစ်" autocomplete="new-password" maxlength="64">
       <input type="password" id="chgPw2" class="pw2" placeholder="ပတ်စပေါ့အသစ် ထပ်ရိုက်ပါ" autocomplete="new-password" maxlength="64">
-      <div class="row" style="margin-top:10px"><button class="btn" id="btnChg">ပတ်စပေါ့ ပြောင်းမည်</button></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="btnChg">ပတ်စပေါ့ ပြောင်းမည်</button></div>
     </div>
 
     <div id="status" class="msg"></div>
   </section>
 
-  <!-- CV ပြသရန် -->
   <section id="cvSection" class="hidden">
     <div class="cvScroll"><div id="cv" class="cv"></div></div>
   </section>
@@ -114,35 +146,39 @@ textarea{resize:vertical}
     <a class="btn" id="pubLink" href="#">ကိုယ်ပိုင် CV ဖန်တီးရန် / ပြင်ရန် ဝင်မည်</a>
   </section>
 
-  <!-- မျှဝေရန် -->
   <section id="sharePanel" class="card hidden">
     <h2>မျှဝေရန်</h2>
     <div class="row">
       <input type="text" id="linkOut" readonly>
       <button class="btn small" id="btnCopy">ကူးယူ</button>
+      <a class="btn small ghost" id="btnOpen" href="#" target="_blank" rel="noopener">ဖွင့်ကြည့်</a>
     </div>
-    <div id="qr" class="qrBox"></div>
-    <div class="row">
+    <div class="qrFrame">
+      <div id="qr" class="qrBox"></div>
+      <div class="qrCap">QR ကို ကင်မရာဖြင့် စကန်ဖတ်ပါ</div>
+    </div>
+    <div class="row center">
       <button class="btn" id="btnImg">CV ကို ပုံအဖြစ် ဒေါင်းလုဒ်</button>
       <button class="btn ghost" id="btnQrImg">QR ကို ဒေါင်းလုဒ်</button>
     </div>
     <div id="shareNote" class="msg"></div>
   </section>
 
+  <footer class="foot">© ကိုယ်ရေးရာဇဝင်အကျဉ်း</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 (function(){
 'use strict';
 
-/* ================= ပြင်ရန်နေရာ ================= */
 const DB_URL = "https://myanmar-17f21-default-rtdb.firebaseio.com";
 
 const DEFAULT_PW = "Myanmar";
 const CV_TITLE   = "ကိုယ်ရေးရာဇဝင်အကျဉ်း";
-const SIGN_LABEL = "လျှောက်ထားသူ၏ လက်မှတ်";
+const SIGN_LABEL = "လျှောက်ထားသူ၏ ဆိုင်ရာလက်မှတ်";
 
 const FIELDS = [
   {k:'name',     l:'အမည်'},
@@ -158,13 +194,12 @@ const FIELDS = [
   {k:'blood',    l:'သွေးအုပ်စု'},
   {k:'edu',      l:'ပညာအရည်အချင်း', area:true},
   {k:'other',    l:'အခြားအရည်အချင်း', area:true},
-  {k:'courses',  l:'တက်ရောက်ဖူးသည့် သင်တန်း', area:true},
+  {k:'courses',  l:'တက်ရောက်ဖူးသည့်သင်တန်း', area:true},
   {k:'exp',      l:'လုပ်ငန်းအတွေ့အကြုံ', area:true},
-  {k:'position', l:'လျှောက်ထားလိုသည့် ရာထူး'},
+  {k:'position', l:'လျှောက်ထားလိုသည့်ရာထူး'},
   {k:'address',  l:'နေရပ်လိပ်စာ', area:true},
-  {k:'phone',    l:'ဆက်သွယ်ရန် ဖုန်းနံပါတ်'}
+  {k:'phone',    l:'ဆက်သွယ်ရန်ဖုန်းနံပါတ်'}
 ];
-/* ============================================== */
 
 const DB = DB_URL.replace(/\/+$/, '');
 const LOCAL = !DB;
@@ -205,7 +240,6 @@ function payload(){
   return { fields: state.data.fields, photo: state.data.photo, updated: Date.now() };
 }
 
-/* ---------- UI helpers ---------- */
 function show(id,on){ $(id).classList.toggle('hidden', on === false); }
 function setMsg(id,text,type){
   const el = $(id);
@@ -227,7 +261,6 @@ function errText(e){
   return 'ဆာဗာနှင့် ချိတ်ဆက်မရပါ။ အင်တာနက်ကို စစ်ပါ။ (' + m + ')';
 }
 
-/* ---------- Database ---------- */
 async function dbGet(id){
   if(LOCAL){
     const s = localStorage.getItem('cvdb:' + id);
@@ -258,7 +291,6 @@ async function makeId(pw){
   return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('').slice(0,24);
 }
 
-/* ---------- CV build / render ---------- */
 function buildCV(){
   const cv = $('cv');
   cv.innerHTML = '';
@@ -275,8 +307,8 @@ function buildCV(){
 
   FIELDS.forEach(function(f){
     const row = document.createElement('div'); row.className = 'cvRow';
-    const lbl = document.createElement('div'); lbl.textContent = f.l;
-    const dash = document.createElement('div'); dash.textContent = '–';
+    const lbl = document.createElement('div'); lbl.className = 'cvLbl'; lbl.textContent = f.l;
+    const dash = document.createElement('div'); dash.className = 'cvDash'; dash.textContent = '–';
     const val = document.createElement('div'); val.className = 'cvVal';
     row.appendChild(lbl); row.appendChild(dash); row.appendChild(val);
     cv.appendChild(row);
@@ -296,7 +328,6 @@ function renderCV(){
   else { im.removeAttribute('src'); im.style.display = 'none'; }
 }
 
-/* ---------- Form ---------- */
 function buildForm(){
   const box = $('formFields');
   box.innerHTML = '';
@@ -339,7 +370,7 @@ function resizeImage(file){
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = function(){
-      const W = 300, H = 400;
+      const W = 312, H = 330;
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#fff'; ctx.fillRect(0,0,W,H);
@@ -354,7 +385,6 @@ function resizeImage(file){
   });
 }
 
-/* ---------- Editor flow ---------- */
 function openEditor(){
   show('viewLogin',false); show('viewMsg',false); show('pubBox',false);
   show('viewEditor',true); show('cvSection',true);
@@ -466,7 +496,6 @@ async function changePw(){
   }
 }
 
-/* ---------- Public view ---------- */
 async function showPublic(id){
   try{
     const rec = await dbGet(id);
@@ -484,23 +513,45 @@ async function showPublic(id){
   }
 }
 
-/* ---------- Share ---------- */
 function shareLink(id){ return BASE + '?u=' + id; }
 
 function buildQR(text){
   const box = $('qr');
   box.innerHTML = '';
-  if(typeof QRCode === 'undefined'){ box.textContent = 'QR library မရပါ။ အင်တာနက်စစ်ပါ။'; return; }
-  new QRCode(box, {
-    text: text, width: 220, height: 220,
-    colorDark: '#000000', colorLight: '#ffffff',
-    correctLevel: QRCode.CorrectLevel.M
-  });
+  if(typeof qrcode === 'undefined'){
+    box.textContent = 'QR library မရပါ။ အင်တာနက်စစ်ပြီး refresh လုပ်ပါ။';
+    return;
+  }
+  try{
+    const qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    const n = qr.getModuleCount();
+    const quiet = 4;
+    const cell = Math.max(4, Math.floor(840 / (n + quiet*2)));
+    const size = (n + quiet*2) * cell;
+    const canvas = document.createElement('canvas');
+    canvas.width = size; canvas.height = size;
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#ffffff';
+    g.fillRect(0, 0, size, size);
+    g.fillStyle = '#000000';
+    for(let r = 0; r < n; r++){
+      for(let k = 0; k < n; k++){
+        if(qr.isDark(r, k)) g.fillRect((k + quiet) * cell, (r + quiet) * cell, cell, cell);
+      }
+    }
+    canvas.id = 'qrCanvas';
+    box.appendChild(canvas);
+  }catch(e){
+    box.textContent = 'QR ထုတ်မရပါ: ' + (e && e.message ? e.message : e);
+  }
 }
 
 function updateShare(id){
   const link = shareLink(id);
   $('linkOut').value = link;
+  $('btnOpen').href = link;
   buildQR(link);
   show('sharePanel',true);
   if(location.protocol === 'file:'){
@@ -545,7 +596,21 @@ async function downloadCV(){
   holder.style.cssText = 'position:absolute;left:0;top:0;width:794px;z-index:1;background:#fff';
   const clone = $('cv').cloneNode(true);
   clone.removeAttribute('id');
-  clone.style.width = '794px'; clone.style.maxWidth = '794px'; clone.style.margin = '0';
+  clone.style.width = '794px';
+  clone.style.maxWidth = '794px';
+  clone.style.minHeight = '1123px';
+  clone.style.margin = '0';
+  clone.style.padding = '44px 48px 56px';
+  clone.style.fontSize = '15px';
+  clone.style.boxShadow = 'none';
+  clone.style.border = '0';
+  clone.style.borderRadius = '0';
+  Array.prototype.forEach.call(clone.querySelectorAll('.cvRow'), function(r){
+    r.style.gridTemplateColumns = 'minmax(110px,34%) 22px 1fr';
+    r.style.marginBottom = '14px';
+  });
+  const cp = clone.querySelector('.cvPhoto');
+  if(cp){ cp.style.width = '104px'; cp.style.height = '110px'; }
   holder.appendChild(clone);
   const y = window.scrollY;
   document.body.appendChild(holder);
@@ -567,25 +632,11 @@ async function downloadCV(){
 }
 
 function downloadQR(){
-  const box = $('qr');
-  const cv = box.querySelector('canvas');
-  const im = box.querySelector('img');
-  const src = cv ? cv.toDataURL('image/png') : (im ? im.src : null);
-  if(!src) return;
-  const img = new Image();
-  img.onload = function(){
-    const m = 24;
-    const c = document.createElement('canvas');
-    c.width = img.width + m*2; c.height = img.height + m*2;
-    const x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height);
-    x.drawImage(img, m, m);
-    saveCanvas(c, 'QR-' + fileBase() + '.png');
-  };
-  img.src = src;
+  const canvas = $('qrCanvas');
+  if(!canvas){ alert('QR မရှိသေးပါ'); return; }
+  saveCanvas(canvas, 'QR-' + fileBase() + '.png');
 }
 
-/* ---------- Events ---------- */
 async function doLogin(){
   const pw = $('loginPw').value.trim();
   if(!pw){ setMsg('loginMsg','ပတ်စပေါ့ ရိုက်ထည့်ပါ။','err'); return; }
@@ -644,7 +695,6 @@ function bindEvents(){
   });
 }
 
-/* ---------- Init ---------- */
 async function init(){
   buildForm();
   buildCV();
